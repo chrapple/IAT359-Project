@@ -15,6 +15,8 @@ import Journals from "./src/screens/Journals";
 import Settings from "./src/screens/Settings";
 import Entry from "./src/screens/Entry";
 import AddLocationScreen from "./src/screens/AddLocationScreen";
+import CategoryLocationScreen from "./src/screens/CategoryLocationScreen";
+import LocationScreen from "./src/screens/LocationScreen"
 
 export default function App() {
   // create navigators
@@ -59,10 +61,20 @@ export default function App() {
           component={Entry}
           options={{ headerShown: false }}
         />
+        <Stack.Screen 
+          name = "AddLocationScreen"
+          component = {AddLocationScreen}
+          options = {{ headerShown: false }}
+        />
         <Stack.Screen
-          name="AddLocationScreen"
-          component={AddLocationScreen}
-          option={{ headerShown: false }}
+          name = "CategoryLocationScreen"
+          component = {CategoryLocationScreen}
+          options = {{ headerShown: false }}
+        />
+        <Stack.Screen
+          name = "LocationScreen"
+          component = {LocationScreen}
+          options = {{ headerShown: false }}
         />
       </Stack.Navigator>
     );

@@ -10,12 +10,27 @@ const styles = StyleSheet.create({
     paddingTop: 200,
     paddingHorizontal: 30,
   },
+  // container2: {
+  //   flex: 1,
+  //   backgroundColor: "#fff",
+  //   alignItems: "center",
+  //   paddingTop: 25
+  // },
   scrollContainer: {
     flexGrow: 1,
     backgroundColor: "#fff",
     alignItems: "center",
+    // justifyContent: "center",
+    paddingTop: 25,
+    position: "relative",
+    // width: "100%"
+  },
+  pageHeader: {
+    flexDirection: "row",
     justifyContent: "center",
-    paddingTop: 50,
+    alignItems: "center",
+    width: "100%",
+    marginBottom: 20
   },
   title: {
     fontSize: 24,
@@ -128,7 +143,7 @@ const styles = StyleSheet.create({
     marginLeft: 40,
     marginBottom: 50,
   },
-  createInputHeader: {
+  subheader: {
     fontSize: 20,
     fontWeight: "bold",
   },
@@ -213,7 +228,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     alignSelf: "center",
     marginTop: 20,
-    marginBottom: 100,
+    marginBottom: 50,
   },
   // journals display page
   journalList: {
@@ -240,12 +255,14 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   journalBackButton: {
-    backgroundColor: "#D9D9D9",
-    padding: 10,
-    paddingLeft: 20,
-    paddingRight: 20,
-    borderRadius: 20,
-    alignSelf: "flex-start",
+    // backgroundColor: "#D9D9D9",
+    // padding: 10,
+    // paddingLeft: 20,
+    // paddingRight: 20,
+    // borderRadius: 20,
+    // alignSelf: "flex-start",
+    position: "absolute",
+    left: 20,
   },
   journalTitle: {
     fontSize: 33,
@@ -287,6 +304,13 @@ const styles = StyleSheet.create({
   flagImage: {
     width: 50,
     height: 30,
+  },
+  locationCard: {
+    width: "80%",
+    backgroundColor: "#D9D9D9",
+    borderRadius: 25,
+    padding: 20,
+    marginBottom: 25
   },
 });
 

@@ -6,6 +6,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useState, useEffect, useRef } from "react";
 import { doc, deleteDoc } from "firebase/firestore";
 import { db } from "../firebaseConfig";
+import { Feather } from "@react-native-vector-icons/feather";
 
 export default function Entry({ navigation, route }) {
   const { item } = route.params;
@@ -130,6 +131,10 @@ export default function Entry({ navigation, route }) {
   })) : null;
   // console.log(categories);
 
+  // function openCategoryPage() {
+
+  // }
+
   return (
     // <ScrollView style={styles.journalContainer}>
     <ScrollView contentContainerStyle={styles.scrollContainer}>
@@ -137,7 +142,8 @@ export default function Entry({ navigation, route }) {
         style={styles.journalBackButton}
         onPress={() => navigation.goBack()}
       >
-        <Text>Back</Text>
+        {/* using feather icons: https://www.npmjs.com/package/@react-native-vector-icons/common#available-icon-sets, https://feathericons.com/*/}
+        <Feather name="arrow-left" size={32} color={"#000"}/>
       </Pressable>
 
       <Text style={styles.journalTitle}>{item.journalName}</Text>
@@ -178,17 +184,30 @@ export default function Entry({ navigation, route }) {
       {/* {categories ? <Text style={styles.journalCategories}>{categories.join(", ")}</Text> : <Text style={styles.journalCategories}>No categories</Text>} */}
 
       <View>
-        <Text>Categories</Text>
-        {categories ?
-          <View style={styles.categoryGrid}>
-            {categories.map((category) => (
-              <View key={category.id} style={styles.categoryFolder}>
-                <Text>{category.name}</Text>
-              </View>
-            ))}
-          </View>
-          :
-          <Text style={styles.journalCategories}>No categories</Text>}
+        <Text style = {styles.subheader}>Categories</Text>
+        {categories ? 
+        <View style = {styles.categoryGrid}>
+          {categories.map((category) => (
+            <Pressable 
+              key = {category.id}
+              style = {styles.categoryFolder}
+              onPress = {() => navigation.navigate("CategoryLocationScreen", {
+                journalID: item.id,
+                category: category
+              })}
+            >
+              <Text>{category.name}</Text>
+            </Pressable>
+            // <View key = {category.id} style = {styles.categoryFolder}>
+            //   {/* <Text>{category.name}</Text> */}
+            //   <Pressable>
+            //     <Text>{category.name}</Text>
+            //   </Pressable>
+            // </View>
+          ))}
+        </View>
+        : 
+        <Text>No categories</Text>}
       </View>
 
       {/* journal delete button */}
