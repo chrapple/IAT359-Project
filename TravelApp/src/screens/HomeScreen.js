@@ -52,7 +52,7 @@ export default function HomeScreen() {
     if (isFocused) {
       // if this screen is in focused view, run the function
       getRecentlyViewed();
-      console.log("use effect worked, getRecentlyViewed() run");
+      // console.log("use effect worked, getRecentlyViewed() run");
     }
   }, [isFocused]);
 

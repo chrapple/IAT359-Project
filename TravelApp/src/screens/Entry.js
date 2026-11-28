@@ -1,4 +1,12 @@
-import { Text, View, FlatList, Pressable, Button, ScrollView, Image } from "react-native";
+import {
+  Text,
+  View,
+  FlatList,
+  Pressable,
+  Button,
+  ScrollView,
+  Image,
+} from "react-native";
 import styles from "../styles";
 import MapView, { Marker } from "react-native-maps";
 import * as Location from "expo-location";
@@ -34,6 +42,10 @@ export default function Entry({ navigation, route }) {
 
       // add new item to the front of the list
       // stringify it to save into async storage
+      if (recentHistory.length >= 3) {
+        // takes out the last item in the array so it doesn't exceed this length
+        recentHistory.pop();
+      }
       recentHistory.unshift(item);
       await AsyncStorage.setItem("journal", JSON.stringify(recentHistory));
       // console.log(recentHistory);
@@ -92,7 +104,7 @@ export default function Entry({ navigation, route }) {
       // calling the getInitLocation to get location
       const location = await getInitLocation();
 
-      // use revese geocoding to retrieve the information on the inital location from the locations long and lat 
+      // use revese geocoding to retrieve the information on the inital location from the locations long and lat
       const country = await Location.reverseGeocodeAsync({
         latitude: location.latitude,
         longitude: location.longitude,
@@ -104,8 +116,14 @@ export default function Entry({ navigation, route }) {
       // console.log(countryName);
 
       // calling https://restcountries.com/ api to get the journal location country flag to display
-      const response = await fetch(`https://api.restcountries.com/countries/v5?q=${countryName}`,
-        { headers: { 'Authorization': 'Bearer rc_live_c2d46a4478814dba9e138e5f47049045' } });
+      const response = await fetch(
+        `https://api.restcountries.com/countries/v5?q=${countryName}`,
+        {
+          headers: {
+            Authorization: "Bearer rc_live_c2d46a4478814dba9e138e5f47049045",
+          },
+        },
+      );
       const data = await response.json();
 
       // console.log(data.data.objects[0]);
@@ -125,10 +143,13 @@ export default function Entry({ navigation, route }) {
   }, []);
 
   // displaying categories -- creates new array with just names because allCategories includes id and some entries dont have categories at all.
-  const categories = item.allCategories.length > 0 ? item.allCategories.map((entry) => ({
-    id: entry.id,
-    name: entry.name
-  })) : null;
+  const categories =
+    item.allCategories.length > 0
+      ? item.allCategories.map((entry) => ({
+          id: entry.id,
+          name: entry.name,
+        }))
+      : null;
   // console.log(categories);
 
   // function openCategoryPage() {
@@ -143,11 +164,10 @@ export default function Entry({ navigation, route }) {
         onPress={() => navigation.goBack()}
       >
         {/* using feather icons: https://www.npmjs.com/package/@react-native-vector-icons/common#available-icon-sets, https://feathericons.com/*/}
-        <Feather name="arrow-left" size={32} color={"#000"}/>
+        <Feather name="arrow-left" size={32} color={"#000"} />
       </Pressable>
 
       <Text style={styles.journalTitle}>{item.journalName}</Text>
-
 
       {/* COVER IMAGE */}
       {/* display if coverImage property is available */}
@@ -172,7 +192,15 @@ export default function Entry({ navigation, route }) {
 
       {/* Buttons to add/edit journal */}
       <View style={styles.entryButtons}>
-        <Button title="Location" onPress={() => navigation.navigate("AddLocationScreen", { journalID: item.id, categories: item.allCategories || [] })} />
+        <Button
+          title="Location"
+          onPress={() =>
+            navigation.navigate("AddLocationScreen", {
+              journalID: item.id,
+              categories: item.allCategories || [],
+            })
+          }
+        />
         <Button title="Category" />
         <Button title="Edit" />
       </View>
@@ -184,35 +212,41 @@ export default function Entry({ navigation, route }) {
       {/* {categories ? <Text style={styles.journalCategories}>{categories.join(", ")}</Text> : <Text style={styles.journalCategories}>No categories</Text>} */}
 
       <View>
-        <Text style = {styles.subheader}>Categories</Text>
-        {categories ? 
-        <View style = {styles.categoryGrid}>
-          {categories.map((category) => (
-            <Pressable 
-              key = {category.id}
-              style = {styles.categoryFolder}
-              onPress = {() => navigation.navigate("CategoryLocationScreen", {
-                journalID: item.id,
-                category: category
-              })}
-            >
-              <Text>{category.name}</Text>
-            </Pressable>
-            // <View key = {category.id} style = {styles.categoryFolder}>
-            //   {/* <Text>{category.name}</Text> */}
-            //   <Pressable>
-            //     <Text>{category.name}</Text>
-            //   </Pressable>
-            // </View>
-          ))}
-        </View>
-        : 
-        <Text>No categories</Text>}
+        <Text style={styles.subheader}>Categories</Text>
+        {categories ? (
+          <View style={styles.categoryGrid}>
+            {categories.map((category) => (
+              <Pressable
+                key={category.id}
+                style={styles.categoryFolder}
+                onPress={() =>
+                  navigation.navigate("CategoryLocationScreen", {
+                    journalID: item.id,
+                    category: category,
+                  })
+                }
+              >
+                <Text>{category.name}</Text>
+              </Pressable>
+              // <View key = {category.id} style = {styles.categoryFolder}>
+              //   {/* <Text>{category.name}</Text> */}
+              //   <Pressable>
+              //     <Text>{category.name}</Text>
+              //   </Pressable>
+              // </View>
+            ))}
+          </View>
+        ) : (
+          <Text>No categories</Text>
+        )}
       </View>
 
       {/* journal delete button */}
-      <Pressable onPress={() => deleteJournal(item.id)} style={styles.signOutButton}>
-        <Text style={{ color: 'white', fontWeight: 'bold' }}>Delete</Text>
+      <Pressable
+        onPress={() => deleteJournal(item.id)}
+        style={styles.signOutButton}
+      >
+        <Text style={{ color: "white", fontWeight: "bold" }}>Delete</Text>
       </Pressable>
     </ScrollView>
   );

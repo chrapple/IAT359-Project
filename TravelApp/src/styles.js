@@ -21,7 +21,8 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
     alignItems: "center",
     // justifyContent: "center",
-    paddingTop: 25,
+    paddingTop: 50,
+    paddingBottom: 80,
     position: "relative",
     // width: "100%"
   },
@@ -30,7 +31,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     width: "100%",
-    marginBottom: 20
+    marginBottom: 20,
   },
   title: {
     fontSize: 24,
@@ -103,6 +104,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
     alignItems: "center",
     paddingTop: 30,
+    paddingBottom: 150,
   },
   homeScreenTitle: {
     marginTop: 70,
@@ -263,6 +265,7 @@ const styles = StyleSheet.create({
     // alignSelf: "flex-start",
     position: "absolute",
     left: 20,
+    top: 30,
   },
   journalTitle: {
     fontSize: 33,
@@ -310,7 +313,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#D9D9D9",
     borderRadius: 25,
     padding: 20,
-    marginBottom: 25
+    marginBottom: 25,
   },
 });
 

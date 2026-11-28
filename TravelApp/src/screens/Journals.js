@@ -14,7 +14,7 @@ export default function Journal() {
     try {
       // this only listens "once" so it gets the journals from the database when called
       // const querySnapshot = await getDocs(collection(db, "journals"));
-      
+
       // instead we're going to use onSnapshot which allows for our real time updates to be reflected: https://firebase.google.com/docs/firestore/query-data/listen#web
       const unsub = onSnapshot(collection(db, "journals"), (querySnapshot) => {
         let journals = [];
@@ -31,7 +31,6 @@ export default function Journal() {
 
       // return unsub to stop listening for changes when not on the page (saving phone resources)
       return unsub;
-
     } catch (e) {
       console.error("Error retrieveing journals: ", e);
     }
@@ -43,10 +42,11 @@ export default function Journal() {
   }, []);
 
   return (
-    <View style={styles.container}>
+    <View>
       {/* <Text>Existing Journals</Text> */}
       <FlatList
         data={allJournals}
+        contentContainerStyle={styles.scrollContainer}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <View>
