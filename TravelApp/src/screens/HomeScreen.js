@@ -1,9 +1,18 @@
-import { Text, View, FlatList, Pressable, Button } from "react-native";
+import {
+  Text,
+  View,
+  FlatList,
+  Pressable,
+  Button,
+  ScrollView,
+} from "react-native";
 import styles from "../styles";
 import { useState, useEffect } from "react";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useIsFocused } from "@react-navigation/native";
+import { getDocs, collection, onSnapshot } from "firebase/firestore";
+import { db } from "../firebaseConfig";
 
 export default function HomeScreen() {
   const [recentlyViewed, setRecentlyViewed] = useState([]);
@@ -36,7 +45,7 @@ export default function HomeScreen() {
     // clear the UI first
     setRecentlyViewed([]);
     // then clear the actual storage data
-    await AsyncStorage.clear();
+    await AsyncStorage.removeItem("journal");
   };
 
   useEffect(() => {
@@ -47,22 +56,77 @@ export default function HomeScreen() {
     }
   }, [isFocused]);
 
+  // getting journals from firebase
+  //array to hold all of the journals we get from firebase
+  const [allJournals, setAllJournals] = useState([]);
+
+  async function getJournals() {
+    try {
+      // this only listens "once" so it gets the journals from the database when called
+      // const querySnapshot = await getDocs(collection(db, "journals"));
+
+      // instead we're going to use onSnapshot which allows for our real time updates to be reflected: https://firebase.google.com/docs/firestore/query-data/listen#web
+      const unsub = onSnapshot(collection(db, "journals"), (querySnapshot) => {
+        let journals = [];
+
+        querySnapshot.forEach((doc) => {
+          console.log(doc.id, "=>", doc.data());
+          journals.push({
+            id: doc.id,
+            ...doc.data(),
+          });
+        });
+        setAllJournals(journals);
+      });
+
+      // return unsub to stop listening for changes when not on the page (saving phone resources)
+      return unsub;
+    } catch (e) {
+      console.error("Error retrieveing journals: ", e);
+    }
+  }
+
+  //using useEffect to call the getJournals to display the journals when the page first loads (hence -> [])
+  useEffect(() => {
+    getJournals();
+  }, []);
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.homeScreenTitle}>Jump back in!</Text>
-      <Button title="Clear History" onPress={clearHistory} />
-      <FlatList
-        data={recentlyViewed}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <View>
-            {/* Encased list items onto pressable buttons */}
-            <Pressable style={styles.recentlyViewedList}>
-              <Text style={styles.journalListTitles}>{item.journalName}</Text>
-            </Pressable>
-          </View>
-        )}
-      />
-    </View>
+    <FlatList
+      data={recentlyViewed}
+      contentContainerStyle={styles.homeScrollContainer}
+      keyExtractor={(item) => item.id}
+      ListEmptyComponent={
+        <>
+          {/* tertiary statement that evaluates what text shows on the home screen */}
+          {allJournals > 0 ? (
+            <Text style={styles.homeScreenSubtitle}>
+              No journals? Get started with the Create button below
+            </Text>
+          ) : (
+            <Text style={styles.homeScreenSubtitle}>No recent history</Text>
+          )}
+        </>
+      }
+      ListHeaderComponent={
+        <>
+          <Text style={styles.homeScreenTitle}>Welcome to coddiwomple</Text>
+          {recentlyViewed.length > 0 ? (
+            <>
+              <Text style={styles.homeScreenSubtitle}>Jump back in!</Text>
+              <Button title="Clear History" onPress={clearHistory} />
+            </>
+          ) : null}
+        </>
+      }
+      renderItem={({ item }) => (
+        <View>
+          {/* Encased list items onto pressable buttons */}
+          <Pressable style={styles.recentlyViewedList}>
+            <Text style={styles.journalListTitles}>{item.journalName}</Text>
+          </Pressable>
+        </View>
+      )}
+    />
   );
 }
