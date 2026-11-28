@@ -82,13 +82,17 @@ export default function AddLocationScreen({ navigation, route }) {
 
     return (
         <ScrollView contentContainerStyle={styles.scrollContainer}>
-            <Pressable
-                style={styles.journalBackButton}
-                onPress={() => navigation.goBack()}
-            >
-                {/* using feather icons: https://www.npmjs.com/package/@react-native-vector-icons/common#available-icon-sets, https://feathericons.com/*/}
-                <Feather name="arrow-left" size={32} color={"#000"}/>
-            </Pressable>
+            <View style = {styles.pageHeader}>
+                <Pressable
+                    style={styles.journalBackButton}
+                    onPress={() => navigation.goBack()}
+                >
+                    {/* using feather icons: https://www.npmjs.com/package/@react-native-vector-icons/common#available-icon-sets, https://feathericons.com/*/}
+                    <Feather name="arrow-left" size={32} color={"#000"}/>
+                </Pressable>
+                <Text style = {styles.subheader}>Add a Location</Text>
+            </View>
+
             {/* TODO: Styling for Location input*/}
             <View style = {styles.createInputContainer}>
                 <Text style = {styles.subheader}>Location</Text>

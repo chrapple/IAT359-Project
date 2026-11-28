@@ -16,6 +16,7 @@ import Settings from "./src/screens/Settings";
 import Entry from "./src/screens/Entry";
 import AddLocationScreen from "./src/screens/AddLocationScreen";
 import CategoryLocationScreen from "./src/screens/CategoryLocationScreen";
+import LocationScreen from "./src/screens/LocationScreen"
 
 export default function App() {
   // create navigators
@@ -68,6 +69,11 @@ export default function App() {
         <Stack.Screen
           name = "CategoryLocationScreen"
           component = {CategoryLocationScreen}
+          options = {{ headerShown: false }}
+        />
+        <Stack.Screen
+          name = "LocationScreen"
+          component = {LocationScreen}
           options = {{ headerShown: false }}
         />
       </Stack.Navigator>

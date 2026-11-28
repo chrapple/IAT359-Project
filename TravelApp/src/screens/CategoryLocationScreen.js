@@ -1,9 +1,10 @@
-import { Text, View, TextInput, Pressable, FlatList } from "react-native";
+import { Text, View, TextInput, Pressable, FlatList, ScrollView } from "react-native";
 import { useState, useEffect } from "react";
 import { collection, getDocs, query, where } from "firebase/firestore";
 import { db } from "../firebaseConfig";
 import styles from "../styles";
 import { Feather } from "@react-native-vector-icons/feather";
+import { useNavigation } from "@react-navigation/native";
 
 export default function AddLocationScreen({ navigation, route }) {
     // route params
@@ -20,18 +21,14 @@ export default function AddLocationScreen({ navigation, route }) {
 
             let categoryLocations = [];
 
-            // checking if there are no locations in the category, otherwise it will put the locations into the categoryLocations array
-            if (querySnapshot.empty) {
-                console.log("No locations")
-            } else {
-                querySnapshot.forEach((doc) => {
-                    categoryLocations.push({
-                        id: doc.id,
-                        ...doc.data()
-                    });
+            // adding the filtered locations into the categoryLocations array to display
+            querySnapshot.forEach((doc) => {
+                categoryLocations.push({
+                    id: doc.id,
+                    ...doc.data()
                 });
-                setLocations(categoryLocations); 
-            }
+            });
+            setLocations(categoryLocations); 
         } catch (e) {
             console.log("Error fetching locations: ", e);
         }
@@ -43,39 +40,38 @@ export default function AddLocationScreen({ navigation, route }) {
     }, [])
 
     return (
-        <View>
-            <Pressable
-                style={styles.journalBackButton}
-                onPress={() => navigation.goBack()}
-            >
-                {/* using feather icons: https://www.npmjs.com/package/@react-native-vector-icons/common#available-icon-sets, https://feathericons.com/*/}
-                <Feather name="arrow-left" size={32} color={"#000"}/>
-            </Pressable>
+        <ScrollView contentContainerStyle={styles.scrollContainer}>
+            <View style = {styles.pageHeader}>
+                <Pressable
+                    style={styles.journalBackButton}
+                    onPress={() => navigation.goBack()}
+                >
+                    {/* using feather icons: https://www.npmjs.com/package/@react-native-vector-icons/common#available-icon-sets, https://feathericons.com/*/}
+                    <Feather name="arrow-left" size={32} color={"#000"}/>
+                </Pressable>
 
-            <Text>{category.name}</Text>
+                <Text style = {styles.subheader}>{category.name}</Text>
+            </View>
 
             {/* checks if there are locations, if not then text will appear, if there are then it will display all of the associated locations */}
             {locations.length === 0 ? (
                 <Text>No locations have been added.</Text>
             ) : (
-                <FlatList
-                    data={locations}
-                    keyExtractor={(item) => item.id}
-                    renderItem={({ item }) => (
-                        <View>
-                            <Pressable
-                            // style={styles.STYLE}
-                            // onPress={() => {
-                            //     navigation.navigate("LOCATION", { item: item });
-                            // }}
-                            >
+                <View>
+                    {locations.map((item) => (
+                        <Pressable 
+                            key = {item.id}
+                            style = {styles.locationCard}
+                            onPress = {() => {
+                                console.log("navigating...");
+                                navigation.navigate ("LocationScreen", {location: item})}}
+                        >
                             <Text>{item.locationName}</Text>
                             <Text>{item.location}</Text>
-                            </Pressable>
-                        </View>
-                    )}
-                />
+                        </Pressable>
+                    ))}
+                </View>
             )}
-        </View>
+        </ScrollView>
     )
 }
