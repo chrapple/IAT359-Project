@@ -7,7 +7,8 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
     alignItems: "center",
     justifyContent: "center",
-    paddingTop: 25,
+    paddingTop: 200,
+    paddingHorizontal: 30,
   },
   // container2: {
   //   flex: 1,
@@ -33,7 +34,6 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 24,
-    marginTop: 200,
   },
   // authentication screens styles
   input: {
@@ -54,6 +54,24 @@ const styles = StyleSheet.create({
     marginVertical: 50,
     justifyContent: "center",
     alignItems: "center",
+  },
+  signinTitle: {
+    fontSize: 40,
+  },
+  signinSubtitle: {
+    fontSize: 15,
+    maxWidth: 200,
+    textAlign: "center",
+    fontStyle: "italic",
+    marginTop: 15,
+    marginBottom: 50,
+  },
+  signinText: {
+    fontSize: 20,
+    maxWidth: 200,
+    textAlign: "center",
+    marginTop: 15,
+    marginBottom: -40,
   },
   signinButtonsContainer: {
     display: "flex",
@@ -80,10 +98,23 @@ const styles = StyleSheet.create({
     backgroundColor: "#ff0800",
   },
   // home screen unique styles
+  homeScrollContainer: {
+    flexGrow: 1,
+    backgroundColor: "#fff",
+    alignItems: "center",
+    paddingTop: 30,
+  },
   homeScreenTitle: {
     marginTop: 70,
-    fontSize: 30,
+    fontSize: 28,
     fontWeight: "bold",
+    textAlign: "center",
+  },
+  homeScreenSubtitle: {
+    marginTop: 30,
+    fontSize: 24,
+    fontWeight: "regular",
+    textAlign: "center",
   },
   recentlyViewedList: {
     backgroundColor: "#d3e7c0",
@@ -246,7 +277,7 @@ const styles = StyleSheet.create({
   },
   journalCategories: {
     marginBottom: 25,
-    fontStyle: 'italic',
+    fontStyle: "italic",
   },
   journalMap: {
     width: "85%",
@@ -256,12 +287,12 @@ const styles = StyleSheet.create({
   },
   entryButtons: {
     flexDirection: "row",
-    gap: 25
+    gap: 25,
   },
   categoryGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 20
+    gap: 20,
   },
   categoryFolder: {
     width: 180,

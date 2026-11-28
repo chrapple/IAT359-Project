@@ -53,8 +53,11 @@ export default function SignIn() {
   // ui
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>coddiwomple</Text>
-      <Text>Sign In/Log In</Text>
+      <Text style={styles.signinTitle}>coddiwomple</Text>
+      <Text style={styles.signinSubtitle}>
+        [noun] to travel with purpose to an unknown destination
+      </Text>
+      <Text style={styles.signinText}>Sign In/Log In</Text>
 
       <View style={styles.signinContainer}>
         <TextInput
