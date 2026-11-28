@@ -20,7 +20,8 @@ import { db } from "../firebaseConfig";
 export default function Create() {
   //variables
   const [journalName, setJournalName] = useState("");
-  const [location, setLocation] = useState(null);
+  const [location, setLocation] = useState("");
+  const [suggestedLocation, setSuggestedLocation] = useState([]);
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
   const [image, setImage] = useState(null);
@@ -30,16 +31,25 @@ export default function Create() {
   const [addedNewJournal, setaddedNewJournal] = useState("False");
 
   // function for the user to pick an image from their camera roll
+
+  // DOCUMENTATION: (do the same to takePhoto function)
+  // https://docs.expo.dev/versions/latest/sdk/imagepicker/
   async function pickImage() {
     // getting the image the user picked
     const result = await ImagePicker.launchImageLibraryAsync({
+      allowsEditing: true,
       mediaTypes: ["images"],
-      quality: 1,
+      // firestore has a limit of 1 MB so reduce quality and allow editing
+      // try lowering quality even more if not working
+      quality: 0.5,
+      base64: true,
     });
 
     // setting the image picked as the one that will be used
     if (!result.canceled) {
-      setImage(result.assets[0].uri);
+      // image data needs to be a base64 string (probably the right answer on the midterm lol) so replaced uri with base64
+      // need the data:image/jpeg;base64 so that it can be read by Image element 
+      setImage(`data:image/jpeg;base64,${result.assets[0].base64}`);
     }
   }
 
@@ -56,12 +66,13 @@ export default function Create() {
     // this opens the camera and allows the user to take a photo
     const result = await ImagePicker.launchCameraAsync({
       allowsEditing: true,
-      quality: 1,
+      quality: 0.5,
+      base64: true,
     });
 
     // sets the image taken as the image they will use
     if (!result.canceled) {
-      setImage(result.assets[0].uri);
+      setImage(`data:image/jpeg;base64,${result.assets[0].base64}`);
     }
   }
 
@@ -84,7 +95,8 @@ export default function Create() {
   //function used to clear all the fields back to initial state after uploading the journal to the cloud storage
   function clearFields() {
     setJournalName("");
-    setLocation(null);
+    setLocation("");
+    setSuggestedLocation([]);
     setStartDate(null);
     setEndDate(null);
     setImage(null);
@@ -101,6 +113,7 @@ export default function Create() {
         endDate: endDate,
         // TO DO:
         // COVER IMAGE,
+        coverImage: image,
         allCategories: allCategories,
       });
       console.log("Document written with ID: ", docRef.Id);
@@ -108,6 +121,21 @@ export default function Create() {
       Alert.alert(`Your "${journalName}" journal has been created!`);
     } catch (e) {
       console.error("Error adding document: ", e);
+    }
+  }
+
+  // function that allows for autocomplete search of users locations to ensure that their location is valid: https://www.geoapify.com/address-autocomplete/
+  async function searchLocation(city) {
+    try {
+      // fetching the information
+      const response = await fetch(`https://api.geoapify.com/v1/geocode/autocomplete?text=${city}&type=city&limit=5&format=json&apiKey=0575ebf5a0774802b8811d98b59a84d2`);
+
+      const data = await response.json();
+      // settings the data as the suggested locations the api returns back to then show users later
+      setSuggestedLocation(data.results || []);
+    } catch (e) {
+      console.log("An error occured searching for locations: ", e);
+      setSuggestedLocation([]);
     }
   }
 
@@ -133,16 +161,35 @@ export default function Create() {
           placeholder="e.g., Rome 2025"
         />
       </View>
+
       {/* select location input */}
-      {/* probably use an api so its like an autocomplete when users are typing, makes sure its a real place + extra api! */}
       <View style={styles.createInputContainer}>
         <Text style={styles.createInputHeader}>Select Your Location*</Text>
+
         <TextInput
           style={styles.createInput}
           value={location}
-          onChangeText={setLocation}
+          onChangeText={(text) => {
+            setLocation(text);
+            searchLocation(text);
+          }}
           placeholder="Rome, Italy"
         />
+
+        {/* displaying the suggested locations from the api call */}
+        {suggestedLocation.map((location, index) => (
+          // creating pressable elements for user to select their location from the suggested ones, once selected it clears the suggested array and sets the location as the selected location
+          <Pressable
+            key={index}
+            onPress={() => {
+              // .formatted is part of the api response and returns the formatted version of the location selected rather than the full object
+              setLocation(location.formatted);
+              setSuggestedLocation([]);
+            }}
+          >
+            <Text>{location.formatted}</Text>
+          </Pressable>
+        ))}
       </View>
       {/* date input */}
       {/* rough looking, will fix later just seeing functionality */}
@@ -230,7 +277,7 @@ export default function Create() {
           )}
         </FlatList> */}
 
-        {allCategories. map((category) => (
+        {allCategories.map((category) => (
           <View style={styles.createCategoriesDisplay} key={category.id}>
             <Text>{category.name}</Text>
             {/* IMPLEMENT EDIT */}
@@ -247,9 +294,10 @@ export default function Create() {
       <Pressable
         style={styles.createJournalButton}
         onPress={() => {
+          // checking to ensure all required fields have a value before creating the journal
           if (
-            journalName !== null &&
-            location !== null &&
+            journalName !== "" &&
+            location !== "" &&
             startDate !== null &&
             endDate !== null
           ) {
