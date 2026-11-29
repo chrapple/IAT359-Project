@@ -8,17 +8,24 @@ import {
   FlatList,
   Alert,
 } from "react-native";
-import { useState, useEffect } from "react";
+import { useState, useMemo, useContext } from "react";
 import { addDoc, collection } from "firebase/firestore";
 import { db } from "../firebaseConfig";
 import StarRating from "react-native-star-rating-widget";
 import DatePicker from "react-native-ui-datepicker";
-import styles from "../styles";
+import stylesheet from "../styles";
 import { Feather } from "@react-native-vector-icons/feather";
+import { ThemeContext } from "../ThemeContext";
 
 export default function AddLocationScreen({ navigation, route }) {
   // route params
   const { journalID, categories } = route.params;
+
+  // code for dark mode implementation
+  // calls for colour theme in ThemeContext for UI change
+  const { theme } = useContext(ThemeContext);
+  // passing colour theme determined in ThemeContext to the style sheet
+  const styles = useMemo(() => stylesheet(theme), [theme]);
 
   // variables to hold user input
   const [location, setLocation] = useState("");

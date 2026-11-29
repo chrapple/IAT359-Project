@@ -7,17 +7,24 @@ import {
   ScrollView,
   Image,
 } from "react-native";
-import styles from "../styles";
+import stylesheet from "../styles";
 import MapView, { Marker } from "react-native-maps";
 import * as Location from "expo-location";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useMemo, useContext } from "react";
 import { doc, deleteDoc } from "firebase/firestore";
 import { db } from "../firebaseConfig";
 import { Feather } from "@react-native-vector-icons/feather";
+import { ThemeContext } from "../ThemeContext";
 
 export default function Entry({ navigation, route }) {
   const { item } = route.params;
+
+  // code for dark mode implementation
+  // calls for colour theme in ThemeContext for UI change
+  const { theme } = useContext(ThemeContext);
+  // passing colour theme determined in ThemeContext to the style sheet
+  const styles = useMemo(() => stylesheet(theme), [theme]);
 
   // documentation: https://react-native-async-storage.github.io/2.0/Usage/
   const saveRecentlyViewed = async (item) => {
@@ -93,6 +100,7 @@ export default function Entry({ navigation, route }) {
     // deleting a document from the collection in firebase: https://firebase.google.com/docs/firestore/manage-data/delete-data
     try {
       await deleteDoc(doc(db, "journals", id));
+      // also need to figure out hwo to delete it from the history/home screen ui
       navigation.goBack();
     } catch (e) {
       console.error("Error deleting your journal: ", e);
@@ -164,7 +172,7 @@ export default function Entry({ navigation, route }) {
         onPress={() => navigation.goBack()}
       >
         {/* using feather icons: https://www.npmjs.com/package/@react-native-vector-icons/common#available-icon-sets, https://feathericons.com/*/}
-        <Feather name="arrow-left" size={32} color={"#000"} />
+        <Feather name="arrow-left" size={32} color={theme.textColour} />
       </Pressable>
 
       <Text style={styles.journalTitle}>{item.journalName}</Text>
@@ -184,7 +192,7 @@ export default function Entry({ navigation, route }) {
         <Text style={styles.journalSubtitle}>{item.location}</Text>
         {/* converting from a firebase timestamp into a js date object: https://firebase.google.com/docs/reference/js/v8/firebase.firestore.Timestamp */}
         {/* converting from a js date object into a readable string to display in text: https://www.freecodecamp.org/news/how-to-format-a-date-with-javascript-date-formatting-in-js/ */}
-        <Text>
+        <Text style={styles.journalSubtitle}>
           {item.startDate?.toDate().toLocaleDateString()} to{" "}
           {item.endDate?.toDate().toLocaleDateString()}
         </Text>
