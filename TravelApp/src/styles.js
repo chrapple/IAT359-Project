@@ -268,14 +268,14 @@ const styles = StyleSheet.create({
     // alignSelf: "flex-start",
     position: "absolute",
     left: 20,
-    top: 30,
+    // top: 30,
   },
   journalTitle: {
     fontSize: 33,
     fontWeight: "bold",
     textTransform: "uppercase",
-    marginBottom: 25,
-    marginTop: 50,
+    // marginBottom: 25,
+    // marginTop: 50,
   },
   journalSubtitle: {
     fontSize: 24,
