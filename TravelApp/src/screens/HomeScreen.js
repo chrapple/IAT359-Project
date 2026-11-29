@@ -52,7 +52,7 @@ export default function HomeScreen() {
     if (isFocused) {
       // if this screen is in focused view, run the function
       getRecentlyViewed();
-      console.log("use effect worked, getRecentlyViewed() run");
+      // console.log("use effect worked, getRecentlyViewed() run");
     }
   }, [isFocused]);
 
@@ -99,7 +99,7 @@ export default function HomeScreen() {
       ListEmptyComponent={
         <>
           {/* tertiary statement that evaluates what text shows on the home screen */}
-          {allJournals > 0 ? (
+          {allJournals.length == 0 ? (
             <Text style={styles.homeScreenSubtitle}>
               No journals? Get started with the Create button below
             </Text>

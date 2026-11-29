@@ -16,12 +16,13 @@ import Settings from "./src/screens/Settings";
 import Entry from "./src/screens/Entry";
 import AddLocationScreen from "./src/screens/AddLocationScreen";
 import CategoryLocationScreen from "./src/screens/CategoryLocationScreen";
-import LocationScreen from "./src/screens/LocationScreen"
+import LocationScreen from "./src/screens/LocationScreen";
 
 export default function App() {
   // create navigators
   const Stack = createNativeStackNavigator();
   const BottomTab = createBottomTabNavigator();
+
   // useState for the user, starts empty because no user is signed in
   const [user, setUser] = useState(null);
 
@@ -61,20 +62,20 @@ export default function App() {
           component={Entry}
           options={{ headerShown: false }}
         />
-        <Stack.Screen 
-          name = "AddLocationScreen"
-          component = {AddLocationScreen}
-          options = {{ headerShown: false }}
+        <Stack.Screen
+          name="AddLocationScreen"
+          component={AddLocationScreen}
+          options={{ headerShown: false }}
         />
         <Stack.Screen
-          name = "CategoryLocationScreen"
-          component = {CategoryLocationScreen}
-          options = {{ headerShown: false }}
+          name="CategoryLocationScreen"
+          component={CategoryLocationScreen}
+          options={{ headerShown: false }}
         />
         <Stack.Screen
-          name = "LocationScreen"
-          component = {LocationScreen}
-          options = {{ headerShown: false }}
+          name="LocationScreen"
+          component={LocationScreen}
+          options={{ headerShown: false }}
         />
       </Stack.Navigator>
     );
