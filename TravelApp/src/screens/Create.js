@@ -9,13 +9,14 @@ import {
   FlatList,
   Alert,
 } from "react-native";
-import { useState } from "react";
+import { useState, useContext, useMemo } from "react";
 import DatePicker from "react-native-ui-datepicker";
 import * as ImagePicker from "expo-image-picker";
-import styles from "../styles";
+import stylesheet from "../styles";
 import { useNavigation } from "@react-navigation/native";
 import { addDoc, collection } from "firebase/firestore";
 import { db } from "../firebaseConfig";
+import { ThemeContext } from "../ThemeContext";
 
 export default function Create() {
   //variables
@@ -29,6 +30,12 @@ export default function Create() {
   const [allCategories, setAllCategories] = useState([]);
 
   const [addedNewJournal, setaddedNewJournal] = useState("False");
+
+  // code for dark mode implementation
+  // calls for colour theme in ThemeContext for UI change
+  const { theme } = useContext(ThemeContext);
+  // passing colour theme determined in ThemeContext to the style sheet
+  const styles = useMemo(() => stylesheet(theme), [theme]);
 
   // function for the user to pick an image from their camera roll
 
@@ -48,7 +55,7 @@ export default function Create() {
     // setting the image picked as the one that will be used
     if (!result.canceled) {
       // image data needs to be a base64 string (probably the right answer on the midterm lol) so replaced uri with base64
-      // need the data:image/jpeg;base64 so that it can be read by Image element 
+      // need the data:image/jpeg;base64 so that it can be read by Image element
       setImage(`data:image/jpeg;base64,${result.assets[0].base64}`);
     }
   }
@@ -128,7 +135,9 @@ export default function Create() {
   async function searchLocation(city) {
     try {
       // fetching the information
-      const response = await fetch(`https://api.geoapify.com/v1/geocode/autocomplete?text=${city}&type=city&limit=5&format=json&apiKey=0575ebf5a0774802b8811d98b59a84d2`);
+      const response = await fetch(
+        `https://api.geoapify.com/v1/geocode/autocomplete?text=${city}&type=city&limit=5&format=json&apiKey=0575ebf5a0774802b8811d98b59a84d2`,
+      );
 
       const data = await response.json();
       // settings the data as the suggested locations the api returns back to then show users later
@@ -187,7 +196,7 @@ export default function Create() {
               setSuggestedLocation([]);
             }}
           >
-            <Text>{location.formatted}</Text>
+            <Text style={styles.locationOptions}>{location.formatted}</Text>
           </Pressable>
         ))}
       </View>
@@ -206,7 +215,16 @@ export default function Create() {
             setEndDate(endDate);
           }}
           styles={{
-            today: styles.datePickerToday,
+            day_label: styles.dateText,
+            month_label: styles.dateText,
+            weekday_label: styles.dateText,
+            today_label: styles.dateText,
+            time_label: styles.dateText,
+            year_label: styles.dateText,
+            month_selector_label: styles.dateText,
+            year_selector_label: styles.dateText,
+            button_prev_image: styles.dateIcon,
+            button_next_image: styles.dateIcon,
             selected: styles.datePickerSelected,
             selected_label: styles.datePickerSelectedLabel,
             range_fill: styles.datePickerRangeFill,
@@ -215,8 +233,8 @@ export default function Create() {
           }}
         />
         {/* will make nicer */}
-        <Text>Start: {String(startDate)}</Text>
-        <Text>End: {String(endDate)}</Text>
+        <Text style={styles.selectedDate}>Start: {String(startDate)}</Text>
+        <Text style={styles.selectedDate}>End: {String(endDate)}</Text>
       </View>
 
       {/* uploading or taking pictures: https://docs.expo.dev/versions/latest/sdk/imagepicker/ */}

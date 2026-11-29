@@ -18,6 +18,8 @@ import AddLocationScreen from "./src/screens/AddLocationScreen";
 import CategoryLocationScreen from "./src/screens/CategoryLocationScreen";
 import LocationScreen from "./src/screens/LocationScreen";
 
+import { ThemeProvider } from "./src/ThemeContext";
+
 export default function App() {
   // create navigators
   const Stack = createNativeStackNavigator();
@@ -90,26 +92,28 @@ export default function App() {
   }, []); // fires exactly once
 
   return (
-    <NavigationContainer>
-      {/* initial route name has to match the screen name */}
-      <Stack.Navigator initialRouteName="Sign In">
-        {/* if a user exists, go to home from the main root navigation, 
+    <ThemeProvider>
+      <NavigationContainer>
+        {/* initial route name has to match the screen name */}
+        <Stack.Navigator initialRouteName={user ? "Home" : "Sign In"}>
+          {/* if a user exists, go to home from the main root navigation, 
         if user is null, be on sign in screen*/}
-        {user ? (
-          <Stack.Screen
-            name="Home"
-            component={MainRootNav}
-            options={{ headerShown: false }}
-          />
-        ) : (
-          <Stack.Screen
-            name="Sign In"
-            component={SignIn}
-            options={{ headerShown: false }}
-          />
-        )}
-      </Stack.Navigator>
-    </NavigationContainer>
+          {user ? (
+            <Stack.Screen
+              name="Home"
+              component={MainRootNav}
+              options={{ headerShown: false }}
+            />
+          ) : (
+            <Stack.Screen
+              name="Sign In"
+              component={SignIn}
+              options={{ headerShown: false }}
+            />
+          )}
+        </Stack.Navigator>
+      </NavigationContainer>
+    </ThemeProvider>
   );
 }
 

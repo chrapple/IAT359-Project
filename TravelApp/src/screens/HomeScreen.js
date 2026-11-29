@@ -4,17 +4,24 @@ import {
   FlatList,
   Pressable,
   Button,
-  ScrollView,
+  useColorScheme,
 } from "react-native";
-import styles from "../styles";
-import { useState, useEffect } from "react";
+import stylesheet from "../styles";
+import { useState, useEffect, useMemo, useContext } from "react";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useIsFocused } from "@react-navigation/native";
 import { getDocs, collection, onSnapshot } from "firebase/firestore";
 import { db } from "../firebaseConfig";
+import { ThemeContext } from "../ThemeContext";
 
 export default function HomeScreen() {
+  // code for dark mode implementation
+  // calls for colour theme in ThemeContext for UI change
+  const { theme } = useContext(ThemeContext);
+  // passing colour theme determined in ThemeContext to the style sheet
+  const styles = useMemo(() => stylesheet(theme), [theme]);
+
   const [recentlyViewed, setRecentlyViewed] = useState([]);
   const isFocused = useIsFocused();
   // will use later, keeps running into an error
@@ -92,41 +99,43 @@ export default function HomeScreen() {
   }, []);
 
   return (
-    <FlatList
-      data={recentlyViewed}
-      contentContainerStyle={styles.homeScrollContainer}
-      keyExtractor={(item) => item.id}
-      ListEmptyComponent={
-        <>
-          {/* tertiary statement that evaluates what text shows on the home screen */}
-          {allJournals.length == 0 ? (
-            <Text style={styles.homeScreenSubtitle}>
-              No journals? Get started with the Create button below
-            </Text>
-          ) : (
-            <Text style={styles.homeScreenSubtitle}>No recent history</Text>
-          )}
-        </>
-      }
-      ListHeaderComponent={
-        <>
-          <Text style={styles.homeScreenTitle}>Welcome to coddiwomple</Text>
-          {recentlyViewed.length > 0 ? (
-            <>
-              <Text style={styles.homeScreenSubtitle}>Jump back in!</Text>
-              <Button title="Clear History" onPress={clearHistory} />
-            </>
-          ) : null}
-        </>
-      }
-      renderItem={({ item }) => (
-        <View>
-          {/* Encased list items onto pressable buttons */}
-          <Pressable style={styles.recentlyViewedList}>
-            <Text style={styles.journalListTitles}>{item.journalName}</Text>
-          </Pressable>
-        </View>
-      )}
-    />
+    <View style={styles.container}>
+      <FlatList
+        data={recentlyViewed}
+        contentContainerStyle={styles.homeScrollContainer}
+        keyExtractor={(item) => item.id}
+        ListEmptyComponent={
+          <>
+            {/* tertiary statement that evaluates what text shows on the home screen */}
+            {allJournals.length == 0 ? (
+              <Text style={styles.homeScreenSubtitle}>
+                No journals? Get started with the Create button below
+              </Text>
+            ) : (
+              <Text style={styles.homeScreenSubtitle}>No recent history</Text>
+            )}
+          </>
+        }
+        ListHeaderComponent={
+          <>
+            <Text style={styles.homeScreenTitle}>Welcome to coddiwomple</Text>
+            {recentlyViewed.length > 0 ? (
+              <>
+                <Text style={styles.homeScreenSubtitle}>Jump back in!</Text>
+                <Button title="Clear History" onPress={clearHistory} />
+              </>
+            ) : null}
+          </>
+        }
+        renderItem={({ item }) => (
+          <View>
+            {/* Encased list items onto pressable buttons */}
+            <Pressable style={styles.recentlyViewedList}>
+              <Text style={styles.journalListTitles}>{item.journalName}</Text>
+            </Pressable>
+          </View>
+        )}
+      />
+    </View>
   );
 }
