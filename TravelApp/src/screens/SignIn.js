@@ -52,7 +52,7 @@ export default function SignIn() {
 
   // ui
   return (
-    <View style={styles.container}>
+    <View style={styles.authContainer}>
       <Text style={styles.signinTitle}>coddiwomple</Text>
       <Text style={styles.signinSubtitle}>
         [noun] to travel with purpose to an unknown destination
@@ -76,16 +76,6 @@ export default function SignIn() {
       </View>
 
       <View style={styles.signinButtonsContainer}>
-        {/* <Button
-          style={styles.signinButton}
-          title="Sign Up"
-          onPress={signUpHandler}
-        />
-        <Button
-          style={styles.signinButton}
-          title="Log In"
-          onPress={logInHandler}
-        /> */}
         <Pressable style={styles.signinButton} onPress={signUpHandler}>
           <Text>Sign Up</Text>
         </Pressable>

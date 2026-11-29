@@ -244,7 +244,7 @@ export default function Entry({ navigation, route }) {
       {/* journal delete button */}
       <Pressable
         onPress={() => deleteJournal(item.id)}
-        style={styles.signOutButton}
+        style={styles.deleteButton}
       >
         <Text style={{ color: "white", fontWeight: "bold" }}>Delete</Text>
       </Pressable>

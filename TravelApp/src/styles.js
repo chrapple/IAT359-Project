@@ -6,8 +6,8 @@ const styles = StyleSheet.create({
     width: "100%",
     backgroundColor: "#fff",
     alignItems: "center",
-    justifyContent: "center",
-    paddingTop: 200,
+    // justifyContent: "center",
+    paddingTop: 100,
     paddingHorizontal: 30,
   },
   // container2: {
@@ -35,8 +35,19 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 24,
+    marginBottom: 50,
+    fontWeight: "bold",
   },
   // authentication screens styles
+  authContainer: {
+    flex: 1,
+    width: "100%",
+    backgroundColor: "#fff",
+    alignItems: "center",
+    // justifyContent: "center",
+    paddingTop: 200,
+    paddingHorizontal: 30,
+  },
   input: {
     height: 40,
     width: "70%",
@@ -52,7 +63,7 @@ const styles = StyleSheet.create({
     flexDirection: "column",
     width: "100%",
     padding: 10,
-    marginVertical: 50,
+    marginTop: 50,
     justifyContent: "center",
     alignItems: "center",
   },
@@ -76,7 +87,7 @@ const styles = StyleSheet.create({
   },
   signinButtonsContainer: {
     display: "flex",
-    padding: 10,
+    marginTop: 25,
     gap: 20,
     flexDirection: "row",
     flex: 1,
@@ -89,14 +100,6 @@ const styles = StyleSheet.create({
     paddingRight: 30,
     borderRadius: 50,
     backgroundColor: "#d3e7c0",
-  },
-  signOutButton: {
-    marginTop: 50,
-    padding: 15,
-    paddingLeft: 30,
-    paddingRight: 30,
-    borderRadius: 50,
-    backgroundColor: "#ff0800",
   },
   // home screen unique styles
   homeScrollContainer: {
@@ -292,6 +295,13 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 25,
   },
+  deleteButton: {
+    marginTop: 50,
+    padding: 15,
+    paddingHorizontal: 30,
+    borderRadius: 50,
+    backgroundColor: "#ff0800",
+  },
   categoryGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -314,6 +324,26 @@ const styles = StyleSheet.create({
     borderRadius: 25,
     padding: 20,
     marginBottom: 25,
+  },
+  // settings screen styles
+  darkModeContainer: {
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 80,
+  },
+  settingsText: {
+    fontSize: 18,
+    textAlign: "left",
+  },
+  signOutButton: {
+    position: "absolute",
+    bottom: 100,
+
+    padding: 15,
+    paddingHorizontal: 30,
+    borderRadius: 50,
+    backgroundColor: "#ff0800",
   },
 });
 
