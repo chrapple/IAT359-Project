@@ -6,12 +6,15 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createContext, useEffect, useState } from "react";
 import { useColorScheme } from "react-native";
 
+// light theme
 const lightTheme = {
   background: "#fff",
   createCardColour: "#D9D9D9",
   textColour: "#000",
   folderColour: "#D9D9D9",
 };
+
+// dark theme
 const darkTheme = {
   background: "#212121",
   createCardColour: "#454545",
@@ -19,18 +22,17 @@ const darkTheme = {
   folderColour: "#454545",
 };
 
-export const ThemeContext = createContext({
-  darkMode: false,
-  setDarkMode: () => {},
-  colors: lightTheme,
-});
+export const ThemeContext = createContext();
 
+// taken from sites above
+// provider manages the colour themes across the entire app
 export const ThemeProvider = ({ children }) => {
   const colorScheme = useColorScheme();
   const [darkMode, setDarkMode] = useState(null);
   const themeColours = darkMode ? darkTheme : lightTheme;
 
-  // code from lab activity 5
+  // code from lab activity 5 for persistent data
+  // load the settings
   const loadSettings = async () => {
     try {
       const storedDarkMode = await AsyncStorage.getItem("darkMode");
@@ -40,13 +42,13 @@ export const ThemeProvider = ({ children }) => {
     }
   };
 
-  // code from lab activity 5 for persistent data
+  // code from lab activity 5
   useEffect(() => {
     loadSettings();
   }, []);
 
-  // saving settings
   // code from lab activity 5
+  // saving settings
   const saveSettings = async () => {
     try {
       await AsyncStorage.setItem("darkMode", JSON.stringify(darkMode));
@@ -60,6 +62,7 @@ export const ThemeProvider = ({ children }) => {
     saveSettings();
   }, [darkMode]);
 
+  // returned
   return (
     <ThemeContext.Provider
       value={{ darkMode, setDarkMode, theme: themeColours }}
