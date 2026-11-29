@@ -1,11 +1,18 @@
 import { Text, View, FlatList, Pressable } from "react-native";
-import styles from "../styles";
-import { useEffect, useState } from "react";
+import stylesheet from "../styles";
+import { useEffect, useState, useMemo, useContext } from "react";
 import { getDocs, collection, onSnapshot } from "firebase/firestore";
 import { NavigationContainer, useNavigation } from "@react-navigation/native";
 import { db } from "../firebaseConfig";
+import { ThemeContext } from "../ThemeContext";
 
 export default function Journal() {
+  // code for dark mode implementation
+  // calls for colour theme in ThemeContext for UI change
+  const { theme } = useContext(ThemeContext);
+  // passing colour theme determined in ThemeContext to the style sheet
+  const styles = useMemo(() => stylesheet(theme), [theme]);
+
   //array to hold all of the journals we get from firebase
   const [allJournals, setAllJournals] = useState([]);
   const navigation = useNavigation();
@@ -42,7 +49,7 @@ export default function Journal() {
   }, []);
 
   return (
-    <View>
+    <View style={styles.container}>
       {/* <Text>Existing Journals</Text> */}
       <FlatList
         data={allJournals}

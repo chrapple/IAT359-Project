@@ -1,11 +1,12 @@
-import { Text, TextInput, View, Pressable } from "react-native";
-import { useState } from "react";
+import { Text, TextInput, View, Pressable, useColorScheme } from "react-native";
+import { useState, useContext, useMemo } from "react";
 import { firebase_auth } from "../firebaseConfig";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
 } from "firebase/auth";
-import styles from "../styles";
+import stylesheet from "../styles";
+import { ThemeContext } from "../ThemeContext";
 
 export default function SignIn() {
   // useStates are user information
@@ -49,6 +50,12 @@ export default function SignIn() {
     }
   }
   // switching of pages from sign in to the home screen happens in App.js
+
+  // code for dark mode implementation
+  // calls for colour theme in ThemeContext for UI change
+  const { theme } = useContext(ThemeContext);
+  // passing colour theme determined in ThemeContext to the style sheet
+  const styles = useMemo(() => stylesheet(theme), [theme]);
 
   // ui
   return (
