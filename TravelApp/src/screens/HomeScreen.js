@@ -77,7 +77,7 @@ export default function HomeScreen() {
         let journals = [];
 
         querySnapshot.forEach((doc) => {
-          console.log(doc.id, "=>", doc.data());
+          // console.log(doc.id, "=>", doc.data());
           journals.push({
             id: doc.id,
             ...doc.data(),

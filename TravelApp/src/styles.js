@@ -287,15 +287,15 @@ const stylesheet = (theme) =>
       // alignSelf: "flex-start",
       position: "absolute",
       left: 20,
-      top: 30,
+      // top: 30,
     },
     journalTitle: {
       color: theme.textColour,
       fontSize: 33,
       fontWeight: "bold",
       textTransform: "uppercase",
-      marginBottom: 25,
-      marginTop: 50,
+      // marginBottom: 25,
+      // marginTop: 50,
     },
     journalSubtitle: {
       color: theme.textColour,
@@ -368,6 +368,21 @@ const stylesheet = (theme) =>
       borderRadius: 50,
       backgroundColor: "#ff0800",
     },
+    locationsPhotoUploadButtons: {
+      flexDirection: "row",
+      justifyContent: "space-between"
+    },
+    locationsPhotoUploadGrid: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 10,
+      justifyContent: "space-between"
+    },  
+    locationsPhotoPreview: {
+      width: "45%",
+      height: 150,
+      borderRadius: 10
+    }
   });
 
 export default stylesheet;

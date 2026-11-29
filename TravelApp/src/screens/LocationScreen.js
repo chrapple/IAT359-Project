@@ -1,4 +1,4 @@
-import { Text, View, TextInput, Pressable, ScrollView } from "react-native";
+import { Text, View, TextInput, Image, Pressable, ScrollView } from "react-native";
 import { useMemo, useContext } from "react";
 import stylesheet from "../styles";
 import { Feather } from "@react-native-vector-icons/feather";
@@ -14,11 +14,6 @@ export default function LocationScreen({ navigation, route }) {
   const { theme } = useContext(ThemeContext);
   // passing colour theme determined in ThemeContext to the style sheet
   const styles = useMemo(() => stylesheet(theme), [theme]);
-
-  // calling function once when the page loads
-  // useEffect(() => {
-  //     getLocations();
-  // }, [])
 
   return (
     <ScrollView contentContainerStyle={styles.scrollContainer}>
@@ -47,6 +42,22 @@ export default function LocationScreen({ navigation, route }) {
 
       <View>
         <Text>My Photos</Text>
+
+        {/* checking whether there are photos, if so display, if not show text */}
+        {location.photos.length > 0 ? (
+          <View style = {styles.locationsPhotoUploadGrid}>
+            {location.photos.map((photo, index) => (
+              <Image
+                key = {index}
+                // imgbb function from AddLocationScreen (uploadPhoto) returns a url you can access on the web hence why you don't need to retrieve it from the api, can just retrieve straight from the database
+                source = {{uri: photo}}
+                style = {styles.locationsPhotoPreview}
+              />
+            ))}
+          </View>
+        ) : (
+          <Text>No photos have been added.</Text>
+        )}
       </View>
     </ScrollView>
   );

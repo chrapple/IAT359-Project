@@ -3,6 +3,7 @@ import {
   View,
   ScrollView,
   TextInput,
+  Image,
   Pressable,
   TouchableOpacity,
   FlatList,
@@ -16,6 +17,7 @@ import DatePicker from "react-native-ui-datepicker";
 import stylesheet from "../styles";
 import { Feather } from "@react-native-vector-icons/feather";
 import { ThemeContext } from "../ThemeContext";
+import * as ImagePicker from "expo-image-picker";
 
 export default function AddLocationScreen({ navigation, route }) {
   // route params
@@ -35,8 +37,7 @@ export default function AddLocationScreen({ navigation, route }) {
   const [date, setDate] = useState(undefined);
   const [rating, setRating] = useState(0);
   const [notes, setNotes] = useState("");
-  // TO DO:
-  // const [photos, setPhotos] = useState(null);
+  const [photos, setPhotos] = useState([]);
 
   // variables to control the categories dropdown: https://builtin.com/articles/react-native-dropdown
   const [isDropdownVisible, setDropDownVisible] = useState(false);
@@ -74,13 +75,80 @@ export default function AddLocationScreen({ navigation, route }) {
     setDate(undefined);
     setRating(0);
     setNotes("");
+    setPhotos([]);
   }
 
-  // TODO: Add to Firebase
+  console.log(photos);
+
+  // using imgbb api to upload photos since firestore has a limit (used imgbb api in a previous project for cmpt 272, hence why i am using it here as i know how it works :P - tiffany)
+  // https://api.imgbb.com/
+  async function uploadPhoto(photo) {
+    const photoData = new FormData();
+
+    // need to split after the comma as that is the base64 information that imgbb api needs to properly upload
+    photoData.append("image", photo.split(",")[1]);
+    
+    // uploading the photoData to imgbb to store
+    const response = await fetch ("https://api.imgbb.com/1/upload?key=1c5dd4c7ebbfb81e8f12a42150fef11e", {
+      method: "POST",
+      body: photoData
+    });
+
+    const data = await response.json();
+    return data.data.url;
+  }
+
+
+  // pickImage and uploadImage are the same from Create.js page, but instead of setting one image, it sets the image into an array (since users can upload multiple) by using spread operator to add new imgs (base64) into the photos array 
+
+  // DOCUMENTATION: (do the same to takePhoto function)
+  // https://docs.expo.dev/versions/latest/sdk/imagepicker/
+  async function pickImage() {
+      // getting the image the user picked
+      const result = await ImagePicker.launchImageLibraryAsync({
+        allowsEditing: true,
+        mediaTypes: ["images"],
+        // firestore has a limit of 1 MB so reduce quality and allow editing
+        // try lowering quality even more if not working
+        base64: true,
+      });
+  
+      // setting the image picked as the one that will be used
+      if (!result.canceled) {
+        // image data needs to be a base64 string (probably the right answer on the midterm lol) so replaced uri with base64
+        // need the data:image/jpeg;base64 so that it can be read by Image element
+        setPhotos((imgs) => [...imgs, `data:image/jpeg;base64,${result.assets[0].base64}`]);
+      }
+    }
+  
+  async function takePhoto() {
+      // first we need permission to use the phones camera
+      const permResult = await ImagePicker.requestCameraPermissionsAsync();
+  
+      if (!permResult.granted) {
+        Alert.alert("Permission to use the camera is required.");
+        return;
+      }
+  
+      // this opens the camera and allows the user to take a photo
+      const result = await ImagePicker.launchCameraAsync({
+        allowsEditing: true,
+        base64: true,
+      });
+  
+      // sets the image taken as the image they will use
+      if (!result.canceled) {
+        setPhotos((imgs) => [...imgs, `data:image/jpeg;base64,${result.assets[0].base64}`]);
+      }
+    }
+
   // creating a subcollection within the journals collection (only creates if it's the first location added)
   // adds new locations into the subcollection with category id to reference back to when displaying locations of a specific category (since we are using a filtering system it's important to keep the category id to match)
   async function addLocation() {
     try {
+      // followed this to map an async function as i didn't know how: https://stackoverflow.com/questions/40140149/use-async-await-with-array-map
+      const allPhotos = await Promise.all(photos.map(async (photo) => {return await uploadPhoto(photo)}));
+      
       const docRef = await addDoc(
         collection(db, "journals", journalID, "locations"),
         {
@@ -92,6 +160,7 @@ export default function AddLocationScreen({ navigation, route }) {
           rating: rating,
           notes: notes,
           // TODO: photos
+          photos: allPhotos,
         },
       );
       clearFields();
@@ -154,19 +223,10 @@ export default function AddLocationScreen({ navigation, route }) {
         {isDropdownVisible && (
           <View>
             {categories.map((item) => (
-              <TouchableOpacity onPress={() => handleSelect(item)}>
+              <TouchableOpacity onPress={() => handleSelect(item)}key = {item.id}>
                 <Text>{item.name}</Text>
               </TouchableOpacity>
             ))}
-            {/* <FlatList
-                            data = {categories}
-                            keyExtractor={(item) => item.id}
-                            renderItem = {({item}) => (
-                                <TouchableOpacity onPress = {() => handleSelect(item)}>
-                                    <Text>{item.name}</Text>
-                                </TouchableOpacity>
-                            )}
-                        /> */}
           </View>
         )}
       </View>
@@ -213,6 +273,27 @@ export default function AddLocationScreen({ navigation, route }) {
       {/* TODO: Styling for Photos */}
       <View style={styles.createInputContainer}>
         <Text style={styles.subheader}>Photo Gallery</Text>
+        
+        <View style={styles.locationsPhotoUploadButtons}>
+          <Pressable onPress={pickImage} style={styles.testingButton}>
+            <Text>Select Photo</Text>
+          </Pressable>
+          <Pressable onPress={takePhoto} style={styles.testingButton}>
+            <Text>Take Photo</Text>
+          </Pressable>
+        </View>
+
+        {/* checks if there's an image, if not it will show text, otherwise it will display the image */}
+        <View style = {styles.locationsPhotoUploadGrid}>
+          {photos.map((photo, index) => (
+            <Image
+              key = {index}
+              source = {{uri: photo}}
+              style = {styles.locationsPhotoPreview}
+            />
+          ))}
+        </View>
+       
       </View>
 
       <Pressable

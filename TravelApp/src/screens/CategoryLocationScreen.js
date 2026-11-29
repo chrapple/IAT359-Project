@@ -80,7 +80,6 @@ export default function AddLocationScreen({ navigation, route }) {
               key={item.id}
               style={styles.locationCard}
               onPress={() => {
-                console.log("navigating...");
                 navigation.navigate("LocationScreen", { location: item });
               }}
             >
