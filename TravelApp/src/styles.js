@@ -428,6 +428,7 @@ const stylesheet = (theme) =>
       backgroundColor: "white",
       borderRadius: 10,
       paddingLeft: 12,
+      paddingRight: 12,
       paddingVertical: 15
     },
     selectedPhotoModal: {
