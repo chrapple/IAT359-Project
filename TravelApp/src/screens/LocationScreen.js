@@ -1,13 +1,15 @@
-import { Text, View, TextInput, Image, Pressable, ScrollView } from "react-native";
-import { useMemo, useContext } from "react";
+import { Text, View, TextInput, Image, Pressable, ScrollView, Modal } from "react-native";
+import { useMemo, useContext, useState } from "react";
 import stylesheet from "../styles";
 import { Feather } from "@react-native-vector-icons/feather";
 import { ThemeContext } from "../ThemeContext";
+import StarRating from "react-native-star-rating-widget";
 
 export default function LocationScreen({ navigation, route }) {
   // route params
   const { location } = route.params;
-  // console.log(location);
+
+  const [selectedPhoto, setSelectedPhoto] = useState(null);
 
   // code for dark mode implementation
   // calls for colour theme in ThemeContext for UI change
@@ -28,36 +30,91 @@ export default function LocationScreen({ navigation, route }) {
         <Text style={styles.subheader}>{location.locationName}</Text>
       </View>
 
-      <View>
-        <Text>Address</Text>
-        <Text>{location.location}</Text>
-        <Text>My Rating</Text>
-        <Text>{location.rating}</Text>
+      <View style = {styles.locationScreenInfoContainer}>
+        <View>
+          <Text style = {styles.subheader2}>Address</Text>
+          <Text>{location.location}</Text>
+        </View>
+        <View>
+          <Text style = {styles.subheader2}>My Rating</Text>
+          <StarRating
+            rating = {location.rating}
+            starSize = {26}
+          />
+        </View>
+        <View style = {styles.locationScreenInfoEdit}>
+          <View>
+            <Text style = {styles.subheader2}>Date Visited</Text>
+            <Text>{location.dateVisited?.toDate().toLocaleDateString()}</Text>
+          </View>
+          <Pressable style = {styles.testingButton}>
+            <Text>Edit</Text>
+          </Pressable>
+        </View>
       </View>
 
-      <View>
-        <Text>My Notes</Text>
-        <Text>{location.notes}</Text>
+      <View style = {styles.locationScreenInfoContainer}>
+        <View style = {styles.locationScreenInfoEdit}>
+          <Text style = {styles.subheader2}>My Notes</Text>
+          <Pressable style = {styles.testingButton}>
+            <Text>Edit</Text>
+          </Pressable>
+        </View>
+        <Text style = {styles.locationScreenNotes}>{location.notes}</Text>
       </View>
 
-      <View>
-        <Text>My Photos</Text>
+      <View style = {styles.locationScreenInfoContainer}>
+        <View style = {styles.locationScreenInfoEdit}>
+          <Text style = {styles.subheader2}>My Photos</Text>
+          <Pressable style = {styles.testingButton}>
+            <Text>Add</Text>
+          </Pressable>
+        </View>
 
         {/* checking whether there are photos, if so display, if not show text */}
         {location.photos.length > 0 ? (
           <View style = {styles.locationsPhotoUploadGrid}>
             {location.photos.map((photo, index) => (
-              <Image
+              <Pressable 
                 key = {index}
-                // imgbb function from AddLocationScreen (uploadPhoto) returns a url you can access on the web hence why you don't need to retrieve it from the api, can just retrieve straight from the database
-                source = {{uri: photo}}
-                style = {styles.locationsPhotoPreview}
-              />
+                onPress = {() => setSelectedPhoto(photo)}
+              >
+                <Image
+                  // imgbb function from AddLocationScreen (uploadPhoto) returns a url you can access on the web hence why you don't need to retrieve it from the api, can just retrieve straight from the database
+                  source = {{uri: photo}}
+                  style = {styles.locationsPhotoPreview}
+                />
+              </Pressable>
             ))}
           </View>
         ) : (
           <Text>No photos have been added.</Text>
         )}
+
+        {/* modal showing an enlarged image of the photo the user selected, only becomes visible once the selected photo has an object in it (changed when user clicks the smaller photo in the grid) and closes when the selected photo is set to null (when the user clicks X) */}
+        <Modal
+          animationType = "fade"
+          transparent = {true}
+          visible = {selectedPhoto !== null}
+          onRequestClose = {() => setSelectedPhoto(null)}
+        >
+          <View style = {styles.modalContainer}>
+            <View style = {styles.selectedPhotoModalView}>
+              <Pressable onPress = {() => setSelectedPhoto(null)} style={styles.selectedPhotoBack}>
+                <Feather name="x" size={32} color={theme.textColour} />
+              </Pressable>
+
+              <Image 
+                source = {{uri: selectedPhoto}}
+                style = {styles.selectedPhotoModal}
+              />
+
+              <Pressable style = {styles.deletePhotoButton}>
+                <Text style={{ color: "white", fontWeight: "bold" }}>Delete Photo</Text>
+              </Pressable>
+            </View>
+          </View>
+        </Modal>
       </View>
     </ScrollView>
   );

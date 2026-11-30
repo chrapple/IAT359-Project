@@ -78,8 +78,6 @@ export default function AddLocationScreen({ navigation, route }) {
     setPhotos([]);
   }
 
-  console.log(photos);
-
   // using imgbb api to upload photos since firestore has a limit (used imgbb api in a previous project for cmpt 272, hence why i am using it here as i know how it works :P - tiffany)
   // https://api.imgbb.com/
   async function uploadPhoto(photo) {
@@ -115,7 +113,7 @@ export default function AddLocationScreen({ navigation, route }) {
   
       // setting the image picked as the one that will be used
       if (!result.canceled) {
-        // image data needs to be a base64 string (probably the right answer on the midterm lol) so replaced uri with base64
+        // image data needs to be a base64 string so replaced uri with base64
         // need the data:image/jpeg;base64 so that it can be read by Image element
         setPhotos((imgs) => [...imgs, `data:image/jpeg;base64,${result.assets[0].base64}`]);
       }
@@ -201,13 +199,14 @@ export default function AddLocationScreen({ navigation, route }) {
           <Pressable
             key={index}
             onPress={() => {
-              // .formatted is part of the api response and returns the formatted version of the location selected rather than the full object
+              // .address_line2 is part of api response and returns the address (i.e., 123 Main Street)
+              // .name is part of the api response and returns the name of the location (i.e., Superstore)
               setLocation(location.address_line2);
               setLocationName(location.name);
               setSuggestedLocation([]);
             }}
           >
-            {/* <Text>{location.name}</Text> */}
+            {/* .formatted is part of the api response and returns the formatted version of the location selected rather than the full object */}
             <Text>{location.formatted}</Text>
           </Pressable>
         ))}
@@ -256,6 +255,7 @@ export default function AddLocationScreen({ navigation, route }) {
           onChange={setRating}
           step={"full"}
           animationConfig={{ scale: 1 }}
+          starSize = {32}
         />
       </View>
 
