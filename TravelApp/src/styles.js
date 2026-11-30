@@ -324,14 +324,19 @@ const stylesheet = (theme) =>
       backgroundColor: "#ff0800",
     },
     categoryGrid: {
+      justifyContent: "space-between",
       flexDirection: "row",
       flexWrap: "wrap",
       gap: 20,
     },
+    categoryView: {
+      width: "85%",
+      gap: 10
+    },
     categoryFolder: {
-      width: 180,
+      width: 160,
       backgroundColor: theme.folderColour,
-      padding: 50,
+      padding: 40,
       borderRadius: 10,
       alignItems: "center",
     },
