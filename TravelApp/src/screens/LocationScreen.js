@@ -19,14 +19,25 @@ export default function LocationScreen({ navigation, route }) {
   // passing colour theme determined in ThemeContext to the style sheet
   const styles = useMemo(() => stylesheet(theme), [theme]);
 
-  async function updateNotes() {
+  const [editNotes, setEditNotes] = useState(false);
+  const [notes, setNotes] = useState(location.notes || "");
 
+  async function updateNotes() {
+    try {
+      await updateDoc(doc(db, "journals", journalID, "locations", location.id), {
+        notes: notes
+      })
+
+      setEditNotes(false);
+    } catch (e) {
+      console.log("Error updating your notes:", e)
+    }
   }
 
-  // similar function to deleteJournal in Entry.js but this function deletes the specific location
-  async function deleteLocation(id) {
+  // similar function to deleteJournal in Entry.js but this function deletes the specific location from the locations subcollection
+  async function deleteLocation() {
     try {
-      await deleteDoc(doc(db, "journals", journalID, "locations", id))
+      await deleteDoc(doc(db, "journals", journalID, "locations", location.id))
       navigation.goBack();
     } catch (e) {
       console.log ("Error occured while deleting location: ", e);
@@ -75,11 +86,36 @@ export default function LocationScreen({ navigation, route }) {
       <View style = {styles.locationScreenInfoContainer}>
         <View style = {styles.locationScreenInfoEdit}>
           <Text style = {styles.subheader2}>My Notes</Text>
-          <Pressable style = {styles.testingButton}>
-            <Text>Edit</Text>
+          <Pressable 
+            style = {styles.testingButton}
+            // if the value of editNotes is true (the user has pressed edit) then if they press the button it will call updateNotes and update the notes in firebase, if the value is false (they have not pressed the edit button) then it will set the edit notes value to true and allow users to edit their notes
+            onPress = {() => {
+              if (editNotes) {
+                updateNotes();
+              } else {
+                setEditNotes(true)
+              }
+            }}
+          >
+            {/* conditional render if edit notes it true then displays save button, otherwise edit button */}
+            {editNotes ? (
+              <Text>Save</Text>
+            ) : (
+              <Text>Edit</Text>
+            )}
           </Pressable>
         </View>
-        <Text style = {styles.locationScreenNotes}>{location.notes}</Text>
+        {editNotes ? (
+          <TextInput
+            value = {notes}
+            onChangeText = {setNotes}
+            defaultValue = {location.notes}
+            // multiline: https://reactnative.dev/docs/textinput
+            multiline
+          />
+        ) : (
+          <Text style = {styles.locationScreenNotes}>{notes}</Text>
+        )}
       </View>
 
       <View style = {styles.locationScreenInfoContainer}>
