@@ -13,7 +13,7 @@ import MapView, { Marker } from "react-native-maps";
 import * as Location from "expo-location";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useState, useEffect, useMemo, useContext } from "react";
-import { doc, deleteDoc, updateDoc, arrayUnion, onSnapshot } from "firebase/firestore";
+import { doc, deleteDoc, updateDoc, arrayUnion, onSnapshot, collection } from "firebase/firestore";
 import { db } from "../firebaseConfig";
 import { Feather } from "@react-native-vector-icons/feather";
 import { ThemeContext } from "../ThemeContext";
@@ -160,7 +160,7 @@ export default function Entry({ navigation, route }) {
   //         name: entry.name,
   //       }))
   //     : null;
-  
+
   // visibility state of the add category modal
   const [modalVisible, setModalVisible] = useState(false);
   const [newCategory, setNewCategory] = useState("");
@@ -194,7 +194,7 @@ export default function Entry({ navigation, route }) {
   async function getCategories() {
     try {
       const unsub = onSnapshot(doc(db, "journals", item.id), (docSnapshot) => {
-        
+
         // using docSnapshot as it holds the data for one singular document (journal) within the collection (journals)
         const data = docSnapshot.data();
         // setting the categories as the newest version of allCategoires from the database to render in real time
@@ -207,15 +207,50 @@ export default function Entry({ navigation, route }) {
       console.error("Error retrieveing journals: ", e);
     }
   }
-  
-    //using useEffect to call the getCategories to display the categories in real time (whenever a user adds a new one they won't need to leave and come back to the journal to see the changes)
-    useEffect(() => {
-      getCategories();
-    }, []);
+
+  //using useEffect to call the getCategories to display the categories in real time (whenever a user adds a new one they won't need to leave and come back to the journal to see the changes)
+  useEffect(() => {
+    getCategories();
+  }, []);
+
+
+  // Map Markers
+  const [pins, setPins] = useState([]);
+
+  useEffect(() => {
+    return onSnapshot(
+      collection(db, "journals", item.id, "locations"),
+      async (querySnapshot) => {
+
+        // Need to geocode pins because theyre addresses in the database
+        // Uses Promise.all() because .forEach() apparently doesnt work if there are awaits and the whole thing doesnt work
+        // DOCUMENTATION: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all
+        const geocodedPins = await Promise.all(
+          querySnapshot.docs.map(async (docSnapshot) => {
+            const data = docSnapshot.data();
+            const coords = await Location.geocodeAsync(data.location);
+
+            if (coords.length > 0) {
+              return {
+                id: docSnapshot.id,
+                ...data,
+                latitude: coords[0].latitude,
+                longitude: coords[0].longitude,
+              };
+            }
+            return null;
+          })
+        );
+
+        setPins(geocodedPins);
+      }
+    );
+  }, []);
+
 
   return (
     <ScrollView contentContainerStyle={styles.scrollContainer}>
-      <View style = {styles.pageHeader}>
+      <View style={styles.pageHeader}>
         <Pressable
           style={styles.journalBackButton}
           onPress={() => navigation.goBack()}
@@ -251,17 +286,17 @@ export default function Entry({ navigation, route }) {
       {/* Buttons to add/edit journal */}
       <View style={styles.entryButtons}>
         <Button
-          title = "Location"
-          onPress = {() =>
+          title="Location"
+          onPress={() =>
             navigation.navigate("AddLocationScreen", {
               journalID: item.id,
               categories: item.allCategories || [],
             })
           }
         />
-        <Button 
-          title = "Category" 
-          onPress = {() => setModalVisible(true)}
+        <Button
+          title="Category"
+          onPress={() => setModalVisible(true)}
         />
         <Button title="Edit" />
       </View>
@@ -269,18 +304,18 @@ export default function Entry({ navigation, route }) {
       {/* creating the modal users see for adding categories */}
       {/* react native modal documentation: https://reactnative.dev/docs/modal */}
       <Modal
-        animationType = "fade"
-        transparent = {true}
-        visible = {modalVisible}
-        onRequestClose = {() => setModalVisible(!modalVisible)}
+        animationType="fade"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={() => setModalVisible(!modalVisible)}
       >
-        <View style = {styles.modalContainer}>
-          <View style = {styles.modalView}>
-            <View style = {styles.pageHeader}>
-              <Pressable onPress = {() => setModalVisible(!modalVisible)} style={styles.journalBackButton}>
+        <View style={styles.modalContainer}>
+          <View style={styles.modalView}>
+            <View style={styles.pageHeader}>
+              <Pressable onPress={() => setModalVisible(!modalVisible)} style={styles.journalBackButton}>
                 <Feather name="x" size={32} color={theme.textColour} />
               </Pressable>
-              <Text style = {styles.subheader}>Add New Category</Text>
+              <Text style={styles.subheader}>Add New Category</Text>
             </View>
 
             <View>
@@ -293,7 +328,7 @@ export default function Entry({ navigation, route }) {
               />
             </View>
 
-            <Pressable onPress = {() => addNewCategory()}>
+            <Pressable onPress={() => addNewCategory()}>
               <Feather name="plus" size={24} color={theme.textColour} />
               <Text>Add Category</Text>
             </Pressable>
@@ -303,12 +338,25 @@ export default function Entry({ navigation, route }) {
       </Modal>
 
       {/*create the map view, pass the location found in the async function into the initial region*/}
-      <MapView style={styles.journalMap} initialRegion={journalLoc} />
+      <MapView style={styles.journalMap} initialRegion={journalLoc}>
+        {pins.map((pin) =>
+          // Check if pin/marker/location exists
+          pin && (
+            <Marker
+              key={pin.id}
+              coordinate={{
+                latitude: pin.latitude,
+                longitude: pin.longitude,
+              }}
+              title={pin.location}
+            />
+          ))}
+      </MapView>
 
       {/* Adding text between array string items: https://dev.to/ofthewildfire/javascript-string-manipulation-how-to-use-split-reverse-and-join-4ojf */}
       {/* {categories ? <Text style={styles.journalCategories}>{categories.join(", ")}</Text> : <Text style={styles.journalCategories}>No categories</Text>} */}
 
-      <View style = {styles.categoryView}>
+      <View style={styles.categoryView}>
         <Text style={styles.subheader}>Categories</Text>
         {categories.length > 0 ? (
           <View style={styles.categoryGrid}>
