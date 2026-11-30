@@ -17,7 +17,7 @@ const stylesheet = (theme) =>
       alignItems: "center",
       // justifyContent: "center",
       paddingTop: 50,
-      paddingBottom: 80,
+      paddingBottom: 40,
       position: "relative",
       // width: "100%"
     },
@@ -321,6 +321,10 @@ const stylesheet = (theme) =>
       paddingHorizontal: 30,
       borderRadius: 50,
       backgroundColor: "#ff0800",
+    },
+    deleteButtonFont: {
+      color: "white",
+      fontWeight: "bold"
     },
     categoryGrid: {
       justifyContent: "space-between",

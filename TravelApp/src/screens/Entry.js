@@ -201,10 +201,10 @@ export default function Entry({ navigation, route }) {
     }
   }
   
-    //using useEffect to call the getCategories to display the categories in real time (whenever a user adds a new one they won't need to leave and come back to the journal to see the changes)
-    useEffect(() => {
-      getCategories();
-    }, []);
+  //using useEffect to call the getCategories to display the categories in real time (whenever a user adds a new one they won't need to leave and come back to the journal to see the changes)
+  useEffect(() => {
+    getCategories();
+  }, []);
 
   return (
     <ScrollView contentContainerStyle={styles.scrollContainer}>

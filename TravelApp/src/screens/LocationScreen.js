@@ -4,10 +4,12 @@ import stylesheet from "../styles";
 import { Feather } from "@react-native-vector-icons/feather";
 import { ThemeContext } from "../ThemeContext";
 import StarRating from "react-native-star-rating-widget";
+import { db } from "../firebaseConfig";
+import { doc, deleteDoc, updateDoc, onSnapshot } from "firebase/firestore";
 
 export default function LocationScreen({ navigation, route }) {
   // route params
-  const { location } = route.params;
+  const { location, journalID } = route.params;
 
   const [selectedPhoto, setSelectedPhoto] = useState(null);
 
@@ -16,6 +18,20 @@ export default function LocationScreen({ navigation, route }) {
   const { theme } = useContext(ThemeContext);
   // passing colour theme determined in ThemeContext to the style sheet
   const styles = useMemo(() => stylesheet(theme), [theme]);
+
+  async function updateNotes() {
+
+  }
+
+  // similar function to deleteJournal in Entry.js but this function deletes the specific location
+  async function deleteLocation(id) {
+    try {
+      await deleteDoc(doc(db, "journals", journalID, "locations", id))
+      navigation.goBack();
+    } catch (e) {
+      console.log ("Error occured while deleting location: ", e);
+    }
+  }
 
   return (
     <ScrollView contentContainerStyle={styles.scrollContainer}>
@@ -40,6 +56,9 @@ export default function LocationScreen({ navigation, route }) {
           <StarRating
             rating = {location.rating}
             starSize = {26}
+            // makes it so users can't change the rating unless they're in the edit screen (display purposes only) hence the empty onchange function, otherwise error
+            onChange = {() => {}}
+            animationConfig={{ scale: 1 }}
           />
         </View>
         <View style = {styles.locationScreenInfoEdit}>
@@ -110,12 +129,19 @@ export default function LocationScreen({ navigation, route }) {
               />
 
               <Pressable style = {styles.deletePhotoButton}>
-                <Text style={{ color: "white", fontWeight: "bold" }}>Delete Photo</Text>
+                <Text style={styles.deleteButtonFont}>Delete Photo</Text>
               </Pressable>
             </View>
           </View>
         </Modal>
       </View>
+
+      <Pressable 
+        style = {styles.deleteButton}
+        onPress = {() => deleteLocation(location.id)}
+      >
+          <Text style = {styles.deleteButtonFont}>Delete Location</Text>
+      </Pressable>
     </ScrollView>
   );
 }
