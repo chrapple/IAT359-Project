@@ -11,19 +11,13 @@ const stylesheet = (theme) =>
       paddingTop: 100,
       paddingHorizontal: 30,
     },
-    // container2: {
-    //   flex: 1,
-    //   backgroundColor: theme.background,
-    //   alignItems: "center",
-    //   paddingTop: 25
-    // },
     scrollContainer: {
       flexGrow: 1,
       backgroundColor: theme.background,
       alignItems: "center",
       // justifyContent: "center",
       paddingTop: 50,
-      paddingBottom: 80,
+      paddingBottom: 40,
       position: "relative",
       // width: "100%"
     },
@@ -158,6 +152,11 @@ const stylesheet = (theme) =>
       color: theme.textColour,
       fontSize: 20,
       fontWeight: "bold",
+    },
+    subheader2: {
+      color: theme.textColour,
+      fontSize: 16,
+      fontWeight: "bold"
     },
     createInput: {
       flex: 1,
@@ -323,18 +322,22 @@ const stylesheet = (theme) =>
       borderRadius: 50,
       backgroundColor: "#ff0800",
     },
+    deleteButtonFont: {
+      color: "white",
+      fontWeight: "bold"
+    },
     categoryGrid: {
       justifyContent: "space-between",
       flexDirection: "row",
       flexWrap: "wrap",
-      gap: 20,
+      rowGap: 20,
     },
     categoryView: {
       width: "85%",
       gap: 10
     },
     categoryFolder: {
-      width: 160,
+      width: 165,
       backgroundColor: theme.folderColour,
       padding: 40,
       borderRadius: 10,
@@ -384,8 +387,8 @@ const stylesheet = (theme) =>
       justifyContent: "space-between"
     },  
     locationsPhotoPreview: {
-      width: "45%",
-      height: 150,
+      width: 135,
+      height: 165,
       borderRadius: 10
     },
     modalContainer: {
@@ -401,6 +404,61 @@ const stylesheet = (theme) =>
       borderRadius: 25,
       paddingTop: 25
     },
+
+    // LOCATION SCREEN STYLES
+    locationScreenInfoContainer: {
+      backgroundColor: theme.createCardColour,
+      borderRadius: 25,
+      padding: 20,
+      gap: 15,
+      width: "80%",
+      marginBottom: 25
+    },
+    locationScreenInfoEdit: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center"
+    },
+    locationScreenInfoSave: {
+      flexDirection: "column",
+      justifyContent: "space-between",
+      alignItems: "center"
+    },
+    locationScreenNotes: {
+      backgroundColor: "white",
+      borderRadius: 10,
+      paddingLeft: 12,
+      paddingRight: 12,
+      paddingVertical: 15
+    },
+    selectedPhotoModal: {
+      width: "85%",
+      height: "70%",
+      borderRadius: 15,
+      marginTop: 20
+    },
+    selectedPhotoModalView: {
+      width: "85%",
+      height: "60%",
+      borderRadius: 25,
+      paddingTop: 25,
+      backgroundColor: "white",
+      alignItems: "center",
+      justifyContent: "center"
+    },
+    selectedPhotoBack: {
+      position: "absolute",
+      top: 15,
+      left: 15
+    },
+    deletePhotoButton: {
+      marginTop: 25,
+      padding: 15,
+      paddingHorizontal: 30,
+      borderRadius: 50,
+      backgroundColor: "#ff0800",
+    }
+
   });
 
 export default stylesheet;

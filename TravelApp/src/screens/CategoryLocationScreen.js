@@ -7,7 +7,7 @@ import {
   ScrollView,
 } from "react-native";
 import { useState, useEffect, useMemo, useContext } from "react";
-import { collection, getDocs, query, where } from "firebase/firestore";
+import { collection, getDocs, query, where, onSnapshot, querySnapshot } from "firebase/firestore";
 import { db } from "../firebaseConfig";
 import stylesheet from "../styles";
 import { Feather } from "@react-native-vector-icons/feather";
@@ -25,6 +25,7 @@ export default function AddLocationScreen({ navigation, route }) {
   const styles = useMemo(() => stylesheet(theme), [theme]);
 
   const [locations, setLocations] = useState([]);
+  // const [allLocations, setAllLocations] = useState([])
 
   // function to query the firebase database for locations that have the same category id as the given category
   async function getLocations() {
@@ -56,6 +57,36 @@ export default function AddLocationScreen({ navigation, route }) {
     getLocations();
   }, []);
 
+  // this function listens for changes in locations subcollection of the journal so when users delete a journal it the CategoryLocationScreen (displaying all locations) will update automatically to reflect the changes 
+  // similar to the getJournals (from Journals.js) and getCategories (from Entry.js)
+  async function updateLocations() {
+    try {
+      const unsub = onSnapshot(collection(db, "journals", journalID, "locations"), (querySnapshot) => {
+        let updatedLocations = [];
+
+        querySnapshot.forEach((doc) => {
+          updatedLocations.push({
+            id: doc.id,
+            ...doc.data(),
+          });
+        });
+
+        // calling the getLocations function with the array of updatedLocations
+        getLocations(updatedLocations)
+      });
+
+      // return unsub to stop listening for changes when not on the page (saving phone resources)
+      return unsub;
+    } catch (e) {
+      console.error("Error updating changed locations: ", e);
+    }
+  }
+
+  //using useEffect to call the updateLocations to display all the locations as they're changed/updated in real time (deleting)
+  useEffect(() => {
+    updateLocations();
+  }, []);
+
   return (
     <ScrollView contentContainerStyle={styles.scrollContainer}>
       <View style={styles.pageHeader}>
@@ -80,7 +111,7 @@ export default function AddLocationScreen({ navigation, route }) {
               key={item.id}
               style={styles.locationCard}
               onPress={() => {
-                navigation.navigate("LocationScreen", { location: item });
+                navigation.navigate("LocationScreen", { location: item, journalID: journalID });
               }}
             >
               <Text>{item.locationName}</Text>
