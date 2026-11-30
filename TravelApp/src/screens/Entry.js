@@ -56,7 +56,6 @@ export default function Entry({ navigation, route }) {
       }
       recentHistory.unshift(item);
       await AsyncStorage.setItem("journal", JSON.stringify(recentHistory));
-      // console.log(recentHistory);
     } catch (error) {
       console.log(error);
     }
@@ -70,7 +69,6 @@ export default function Entry({ navigation, route }) {
       // source documentation: https://docs.expo.dev/versions/latest/sdk/location/#locationgeocodeasyncaddress
       // attempts to find most suitable coordinates for location field in the item
       const locationToFind = await Location.geocodeAsync(item.location);
-      // console.log(locationToFind);
       // if the coordinates have been found and exist,
       // format the coordinates for longitude and latitude of the first index (best fit) find
       if (locationToFind.length > 0) {
@@ -80,7 +78,6 @@ export default function Entry({ navigation, route }) {
           latitudeDelta: 0.2,
           longitudeDelta: 0.2,
         };
-        // console.log(foundLocation);
         // set the location of this journal entry to the coordinates above
         setJournalLoc(foundLocation);
 
@@ -120,10 +117,8 @@ export default function Entry({ navigation, route }) {
         longitude: location.longitude,
       });
 
-      // console.log(country);
       // getting the country name to then pass into the api call
       const countryName = country[0].country;
-      // console.log(countryName);
 
       // calling https://restcountries.com/ api to get the journal location country flag to display
       const response = await fetch(
@@ -135,8 +130,6 @@ export default function Entry({ navigation, route }) {
         },
       );
       const data = await response.json();
-
-      // console.log(data.data.objects[0]);
 
       // setting the country flag as the associated png from fetch
       // properties of the api fetch can be found here: https://restcountries.com/

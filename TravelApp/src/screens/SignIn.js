@@ -25,7 +25,6 @@ export default function SignIn() {
         password,
       );
       // pops up if success
-      console.log(response);
       alert("Success." + email + " has been signed up.");
     } catch (error) {
       // in the case that an error occurs so that the system doesn't crash
@@ -40,7 +39,6 @@ export default function SignIn() {
       // tells firebase to log in a user with these details
       const response = await signInWithEmailAndPassword(auth, email, password);
       // pops up if success
-      console.log(response);
       alert("Welcome back, " + email + ".");
     } catch (error) {
       // in the case that an error occurs so that the system doesn't crash
