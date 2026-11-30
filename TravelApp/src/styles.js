@@ -382,7 +382,20 @@ const stylesheet = (theme) =>
       width: "45%",
       height: 150,
       borderRadius: 10
-    }
+    },
+    modalContainer: {
+      flex: 1,
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: "rgba(0, 0, 0, 0.3)",
+    },
+    modalView: {
+      backgroundColor: "white",
+      width: "85%",
+      height: "50%",
+      borderRadius: 25,
+      paddingTop: 25
+    },
   });
 
 export default stylesheet;
