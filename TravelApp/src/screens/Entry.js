@@ -167,8 +167,6 @@ export default function Entry({ navigation, route }) {
         name: newCategory
       }
 
-      // const updatedCategories = [...(item.allCategories), categoryInfo]
-
       // using updateDoc and arrayUnion to update the allCategories in the database to reflect the new one too: https://firebase.google.com/docs/firestore/manage-data/add-data
       // updateDoc will allow you to update specific fields in the doc without overwritting everything else 
       // arrayUnion will add the new category into the allCategories array

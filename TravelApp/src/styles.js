@@ -419,6 +419,11 @@ const stylesheet = (theme) =>
       justifyContent: "space-between",
       alignItems: "center"
     },
+    locationScreenInfoSave: {
+      flexDirection: "column",
+      justifyContent: "space-between",
+      alignItems: "center"
+    },
     locationScreenNotes: {
       backgroundColor: "white",
       borderRadius: 10,

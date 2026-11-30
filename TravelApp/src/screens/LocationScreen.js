@@ -6,6 +6,7 @@ import { ThemeContext } from "../ThemeContext";
 import StarRating from "react-native-star-rating-widget";
 import { db } from "../firebaseConfig";
 import { doc, deleteDoc, updateDoc, onSnapshot } from "firebase/firestore";
+import DatePicker from "react-native-ui-datepicker";
 
 export default function LocationScreen({ navigation, route }) {
   // route params
@@ -19,9 +20,11 @@ export default function LocationScreen({ navigation, route }) {
   // passing colour theme determined in ThemeContext to the style sheet
   const styles = useMemo(() => stylesheet(theme), [theme]);
 
+  // variables for editing notes
   const [editNotes, setEditNotes] = useState(false);
   const [notes, setNotes] = useState(location.notes || "");
 
+  // function that updates the users edited notes in the firebase database (similar to addNewCategory in Entry.js)
   async function updateNotes() {
     try {
       await updateDoc(doc(db, "journals", journalID, "locations", location.id), {
@@ -31,6 +34,25 @@ export default function LocationScreen({ navigation, route }) {
       setEditNotes(false);
     } catch (e) {
       console.log("Error updating your notes:", e)
+    }
+  }
+
+  // variables for editing general info (rating and date visited)
+  const [editGenInfo, setEditGenInfo] = useState(false);
+  const [rating, setRating] = useState(location.rating || 0);
+  {/* in order to use in the edit mode we first need to convert from a firebase timestamp into a js date object so DatePicker understands the date object: https://firebase.google.com/docs/reference/js/v8/firebase.firestore.Timestamp (similar to Entry.js where we had to change from firebase timestamp object to js date object*/}
+  const [date, setDate] = useState(location.dateVisited.toDate() || undefined);
+
+  async function updateGenInfo() {
+    try {
+      await updateDoc(doc(db, "journals", journalID, "locations", location.id), {
+        rating: rating,
+        date: date
+      })
+
+      setEditGenInfo(false);
+    } catch (e) {
+      console.log("Error updating location general information:", e)
     }
   }
 
@@ -65,20 +87,51 @@ export default function LocationScreen({ navigation, route }) {
         <View>
           <Text style = {styles.subheader2}>My Rating</Text>
           <StarRating
-            rating = {location.rating}
+            rating = {rating}
             starSize = {26}
-            // makes it so users can't change the rating unless they're in the edit screen (display purposes only) hence the empty onchange function, otherwise error
-            onChange = {() => {}}
+            // makes it so users can't change the rating (display purposes only)  unless they're in the edit screen hence the empty onchange function, otherwise there will be an error if the user clicks on it and editGenInfo (edit mode) is not true
+            onChange = {editGenInfo ? setRating : () => {}}
             animationConfig={{ scale: 1 }}
+            step={"full"}
           />
         </View>
-        <View style = {styles.locationScreenInfoEdit}>
+
+        {/* changing the style depending on whether the user is in edit mode or not */}
+        <View style = {editGenInfo ? styles.locationScreenInfoSave : styles.locationScreenInfoEdit}>
           <View>
             <Text style = {styles.subheader2}>Date Visited</Text>
-            <Text>{location.dateVisited?.toDate().toLocaleDateString()}</Text>
+            {editGenInfo ? (
+              // if editGenInfo is true (edit mode) then a calendar will appear allowing users to change the day they visited, otherwise it will display text of the day they visited
+              <DatePicker
+                mode="single"
+                date={date}
+                onChange={({ date }) => setDate(date)}
+                styles={{
+                  today: styles.datePickerToday,
+                  selected: styles.datePickerSelected,
+                  selected_label: styles.datePickerSelectedLabel,
+                }}
+              />
+            ) : (
+              // only need to change from js date object to a string since we made date a js date object already: https://www.freecodecamp.org/news/how-to-format-a-date-with-javascript-date-formatting-in-js/
+              <Text>{date?.toLocaleDateString()}</Text>
+            )}
           </View>
-          <Pressable style = {styles.testingButton}>
-            <Text>Edit</Text>
+          <Pressable 
+            style = {styles.testingButton}
+            onPress = {() => {
+              if (editGenInfo) {
+                updateGenInfo();
+              } else {
+                setEditGenInfo(true);
+              }
+            }}
+          >
+            {editGenInfo ? (
+              <Text>Save</Text>
+            ) : (
+              <Text>Edit</Text>
+            )}
           </Pressable>
         </View>
       </View>
