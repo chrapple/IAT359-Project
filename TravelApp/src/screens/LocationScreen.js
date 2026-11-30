@@ -5,14 +5,12 @@ import { Feather } from "@react-native-vector-icons/feather";
 import { ThemeContext } from "../ThemeContext";
 import StarRating from "react-native-star-rating-widget";
 import { db } from "../firebaseConfig";
-import { doc, deleteDoc, updateDoc, onSnapshot } from "firebase/firestore";
+import { doc, deleteDoc, updateDoc, arrayRemove } from "firebase/firestore";
 import DatePicker from "react-native-ui-datepicker";
 
 export default function LocationScreen({ navigation, route }) {
   // route params
   const { location, journalID } = route.params;
-
-  const [selectedPhoto, setSelectedPhoto] = useState(null);
 
   // code for dark mode implementation
   // calls for colour theme in ThemeContext for UI change
@@ -53,6 +51,26 @@ export default function LocationScreen({ navigation, route }) {
       setEditGenInfo(false);
     } catch (e) {
       console.log("Error updating location general information:", e)
+    }
+  }
+
+  const [selectedPhoto, setSelectedPhoto] = useState(null);
+  const [photos, setPhotos] = useState(location.photos || []);
+
+  async function deletePhoto() {
+    try {
+      await updateDoc(doc(db, "journals", journalID, "locations", location.id), {
+        // using arrayRemove to remove the photo the user selected inside photos array in firebase storage: https://firebase.google.com/docs/firestore/manage-data/add-data
+        photos: arrayRemove(selectedPhoto)
+      })
+
+      // closes modal since we deleted the photo
+      setSelectedPhoto(null)
+      // remove the deleted photo and set the photos array to be the filtered array w/o the selected image we deleted
+      const photosFiltered = photos.filter((photo) => photo !== selectedPhoto)
+      setPhotos(photosFiltered)
+    } catch (e) {
+      console.log("Error occured while deleting photo:", e)
     }
   }
 
@@ -180,9 +198,9 @@ export default function LocationScreen({ navigation, route }) {
         </View>
 
         {/* checking whether there are photos, if so display, if not show text */}
-        {location.photos.length > 0 ? (
+        {photos.length > 0 ? (
           <View style = {styles.locationsPhotoUploadGrid}>
-            {location.photos.map((photo, index) => (
+            {photos.map((photo, index) => (
               <Pressable 
                 key = {index}
                 onPress = {() => setSelectedPhoto(photo)}
@@ -217,7 +235,10 @@ export default function LocationScreen({ navigation, route }) {
                 style = {styles.selectedPhotoModal}
               />
 
-              <Pressable style = {styles.deletePhotoButton}>
+              <Pressable 
+                style = {styles.deletePhotoButton}
+                onPress = {() => deletePhoto()}
+              >
                 <Text style={styles.deleteButtonFont}>Delete Photo</Text>
               </Pressable>
             </View>
