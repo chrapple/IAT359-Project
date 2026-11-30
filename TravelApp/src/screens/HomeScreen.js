@@ -31,13 +31,11 @@ export default function HomeScreen() {
     try {
       // get the items from async storage
       const viewedJournals = await AsyncStorage.getItem("journal");
-      // console.log("viewedJournals: ", viewedJournals);
       if (viewedJournals !== null) {
         // parse the items back into arrays
         const parsedResult = JSON.parse(viewedJournals);
         // set the recentlyViewed variable
         setRecentlyViewed(parsedResult);
-        // console.log("recentlyViewed: ", recentlyViewed);
       } else {
         // otherwise, use an empty array
         setRecentlyViewed([]);
@@ -59,7 +57,6 @@ export default function HomeScreen() {
     if (isFocused) {
       // if this screen is in focused view, run the function
       getRecentlyViewed();
-      // console.log("use effect worked, getRecentlyViewed() run");
     }
   }, [isFocused]);
 
@@ -77,7 +74,6 @@ export default function HomeScreen() {
         let journals = [];
 
         querySnapshot.forEach((doc) => {
-          console.log(doc.id, "=>", doc.data());
           journals.push({
             id: doc.id,
             ...doc.data(),

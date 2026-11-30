@@ -1,18 +1,19 @@
 import {
   Text,
+  TextInput,
   View,
-  FlatList,
   Pressable,
   Button,
   ScrollView,
   Image,
+  Modal,
 } from "react-native";
 import stylesheet from "../styles";
 import MapView, { Marker } from "react-native-maps";
 import * as Location from "expo-location";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useState, useEffect, useMemo, useContext } from "react";
-import { doc, deleteDoc } from "firebase/firestore";
+import { doc, deleteDoc, updateDoc, arrayUnion, onSnapshot } from "firebase/firestore";
 import { db } from "../firebaseConfig";
 import { Feather } from "@react-native-vector-icons/feather";
 import { ThemeContext } from "../ThemeContext";
@@ -55,7 +56,6 @@ export default function Entry({ navigation, route }) {
       }
       recentHistory.unshift(item);
       await AsyncStorage.setItem("journal", JSON.stringify(recentHistory));
-      // console.log(recentHistory);
     } catch (error) {
       console.log(error);
     }
@@ -69,7 +69,6 @@ export default function Entry({ navigation, route }) {
       // source documentation: https://docs.expo.dev/versions/latest/sdk/location/#locationgeocodeasyncaddress
       // attempts to find most suitable coordinates for location field in the item
       const locationToFind = await Location.geocodeAsync(item.location);
-      // console.log(locationToFind);
       // if the coordinates have been found and exist,
       // format the coordinates for longitude and latitude of the first index (best fit) find
       if (locationToFind.length > 0) {
@@ -79,7 +78,6 @@ export default function Entry({ navigation, route }) {
           latitudeDelta: 0.2,
           longitudeDelta: 0.2,
         };
-        // console.log(foundLocation);
         // set the location of this journal entry to the coordinates above
         setJournalLoc(foundLocation);
 
@@ -90,6 +88,7 @@ export default function Entry({ navigation, route }) {
       console.log(error);
     }
   }
+
   useEffect(() => {
     if (item) {
       saveRecentlyViewed(item);
@@ -118,10 +117,8 @@ export default function Entry({ navigation, route }) {
         longitude: location.longitude,
       });
 
-      // console.log(country);
       // getting the country name to then pass into the api call
       const countryName = country[0].country;
-      // console.log(countryName);
 
       // calling https://restcountries.com/ api to get the journal location country flag to display
       const response = await fetch(
@@ -133,8 +130,6 @@ export default function Entry({ navigation, route }) {
         },
       );
       const data = await response.json();
-
-      // console.log(data.data.objects[0]);
 
       // setting the country flag as the associated png from fetch
       // properties of the api fetch can be found here: https://restcountries.com/
@@ -151,31 +146,77 @@ export default function Entry({ navigation, route }) {
   }, []);
 
   // displaying categories -- creates new array with just names because allCategories includes id and some entries dont have categories at all.
-  const categories =
-    item.allCategories.length > 0
-      ? item.allCategories.map((entry) => ({
-          id: entry.id,
-          name: entry.name,
-        }))
-      : null;
-  // console.log(categories);
+  // const categories =
+  //   item.allCategories.length > 0
+  //     ? item.allCategories.map((entry) => ({
+  //         id: entry.id,
+  //         name: entry.name,
+  //       }))
+  //     : null;
+  
+  // visibility state of the add category modal
+  const [modalVisible, setModalVisible] = useState(false);
+  const [newCategory, setNewCategory] = useState("");
+  const [categories, setCategories] = useState(item.allCategories || []);
 
-  // function openCategoryPage() {
+  async function addNewCategory() {
+    try {
+      // first create the new category object that we are adding to the existing categories in firebase (need id and name)
+      const categoryInfo = {
+        id: Date.now().toString(),
+        name: newCategory
+      }
 
-  // }
+      // using updateDoc and arrayUnion to update the allCategories in the database to reflect the new one too: https://firebase.google.com/docs/firestore/manage-data/add-data
+      // updateDoc will allow you to update specific fields in the doc without overwritting everything else 
+      // arrayUnion will add the new category into the allCategories array
+      await updateDoc(doc(db, "journals", item.id), {
+        allCategories: arrayUnion(categoryInfo)
+      })
+
+      setNewCategory("");
+      setModalVisible(!modalVisible);
+    } catch (e) {
+      console.log("An error occurred updating your categories:", e)
+    }
+  }
+
+  // similar to getJournals from Journals.js but instead of getting all the journals, it retrieves the specific journal document based on its item.id from the firebase collection
+  async function getCategories() {
+    try {
+      const unsub = onSnapshot(doc(db, "journals", item.id), (docSnapshot) => {
+        
+        // using docSnapshot as it holds the data for one singular document (journal) within the collection (journals)
+        const data = docSnapshot.data();
+        // setting the categories as the newest version of allCategoires from the database to render in real time
+        setCategories(data.allCategories);
+      });
+
+      // return unsub to stop listening for changes when not on the page (saving phone resources)
+      return unsub;
+    } catch (e) {
+      console.error("Error retrieveing journals: ", e);
+    }
+  }
+  
+  //using useEffect to call the getCategories to display the categories in real time (whenever a user adds a new one they won't need to leave and come back to the journal to see the changes)
+  useEffect(() => {
+    getCategories();
+  }, []);
 
   return (
-    // <ScrollView style={styles.journalContainer}>
     <ScrollView contentContainerStyle={styles.scrollContainer}>
-      <Pressable
-        style={styles.journalBackButton}
-        onPress={() => navigation.goBack()}
-      >
-        {/* using feather icons: https://www.npmjs.com/package/@react-native-vector-icons/common#available-icon-sets, https://feathericons.com/*/}
-        <Feather name="arrow-left" size={32} color={theme.textColour} />
-      </Pressable>
+      <View style = {styles.pageHeader}>
+        <Pressable
+          style={styles.journalBackButton}
+          onPress={() => navigation.goBack()}
+        >
+          {/* using feather icons: https://www.npmjs.com/package/@react-native-vector-icons/common#available-icon-sets, https://feathericons.com/*/}
+          <Feather name="arrow-left" size={32} color={theme.textColour} />
+        </Pressable>
 
-      <Text style={styles.journalTitle}>{item.journalName}</Text>
+        <Text style={styles.journalTitle}>{item.journalName}</Text>
+      </View>
 
       {/* COVER IMAGE */}
       {/* display if coverImage property is available */}
@@ -201,17 +242,56 @@ export default function Entry({ navigation, route }) {
       {/* Buttons to add/edit journal */}
       <View style={styles.entryButtons}>
         <Button
-          title="Location"
-          onPress={() =>
+          title = "Location"
+          onPress = {() =>
             navigation.navigate("AddLocationScreen", {
               journalID: item.id,
               categories: item.allCategories || [],
             })
           }
         />
-        <Button title="Category" />
+        <Button 
+          title = "Category" 
+          onPress = {() => setModalVisible(true)}
+        />
         <Button title="Edit" />
       </View>
+
+      {/* creating the modal users see for adding categories */}
+      {/* react native modal documentation: https://reactnative.dev/docs/modal */}
+      <Modal
+        animationType = "fade"
+        transparent = {true}
+        visible = {modalVisible}
+        onRequestClose = {() => setModalVisible(!modalVisible)}
+      >
+        <View style = {styles.modalContainer}>
+          <View style = {styles.modalView}>
+            <View style = {styles.pageHeader}>
+              <Pressable onPress = {() => setModalVisible(!modalVisible)} style={styles.journalBackButton}>
+                <Feather name="x" size={32} color={theme.textColour} />
+              </Pressable>
+              <Text style = {styles.subheader}>Add New Category</Text>
+            </View>
+
+            <View>
+              <Text>Category Name</Text>
+              <TextInput
+                // style={styles.createInput}
+                value={newCategory}
+                onChangeText={setNewCategory}
+                placeholder="Category Name"
+              />
+            </View>
+
+            <Pressable onPress = {() => addNewCategory()}>
+              <Feather name="plus" size={24} color={theme.textColour} />
+              <Text>Add Category</Text>
+            </Pressable>
+
+          </View>
+        </View>
+      </Modal>
 
       {/*create the map view, pass the location found in the async function into the initial region*/}
       <MapView style={styles.journalMap} initialRegion={journalLoc} />
@@ -219,9 +299,9 @@ export default function Entry({ navigation, route }) {
       {/* Adding text between array string items: https://dev.to/ofthewildfire/javascript-string-manipulation-how-to-use-split-reverse-and-join-4ojf */}
       {/* {categories ? <Text style={styles.journalCategories}>{categories.join(", ")}</Text> : <Text style={styles.journalCategories}>No categories</Text>} */}
 
-      <View>
+      <View style = {styles.categoryView}>
         <Text style={styles.subheader}>Categories</Text>
-        {categories ? (
+        {categories.length > 0 ? (
           <View style={styles.categoryGrid}>
             {categories.map((category) => (
               <Pressable
@@ -236,12 +316,6 @@ export default function Entry({ navigation, route }) {
               >
                 <Text>{category.name}</Text>
               </Pressable>
-              // <View key = {category.id} style = {styles.categoryFolder}>
-              //   {/* <Text>{category.name}</Text> */}
-              //   <Pressable>
-              //     <Text>{category.name}</Text>
-              //   </Pressable>
-              // </View>
             ))}
           </View>
         ) : (

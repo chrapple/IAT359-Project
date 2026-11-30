@@ -27,7 +27,6 @@ export default function Journal() {
         let journals = [];
 
         querySnapshot.forEach((doc) => {
-          // console.log(doc.id, "=>", doc.data());
           journals.push({
             id: doc.id,
             ...doc.data(),
