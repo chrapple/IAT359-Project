@@ -349,6 +349,14 @@ export default function Entry({ navigation, route }) {
                 longitude: pin.longitude,
               }}
               title={pin.location}
+
+              // Link to location screen
+              onPress={() =>
+                navigation.navigate("LocationScreen", {
+                  journalID: item.id,
+                  location: pin,
+                })
+              }
             />
           ))}
       </MapView>
