@@ -12,6 +12,7 @@ const lightTheme = {
   createCardColour: "#D9D9D9",
   textColour: "#2C4C62",
   folderColour: "#D9D9D9",
+  journalOverviewCard: "#DDF0FF",
 };
 
 // dark theme
@@ -20,6 +21,7 @@ const darkTheme = {
   createCardColour: "#454545",
   textColour: "#fff",
   folderColour: "#454545",
+  journalOverviewCard: "#39546a",
 };
 
 export const ThemeContext = createContext();

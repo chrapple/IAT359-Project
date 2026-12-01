@@ -270,14 +270,8 @@ const stylesheet = (theme) =>
       padding: 10,
     },
     journalBackButton: {
-      // padding: 10,
-      // paddingLeft: 20,
-      // paddingRight: 20,
-      // borderRadius: 20,
-      // alignSelf: "flex-start",
       position: "absolute",
       left: 20,
-      // top: 30,
     },
     journalTitle: {
       color: theme.textColour,
@@ -307,17 +301,17 @@ const stylesheet = (theme) =>
       marginVertical: 40,
       borderRadius: 25,
       // making the map have rounded edges need to use overflow: https://stackoverflow.com/questions/42778612/how-to-give-border-radius-to-map-in-react-native
-      overflow: "hidden"
+      overflow: "hidden",
     },
     entryButtons: {
       flexDirection: "row",
       gap: 35,
-      marginTop: 25
+      marginTop: 25,
     },
     entryButton: {
       alignItems: "center",
       // justifyContent: "center"
-    },  
+    },
     deleteButton: {
       marginTop: 50,
       padding: 15,
@@ -473,27 +467,26 @@ const stylesheet = (theme) =>
       flexDirection: "row",
       flexWrap: "wrap",
       gap: 10,
-      justifyContent: "space-between"
+      justifyContent: "space-between",
     },
     locationAddPhotoButtons: {
       position: "absolute",
       flexDirection: "row",
       top: 75,
-      gap: 15
+      gap: 15,
     },
 
     // ENTRY PAGE
     journalOverviewContainer: {
-      backgroundColor: "#DDF0FF",
+      backgroundColor: theme.journalOverviewCard,
       borderRadius: 25,
       padding: 25,
-      width: "85%"
+      width: "85%",
     },
     entryButtonsIcon: {
       width: "70",
-      height: "60"
+      height: "60",
     },
-
   });
 
 export default stylesheet;
