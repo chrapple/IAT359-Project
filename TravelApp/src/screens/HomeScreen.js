@@ -1,11 +1,4 @@
-import {
-  Text,
-  View,
-  FlatList,
-  Pressable,
-  Button,
-  useColorScheme,
-} from "react-native";
+import { Text, View, FlatList, Pressable, Button, Image } from "react-native";
 import stylesheet from "../styles";
 import { useState, useEffect, useMemo, useContext } from "react";
 import { useNavigation } from "@react-navigation/native";
@@ -137,6 +130,13 @@ export default function HomeScreen() {
                 });
               }}
             >
+              {item.coverImage && (
+                <Image
+                  source={{ uri: item.coverImage }}
+                  resizeMode="stretch"
+                  style={styles.imageBackground}
+                />
+              )}
               <Text style={styles.journalListTitles}>{item.journalName}</Text>
             </Pressable>
           </View>

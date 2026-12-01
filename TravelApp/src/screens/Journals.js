@@ -75,13 +75,8 @@ export default function Journal() {
               {item.coverImage && (
                 <Image
                   source={{ uri: item.coverImage }}
-                  style={{
-                    position: "absolute",
-                    top: 50,
-                    left: 5,
-                    height: "100%",
-                    width: "100%",
-                  }}
+                  resizeMode="stretch"
+                  style={styles.imageBackground}
                 />
               )}
               <Text style={styles.journalListTitles}>{item.journalName}</Text>
