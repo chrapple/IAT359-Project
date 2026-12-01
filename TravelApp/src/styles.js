@@ -223,6 +223,7 @@ const stylesheet = (theme) =>
     previewImage: {
       height: "100%",
       width: "100%",
+      borderRadius: 10
     },
     createCategoriesInput: {
       flexDirection: "row",
@@ -313,6 +314,21 @@ const stylesheet = (theme) =>
     },
     entryButton: {
       alignItems: "center",
+    },
+    addCategoryInputContainer: {
+      width: "80%",
+      backgroundColor: theme.createCardColour,
+      padding: 20,
+      borderRadius: 25,
+      alignSelf: "center",
+      gap: 10,
+      marginBottom: 20,
+      marginTop: 20
+    },  
+    addCategoryInput: {
+      backgroundColor: "white",
+      borderRadius: 10,
+      padding: 10
     },
     deleteButton: {
       marginTop: 50,
@@ -409,6 +425,13 @@ const stylesheet = (theme) =>
       borderRadius: 25,
       paddingTop: 25,
     },
+    modalViewLarge: {
+      backgroundColor: theme.modalBoxColour,
+      width: "85%",
+      height: "70%",
+      borderRadius: 25,
+      paddingTop: 25,
+    },
 
     // LOCATION SCREEN STYLES
     locationScreenInfoContainer: {
@@ -477,7 +500,7 @@ const stylesheet = (theme) =>
       gap: 20,
     },
     text: {
-      color: theme.textColour,
+      color: theme.inputTextColour,
     },
     photoModalButtons: {
       backgroundColor: theme.buttonColour,
@@ -485,15 +508,6 @@ const stylesheet = (theme) =>
       paddingHorizontal: 15,
       borderRadius: 20,
     },
-
-    // testingButton: {
-    //   backgroundColor: "white",
-    //   padding: 10,
-    //   paddingLeft: 15,
-    //   paddingRight: 15,
-    //   borderRadius: 20,
-    //   alignItems: "center",
-    // },
     // ENTRY PAGE
     journalOverviewContainer: {
       backgroundColor: theme.journalCard,
@@ -520,6 +534,29 @@ const stylesheet = (theme) =>
       borderRadius: 10,
       objectFit: "cover",
     },
+    editDate: {
+      width: "80%",
+      alignSelf: "center",
+      backgroundColor: theme.createCardColour,
+      borderRadius: 25,
+      padding: 20
+    },
+    previewCoverImage: {
+      backgroundColor: "white",
+      alignSelf: "center",
+      height: 170,
+      width: 150,
+      borderRadius: 10
+    },
+
+    // createUploadPreviewImage: {
+    //   backgroundColor: "white",
+    //   justifyContent: "center",
+    //   alignItems: "center",
+    //   height: 150,
+    //   width: 130,
+    //   borderRadius: 10,
+    // },
   });
 
 export default stylesheet;

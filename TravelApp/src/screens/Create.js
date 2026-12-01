@@ -253,7 +253,6 @@ export default function Create() {
             year_selector_label: styles.dateText,
             button_prev_image: styles.dateIcon,
             button_next_image: styles.dateIcon,
-            today: styles.datePickerToday,
             selected: styles.datePickerSelected,
             selected_label: styles.datePickerSelectedLabel,
             range_fill: styles.datePickerRangeFill,
@@ -306,9 +305,9 @@ export default function Create() {
 
         {allCategories.map((category) => (
           <View style={styles.createCategoriesDisplay} key={category.id}>
-            <Text>{category.name}</Text>
+            <Text style={styles.text}>{category.name}</Text>
             <Pressable onPress={() => deleteCategory(category.id)}>
-              <Text>Delete</Text>
+              <Text style={styles.text}>Delete</Text>
             </Pressable>
           </View>
         ))}
