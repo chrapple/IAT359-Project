@@ -1,4 +1,4 @@
-import { Text, View, FlatList, Pressable } from "react-native";
+import { Text, View, FlatList, Pressable, Image } from "react-native";
 import stylesheet from "../styles";
 import { useEffect, useState, useMemo, useContext } from "react";
 import { getDocs, collection, onSnapshot } from "firebase/firestore";
@@ -72,6 +72,13 @@ export default function Journal() {
                 navigation.navigate("Entry", { item: item });
               }}
             >
+              {item.coverImage && (
+                <Image
+                  source={{ uri: item.coverImage }}
+                  resizeMode="stretch"
+                  style={styles.imageBackground}
+                />
+              )}
               <Text style={styles.journalListTitles}>{item.journalName}</Text>
             </Pressable>
           </View>

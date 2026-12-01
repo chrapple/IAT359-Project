@@ -205,7 +205,7 @@ const stylesheet = (theme) =>
       paddingRight: 15,
       borderRadius: 20,
       alignItems: "center",
-      justifyContent: "center"
+      justifyContent: "center",
     },
     createUploadButtons: {
       flexDirection: "column",
@@ -262,6 +262,9 @@ const stylesheet = (theme) =>
       fontSize: 15,
       textTransform: "uppercase",
       fontWeight: "bold",
+      backgroundColor: theme.journalCard,
+      padding: 10,
+      borderRadius: 10,
     },
     // Journal Entry pages
     journalContainer: {
@@ -520,7 +523,16 @@ const stylesheet = (theme) =>
     selectCategory: {
       color: theme.textColour,
       margin: 5,
-      fontWeight: "600"
+      fontWeight: "600",
+    },
+    imageBackground: {
+      position: "absolute",
+      top: 0,
+      left: 0,
+      bottom: 0,
+      right: 0,
+      borderRadius: 10,
+      objectFit: "cover",
     },
     editDate: {
       width: "80%",
