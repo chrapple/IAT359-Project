@@ -198,7 +198,7 @@ export default function Entry({ navigation, route }) {
       console.error("Error retrieveing journals: ", e);
     }
   }
-  
+
   //using useEffect to call the getCategories to display the categories in real time (whenever a user adds a new one they won't need to leave and come back to the journal to see the changes)
   useEffect(() => {
     getCategories();
@@ -339,7 +339,7 @@ export default function Entry({ navigation, route }) {
                 latitude: pin.latitude,
                 longitude: pin.longitude,
               }}
-              title={pin.location}
+              title={pin.locationName}
 
               // Link to location screen
               onPress={() =>
@@ -370,7 +370,7 @@ export default function Entry({ navigation, route }) {
                   })
                 }
               >
-                <Text style = {styles.categoryFolderText}>{category.name}</Text>
+                <Text style={styles.categoryFolderText}>{category.name}</Text>
               </Pressable>
             ))}
           </View>
