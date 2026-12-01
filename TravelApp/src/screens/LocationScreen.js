@@ -243,6 +243,7 @@ export default function LocationScreen({ navigation, route }) {
             onChange={editGenInfo ? setRating : () => {}}
             animationConfig={{ scale: 1 }}
             step={"full"}
+            color={editGenInfo ? "#79ADD0" : "#fdd835"}
           />
         </View>
 
@@ -293,7 +294,7 @@ export default function LocationScreen({ navigation, route }) {
               }
             }}
           >
-            {editGenInfo ? <Text>Save</Text> : <Text>Edit</Text>}
+            {editGenInfo ? <Text style={styles.text}>Save</Text> : <Text style={styles.text}>Edit</Text>}
           </Pressable>
         </View>
       </View>
@@ -313,7 +314,7 @@ export default function LocationScreen({ navigation, route }) {
             }}
           >
             {/* conditional render if edit notes it true then displays save button, otherwise edit button */}
-            {editNotes ? <Text>Save</Text> : <Text>Edit</Text>}
+            {editNotes ? <Text style={styles.text}>Save</Text> : <Text style={styles.text}>Edit</Text>}
           </Pressable>
         </View>
         {editNotes ? (
@@ -339,7 +340,7 @@ export default function LocationScreen({ navigation, route }) {
               setAddPhoto(true);
             }}
           >
-            <Text>Add</Text>
+            <Text style={styles.text}>Add</Text>
           </Pressable>
         </View>
 
@@ -361,11 +362,11 @@ export default function LocationScreen({ navigation, route }) {
                 <Feather name="x" size={32} color={theme.textColour} />
               </Pressable>
               <View style={styles.locationAddPhotoButtons}>
-                <Pressable onPress={pickImage} style={styles.testingButton}>
-                  <Text>Select Photo</Text>
+                <Pressable onPress={pickImage} style={styles.photoModalButtons}>
+                  <Text style={styles.text}>Select Photo</Text>
                 </Pressable>
-                <Pressable onPress={takePhoto} style={styles.testingButton}>
-                  <Text>Take Photo</Text>
+                <Pressable onPress={takePhoto} style={styles.photoModalButtons}>
+                  <Text style={styles.text}>Take Photo</Text>
                 </Pressable>
               </View>
 

@@ -58,6 +58,7 @@ export default function App() {
           component={Create}
           options={{
             tabBarStyle: { display: "none" },
+            headerShown: false
           }}
         />
 

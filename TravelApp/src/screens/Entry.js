@@ -609,9 +609,6 @@ export default function Entry({ navigation, route }) {
         )}
       </MapView>
 
-      {/* Adding text between array string items: https://dev.to/ofthewildfire/javascript-string-manipulation-how-to-use-split-reverse-and-join-4ojf */}
-      {/* {categories ? <Text style={styles.journalCategories}>{categories.join(", ")}</Text> : <Text style={styles.journalCategories}>No categories</Text>} */}
-
       <View style={styles.categoryView}>
         <Text style={styles.subheader}>Categories</Text>
         {categories?.length > 0 ? (
