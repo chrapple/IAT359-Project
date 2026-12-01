@@ -28,11 +28,11 @@ export const ThemeContext = createContext();
 // provider manages the colour themes across the entire app
 export const ThemeProvider = ({ children }) => {
   const colorScheme = useColorScheme();
-  const [darkMode, setDarkMode] = useState(null);
+  const [darkMode, setDarkMode] = useState(false);
   const themeColours = darkMode ? darkTheme : lightTheme;
 
   // code from lab activity 5 for persistent data
-  // load the settings
+  // load the settings in theme context so that they apply to all screens
   const loadSettings = async () => {
     try {
       const storedDarkMode = await AsyncStorage.getItem("darkMode");
@@ -46,21 +46,6 @@ export const ThemeProvider = ({ children }) => {
   useEffect(() => {
     loadSettings();
   }, []);
-
-  // code from lab activity 5
-  // saving settings
-  const saveSettings = async () => {
-    try {
-      await AsyncStorage.setItem("darkMode", JSON.stringify(darkMode));
-    } catch (error) {
-      console.error("Issue saving settings: ", error);
-    }
-  };
-
-  // code from lab activity 5
-  useEffect(() => {
-    saveSettings();
-  }, [darkMode]);
 
   // returned
   return (

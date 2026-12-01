@@ -1,11 +1,4 @@
-import {
-  Text,
-  View,
-  Pressable,
-  Alert,
-  Switch,
-  useColorScheme,
-} from "react-native";
+import { Text, View, Pressable, Alert, Switch } from "react-native";
 import { useState, useEffect, useMemo, useContext } from "react";
 import stylesheet from "../styles";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -14,14 +7,18 @@ import { firebase_auth } from "../firebaseConfig";
 import { ThemeContext } from "../ThemeContext";
 
 export default function Settings() {
-  // state managers for dark mode
-  const [darkMode, setDarkMode] = useState(null);
-
+  // state managers for dark mode are in ThemeContext.js, use that file for loading dark mode
   // calls for colour theme and state setters in ThemeContext to update UI across all screens
-  const { theme, setDarkMode: setContextDarkMode } = useContext(ThemeContext);
+  const { theme, darkMode, setDarkMode } = useContext(ThemeContext);
 
   // passing colour theme determined in ThemeContext to the style sheet
   const styles = useMemo(() => stylesheet(theme), [theme]);
+
+  // handler for switch in ui
+  const handleToggleDarkMode = (value) => {
+    setDarkMode(value);
+    saveSettings(); // settings only save when the switch toggle is interacted with
+  };
 
   // saving settings
   // code from lab activity 5
@@ -30,37 +27,6 @@ export default function Settings() {
       await AsyncStorage.setItem("darkMode", JSON.stringify(darkMode));
     } catch (error) {
       console.error("Issue saving settings: ", error);
-    }
-  };
-
-  // code from lab activity 5
-  useEffect(() => {
-    saveSettings();
-  }, [darkMode]);
-
-  // code from lab activity 5
-  const loadSettings = async () => {
-    try {
-      const storedDarkMode = await AsyncStorage.getItem("darkMode");
-      if (storedDarkMode !== null) setDarkMode(JSON.parse(storedDarkMode));
-      if (setContextDarkMode) {
-        setContextDarkMode(JSON.parse(storedDarkMode));
-      }
-    } catch (error) {
-      console.error("Issue loading settings: ", error);
-    }
-  };
-
-  // code from lab activity 5 for persistent data
-  useEffect(() => {
-    loadSettings();
-  }, []);
-
-  // handler for switch in ui
-  const handleToggleDarkMode = (value) => {
-    setDarkMode(value);
-    if (setContextDarkMode) {
-      setContextDarkMode(value);
     }
   };
 
