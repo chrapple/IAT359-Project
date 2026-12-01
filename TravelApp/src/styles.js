@@ -377,6 +377,32 @@ const stylesheet = (theme) =>
       padding: 20,
       marginBottom: 25,
     },
+    locationCardImage: {
+      width: 150,
+      height: 160,
+      borderRadius: 10
+    },
+    locationCardNoImage: {
+      width: 150,
+      height: 160,
+      borderRadius: 10,
+      backgroundColor: "white",
+      alignItems: "center",
+      justifyContent: "center"
+    },
+    locationCardInfo: {
+      width: 155,
+      rowGap: 10
+    },
+    locationCardContainer: {
+      flexDirection: "row",
+      gap: 15,
+      alignItems: "stretch"
+    },
+    locationCardRight: {
+      flexDirection: "column",
+      justifyContent:"space-between"
+    },
     // settings screen styles
     darkModeContainer: {
       display: "flex",
