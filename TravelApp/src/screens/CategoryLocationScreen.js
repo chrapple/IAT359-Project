@@ -1,7 +1,7 @@
 import {
   Text,
   View,
-  TextInput,
+  Image,
   Pressable,
   FlatList,
   ScrollView,
@@ -20,7 +20,6 @@ import {
 import { db } from "../firebaseConfig";
 import stylesheet from "../styles";
 import { Feather } from "@react-native-vector-icons/feather";
-import { useNavigation } from "@react-navigation/native";
 import { ThemeContext } from "../ThemeContext";
 
 export default function AddLocationScreen({ navigation, route }) {
@@ -140,8 +139,35 @@ export default function AddLocationScreen({ navigation, route }) {
                 });
               }}
             >
-              <Text style={styles.bodyText}>{item.locationName}</Text>
-              <Text style={styles.bodyText}>{item.location}</Text>
+              <View style={styles.locationCardContainer}>
+                {item.photos?.length > 0 ? (
+                <Image
+                  source={{uri: item.photos[0]}}
+                  style={styles.locationCardImage}
+                />
+                ) : (
+                  <View style={styles.locationCardNoImage}>
+                    <Text style={styles.text}>No Preview Image</Text>
+                  </View>
+                )}
+                <View style={styles.locationCardRight}>
+                  <View style={styles.locationCardInfo}>
+                    <Text style={styles.subheader2}>{item.locationName}</Text>
+                    <Text style={styles.bodyText}>{item.location}</Text>
+                  </View>
+                  <Pressable
+                    onPress={() => {
+                      navigation.navigate("LocationScreen", {
+                        location: item,
+                        journalID: journalID,
+                      });
+                    }}
+                    style={styles.testingButton}
+                  >
+                    <Text style={styles.text}>View Entry</Text>
+                  </Pressable>
+                </View>
+              </View>
             </Pressable>
           ))}
         </View>
