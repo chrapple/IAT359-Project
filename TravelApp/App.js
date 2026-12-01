@@ -33,7 +33,11 @@ export default function App() {
   function MainRootNav() {
     return (
       <BottomTab.Navigator initialRouteName="Home">
-        <BottomTab.Screen name="Home" component={HomeScreen} />
+        <BottomTab.Screen
+          name="Home"
+          component={HomeScreen}
+          options={{ headerShown: false }}
+        />
         {/* tutorial to hide nav bar when on create page: https://www.youtube.com/watch?v=oqPrCiZyUEs */}
         <BottomTab.Screen
           name="Create"
@@ -44,8 +48,16 @@ export default function App() {
         />
 
         {/* changed component to use the journal route stack */}
-        <BottomTab.Screen name="Journals" component={JournalStackNav} />
-        <BottomTab.Screen name="Settings" component={Settings} />
+        <BottomTab.Screen
+          name="Journals"
+          component={JournalStackNav}
+          options={{ headerShown: false }}
+        />
+        <BottomTab.Screen
+          name="Settings"
+          component={Settings}
+          options={{ headerShown: false }}
+        />
       </BottomTab.Navigator>
     );
   }
