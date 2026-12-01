@@ -8,20 +8,32 @@ import { useColorScheme } from "react-native";
 
 // light theme
 const lightTheme = {
+  navigatorBackground: "#fff",
+  navigatorActive: "#2C4C62",
   background: "#fff",
   createCardColour: "#D9D9D9",
   textColour: "#2C4C62",
   folderColour: "#D9D9D9",
-  journalOverviewCard: "#DDF0FF",
+  journalCard: "#DDF0FF",
+  modalBoxColour: "white",
+  buttonColour: "#DDF0FF",
+  date: "#4e7594",
+  dateTransparent: "#4e74948f",
 };
 
 // dark theme
 const darkTheme = {
+  navigatorBackground: "#212121",
+  navigatorActive: "#edf7ff",
   background: "#212121",
   createCardColour: "#454545",
-  textColour: "#fff",
+  textColour: "#edf7ff",
   folderColour: "#454545",
-  journalOverviewCard: "#39546a",
+  journalCard: "#4e7594",
+  modalBoxColour: "#454545",
+  buttonColour: "#4e7594",
+  date: "#4e7594",
+  dateTransparent: "#4e74948f",
 };
 
 export const ThemeContext = createContext();

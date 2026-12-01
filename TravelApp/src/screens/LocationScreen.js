@@ -232,7 +232,7 @@ export default function LocationScreen({ navigation, route }) {
       <View style={styles.locationScreenInfoContainer}>
         <View>
           <Text style={styles.subheader2}>Address</Text>
-          <Text>{location.location}</Text>
+          <Text style={styles.bodyText}>{location.location}</Text>
         </View>
         <View>
           <Text style={styles.subheader2}>My Rating</Text>
@@ -270,7 +270,7 @@ export default function LocationScreen({ navigation, route }) {
               />
             ) : (
               // only need to change from js date object to a string since we made date a js date object already: https://www.freecodecamp.org/news/how-to-format-a-date-with-javascript-date-formatting-in-js/
-              <Text>{date?.toLocaleDateString()}</Text>
+              <Text style={styles.bodyText}>{date?.toLocaleDateString()}</Text>
             )}
           </View>
           <Pressable
@@ -316,7 +316,7 @@ export default function LocationScreen({ navigation, route }) {
             multiline
           />
         ) : (
-          <Text>{notes}</Text>
+          <Text style={styles.bodyText}>{notes}</Text>
         )}
       </View>
 

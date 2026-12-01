@@ -126,7 +126,7 @@ export default function AddLocationScreen({ navigation, route }) {
 
       {/* checks if there are locations, if not then text will appear, if there are then it will display all of the associated locations */}
       {locations.length === 0 ? (
-        <Text>No locations have been added.</Text>
+        <Text style={styles.bodyText}>No locations have been added.</Text>
       ) : (
         <View>
           {locations.map((item) => (
@@ -140,8 +140,8 @@ export default function AddLocationScreen({ navigation, route }) {
                 });
               }}
             >
-              <Text>{item.locationName}</Text>
-              <Text>{item.location}</Text>
+              <Text style={styles.bodyText}>{item.locationName}</Text>
+              <Text style={styles.bodyText}>{item.location}</Text>
             </Pressable>
           ))}
         </View>

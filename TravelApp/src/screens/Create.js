@@ -234,18 +234,18 @@ export default function Create() {
         />
         {/* will make nicer */}
         {/* passing multiple styles: https://reactnative.dev/docs/style */}
-        <Text style={[styles.selectedDate, styles.subheader2]}>Start: {
-          startDate == null ? (
-            "Select Date"
-          ) : (
-            String(startDate.toLocaleDateString())
-          )}</Text>
-        <Text style={[styles.selectedDate, styles.subheader2]}>End: {
-          endDate == null ? (
-            "Select Date"
-          ) : (
-            String(endDate.toLocaleDateString())
-          )}</Text>
+        <Text style={[styles.selectedDate, styles.subheader2]}>
+          Start:{" "}
+          {startDate == null
+            ? "Select Date"
+            : String(startDate.toLocaleDateString())}
+        </Text>
+        <Text style={[styles.selectedDate, styles.subheader2]}>
+          End:{" "}
+          {endDate == null
+            ? "Select Date"
+            : String(endDate.toLocaleDateString())}
+        </Text>
       </View>
 
       {/* uploading or taking pictures: https://docs.expo.dev/versions/latest/sdk/imagepicker/ */}
@@ -338,7 +338,7 @@ export default function Create() {
           }
         }}
       >
-        <Text>Create Journal</Text>
+        <Text style={styles.bodyText}>Create Journal</Text>
       </Pressable>
     </ScrollView>
   );

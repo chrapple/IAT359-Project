@@ -28,15 +28,18 @@ import { ThemeContext } from "../ThemeContext";
 import DatePicker from "react-native-ui-datepicker";
 // import icons to use from icons folder in assets
 import AddLocationIcon from "../../assets/icons/addLocationIcon.png";
+import AddLocationIconWhite from "../../assets/icons/addLocationIconWhite.png";
 import AddCategoryIcon from "../../assets/icons/addCategoryIcon.png";
+import AddCategoryIconWhite from "../../assets/icons/addCategoryIconWhite.png";
 import EditIcon from "../../assets/icons/editIcon.png";
+import EditIconWhite from "../../assets/icons/editIconWhite.png";
 
 export default function Entry({ navigation, route }) {
   const { item } = route.params;
 
   // code for dark mode implementation
   // calls for colour theme in ThemeContext for UI change
-  const { theme } = useContext(ThemeContext);
+  const { theme, darkMode } = useContext(ThemeContext);
   // passing colour theme determined in ThemeContext to the style sheet
   const styles = useMemo(() => stylesheet(theme), [theme]);
 
@@ -349,34 +352,34 @@ export default function Entry({ navigation, route }) {
         >
           <View style={styles.entryButton}>
             <Image
-              source={AddLocationIcon}
+              source={darkMode ? AddLocationIconWhite : AddLocationIcon}
               style={styles.entryButtonsIcon}
               // resizing the image so it fits into the container even though the width and height might not: https://reactnative.dev/docs/image
               resizeMode="contain"
             />
-            <Text>Location</Text>
+            <Text style={styles.bodyText}>Location</Text>
           </View>
         </Pressable>
 
         <Pressable onPress={() => setModalVisible(true)}>
           <View style={styles.entryButton}>
             <Image
-              source={AddCategoryIcon}
+              source={darkMode ? AddCategoryIconWhite : AddCategoryIcon}
               style={styles.entryButtonsIcon}
               resizeMode="contain"
             />
-            <Text>Category</Text>
+            <Text style={styles.bodyText}>Category</Text>
           </View>
         </Pressable>
 
         <Pressable onPress={() => setEditGenInfo(true)}>
           <View style={styles.entryButton}>
             <Image
-              source={EditIcon}
+              source={darkMode ? EditIconWhite : EditIcon}
               style={styles.entryButtonsIcon}
               resizeMode="contain"
             />
-            <Text>Edit</Text>
+            <Text style={styles.bodyText}>Edit</Text>
           </View>
         </Pressable>
       </View>
@@ -402,7 +405,7 @@ export default function Entry({ navigation, route }) {
             </View>
 
             <View>
-              <Text>Category Name</Text>
+              <Text style={styles.bodyText}>Category Name</Text>
               <TextInput
                 // style={styles.createInput}
                 value={newCategory}
@@ -413,7 +416,7 @@ export default function Entry({ navigation, route }) {
 
             <Pressable onPress={() => addNewCategory()}>
               <Feather name="plus" size={24} color={theme.textColour} />
-              <Text>Add Category</Text>
+              <Text style={styles.bodyText}>Add Category</Text>
             </Pressable>
           </View>
         </View>
@@ -427,7 +430,7 @@ export default function Entry({ navigation, route }) {
         onRequestClose={() => setEditGenInfo(false)}
       >
         <View style={styles.modalContainer}>
-          <View style={styles.selectedPhotoModalView}>
+          <View style={[styles.selectedPhotoModalView, styles.modalView]}>
             <Pressable
               onPress={() => setEditGenInfo(false)}
               style={styles.selectedPhotoBack}
@@ -435,7 +438,7 @@ export default function Entry({ navigation, route }) {
               <Feather name="x" size={32} color={theme.textColour} />
             </Pressable>
             <View>
-              <Text>Journal Name</Text>
+              <Text style={styles.subheader}>Journal Name</Text>
               <TextInput
                 value={journalName}
                 onChangeText={setJournalName}
@@ -444,7 +447,7 @@ export default function Entry({ navigation, route }) {
               />
             </View>
             <View>
-              <Text>Trip Dates</Text>
+              <Text style={styles.subheader}>Trip Dates</Text>
               <DatePicker
                 mode="range"
                 startDate={startDate}
@@ -474,7 +477,7 @@ export default function Entry({ navigation, route }) {
               />
             </View>
             <Pressable onPress={() => updateGenInfo()}>
-              <Text>Save Changes</Text>
+              <Text style={styles.bodyText}>Save Changes</Text>
             </Pressable>
           </View>
         </View>

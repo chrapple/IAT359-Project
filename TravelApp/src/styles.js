@@ -34,6 +34,9 @@ const stylesheet = (theme) =>
       marginBottom: 50,
       fontWeight: "bold",
     },
+    bodyText: {
+      color: theme.textColour,
+    },
     // authentication screens styles
     authContainer: {
       flex: 1,
@@ -97,7 +100,7 @@ const stylesheet = (theme) =>
       paddingLeft: 30,
       paddingRight: 30,
       borderRadius: 50,
-      backgroundColor: "#d3e7c0",
+      backgroundColor: theme.buttonColour,
     },
     // home screen unique styles
     homeScrollContainer: {
@@ -170,24 +173,24 @@ const stylesheet = (theme) =>
       backgroundColor: "transparent",
     },
     datePickerSelected: {
-      backgroundColor: "#77a171",
+      backgroundColor: theme.date,
       borderRadius: 10,
     },
     datePickerSelectedLabel: {
       color: "white",
     },
     datePickerRangeFill: {
-      backgroundColor: "#9dc29856",
+      backgroundColor: theme.dateTransparent,
     },
     datePickerRangeFillStart: {
       borderTopLeftRadius: 10,
       borderBottomLeftRadius: 10,
-      backgroundColor: "#9dc29856",
+      backgroundColor: theme.dateTransparent,
     },
     datePickerRangeFillEnd: {
       borderTopRightRadius: 10,
       borderBottomRightRadius: 10,
-      backgroundColor: "#9dc29856",
+      backgroundColor: theme.dateTransparent,
     },
     selectedDate: {
       color: theme.textColour,
@@ -237,7 +240,7 @@ const stylesheet = (theme) =>
       justifyContent: "space-between",
     },
     createJournalButton: {
-      backgroundColor: "#d3e7c0",
+      backgroundColor: theme.buttonColour,
       paddingHorizontal: "20%",
       paddingVertical: 20,
       borderRadius: 20,
@@ -247,7 +250,7 @@ const stylesheet = (theme) =>
     },
     // journals display page
     journalList: {
-      backgroundColor: "#d3e7c0",
+      backgroundColor: theme.journalCard,
       paddingVertical: 50,
       paddingHorizontal: 100,
       alignItems: "center",
@@ -256,6 +259,7 @@ const stylesheet = (theme) =>
       boxShadow: "0px 5px 5px rgba(0, 0, 0, 0.04)",
     },
     journalListTitles: {
+      color: theme.textColour,
       fontSize: 15,
       textTransform: "uppercase",
       fontWeight: "bold",
@@ -343,9 +347,7 @@ const stylesheet = (theme) =>
       alignItems: "flex-start",
     },
     categoryFolderText: {
-      // justifyContent: "flex-end",
-      // alignItems: "flex-end"
-      // fontWeight: "bold"
+      color: theme.textColour,
     },
     flagImage: {
       width: 55,
@@ -355,7 +357,7 @@ const stylesheet = (theme) =>
     },
     locationCard: {
       width: "80%",
-      backgroundColor: "#D9D9D9",
+      backgroundColor: theme.journalCard,
       borderRadius: 25,
       padding: 20,
       marginBottom: 25,
@@ -402,7 +404,7 @@ const stylesheet = (theme) =>
       backgroundColor: "rgba(0, 0, 0, 0.3)",
     },
     modalView: {
-      backgroundColor: "white",
+      backgroundColor: theme.modalBoxColour,
       width: "85%",
       height: "50%",
       borderRadius: 25,
@@ -478,7 +480,7 @@ const stylesheet = (theme) =>
 
     // ENTRY PAGE
     journalOverviewContainer: {
-      backgroundColor: theme.journalOverviewCard,
+      backgroundColor: theme.journalCard,
       borderRadius: 25,
       padding: 25,
       width: "85%",
@@ -486,6 +488,11 @@ const stylesheet = (theme) =>
     entryButtonsIcon: {
       width: "70",
       height: "60",
+    },
+    //
+    selectCategory: {
+      color: theme.textColour,
+      margin: 5,
     },
   });
 
