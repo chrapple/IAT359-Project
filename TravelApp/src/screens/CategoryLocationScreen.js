@@ -7,7 +7,7 @@ import {
   ScrollView,
 } from "react-native";
 import { useState, useEffect, useMemo, useContext } from "react";
-import { collection, getDocs, query, where, onSnapshot, querySnapshot } from "firebase/firestore";
+import { collection, getDocs, query, where, onSnapshot, updateDoc, arrayRemove, doc } from "firebase/firestore";
 import { db } from "../firebaseConfig";
 import stylesheet from "../styles";
 import { Feather } from "@react-native-vector-icons/feather";
@@ -87,6 +87,17 @@ export default function AddLocationScreen({ navigation, route }) {
     updateLocations();
   }, []);
 
+  async function deleteCategory() {
+    try {
+      await updateDoc(doc(db, "journals", journalID), {
+        allCategories: arrayRemove(category)
+      })
+      navigation.goBack();
+    } catch (e) {
+      console.log("Error occured while deleting category: ", e)
+    }
+  }
+
   return (
     <ScrollView contentContainerStyle={styles.scrollContainer}>
       <View style={styles.pageHeader}>
@@ -120,6 +131,13 @@ export default function AddLocationScreen({ navigation, route }) {
           ))}
         </View>
       )}
+
+      <Pressable
+        onPress={() => deleteCategory()}
+        style={styles.deleteButton}
+      >
+        <Text style={styles.deleteButtonFont}>Delete</Text>
+      </Pressable>
     </ScrollView>
   );
 }

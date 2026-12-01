@@ -354,27 +354,26 @@ export default function Entry({ navigation, route }) {
 
       {/*create the map view, pass the location found in the async function into the initial region*/}
       <MapView style={styles.journalMap} initialRegion={journalLoc}>
-        {pins.map(
-          (pin) =>
-            // Check if pin/marker/location exists
-            pin && (
-              <Marker
-                key={pin.id}
-                coordinate={{
-                  latitude: pin.latitude,
-                  longitude: pin.longitude,
-                }}
-                title={pin.location}
-                // Link to location screen
-                onPress={() =>
-                  navigation.navigate("LocationScreen", {
-                    journalID: item.id,
-                    location: pin,
-                  })
-                }
-              />
-            ),
-        )}
+        {pins.map((pin) =>
+          // Check if pin/marker/location exists
+          pin && (
+            <Marker
+              key={pin.id}
+              coordinate={{
+                latitude: pin.latitude,
+                longitude: pin.longitude,
+              }}
+              title={pin.locationName}
+
+              // Link to location screen
+              onPress={() =>
+                navigation.navigate("LocationScreen", {
+                  journalID: item.id,
+                  location: pin,
+                })
+              }
+            />
+          ))}
       </MapView>
 
       {/* Adding text between array string items: https://dev.to/ofthewildfire/javascript-string-manipulation-how-to-use-split-reverse-and-join-4ojf */}
@@ -395,7 +394,7 @@ export default function Entry({ navigation, route }) {
                   })
                 }
               >
-                <Text>{category.name}</Text>
+                <Text style={styles.categoryFolderText}>{category.name}</Text>
               </Pressable>
             ))}
           </View>
@@ -409,7 +408,7 @@ export default function Entry({ navigation, route }) {
         onPress={() => deleteJournal(item.id)}
         style={styles.deleteButton}
       >
-        <Text style={{ color: "white", fontWeight: "bold" }}>Delete</Text>
+        <Text style={styles.deleteButtonFont}>Delete</Text>
       </Pressable>
     </ScrollView>
   );
