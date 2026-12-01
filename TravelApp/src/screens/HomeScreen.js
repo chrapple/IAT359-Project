@@ -109,7 +109,12 @@ export default function HomeScreen() {
         }
         ListHeaderComponent={
           <>
-            <Text style={styles.homeScreenTitle}>Welcome to coddiwomple</Text>
+            <Text style={styles.homeScreenSubtitle}>Welcome to</Text>
+            <Text style={styles.homeScreenTitle}>coddiwomple</Text>
+          </>
+        }
+        ListFooterComponent={
+          <>
             {recentlyViewed.length > 0 ? (
               <>
                 <Text style={styles.homeScreenSubtitle}>Jump back in!</Text>

@@ -8,7 +8,7 @@ import { useColorScheme } from "react-native";
 
 // light theme
 const lightTheme = {
-  navigatorBackground: "#fff",
+  navigatorBackground: "#F0F7FF",
   navigatorActive: "#2C4C62",
   background: "#fff",
   createCardColour: "#DDF0FF",
@@ -25,7 +25,7 @@ const lightTheme = {
 
 // dark theme
 const darkTheme = {
-  navigatorBackground: "#212121",
+  navigatorBackground: "#283038",
   navigatorActive: "#edf7ff",
   background: "#212121",
   createCardColour: "#454545",

@@ -18,6 +18,13 @@ const stylesheet = (theme) =>
       paddingBottom: 40,
       position: "relative",
     },
+    journalScrollContainer: {
+      flexGrow: 1,
+      backgroundColor: theme.background,
+      alignItems: "center",
+      paddingBottom: 40,
+      position: "relative",
+    },
     pageHeader: {
       flexDirection: "row",
       justifyContent: "center",
@@ -109,14 +116,15 @@ const stylesheet = (theme) =>
     },
     homeScreenTitle: {
       color: theme.textColour,
-      marginTop: 70,
+      marginTop: 10,
+      marginBottom: 50,
       fontSize: 28,
       fontWeight: "bold",
       textAlign: "center",
     },
     homeScreenSubtitle: {
       color: theme.textColour,
-      marginTop: 30,
+      marginTop: 50,
       fontSize: 24,
       fontWeight: "regular",
       textAlign: "center",
@@ -223,7 +231,7 @@ const stylesheet = (theme) =>
     previewImage: {
       height: "100%",
       width: "100%",
-      borderRadius: 10
+      borderRadius: 10,
     },
     createCategoriesInput: {
       flexDirection: "row",
@@ -323,12 +331,12 @@ const stylesheet = (theme) =>
       alignSelf: "center",
       gap: 10,
       marginBottom: 20,
-      marginTop: 20
-    },  
+      marginTop: 20,
+    },
     addCategoryInput: {
       backgroundColor: "white",
       borderRadius: 10,
-      padding: 10
+      padding: 10,
     },
     deleteButton: {
       marginTop: 50,
@@ -380,7 +388,7 @@ const stylesheet = (theme) =>
     locationCardImage: {
       width: 150,
       height: 160,
-      borderRadius: 10
+      borderRadius: 10,
     },
     locationCardNoImage: {
       width: 150,
@@ -388,20 +396,20 @@ const stylesheet = (theme) =>
       borderRadius: 10,
       backgroundColor: "white",
       alignItems: "center",
-      justifyContent: "center"
+      justifyContent: "center",
     },
     locationCardInfo: {
       width: 155,
-      rowGap: 10
+      rowGap: 10,
     },
     locationCardContainer: {
       flexDirection: "row",
       gap: 15,
-      alignItems: "stretch"
+      alignItems: "stretch",
     },
     locationCardRight: {
       flexDirection: "column",
-      justifyContent:"space-between"
+      justifyContent: "space-between",
     },
     // settings screen styles
     darkModeContainer: {
@@ -565,14 +573,14 @@ const stylesheet = (theme) =>
       alignSelf: "center",
       backgroundColor: theme.createCardColour,
       borderRadius: 25,
-      padding: 20
+      padding: 20,
     },
     previewCoverImage: {
       backgroundColor: "white",
       alignSelf: "center",
       height: 170,
       width: 150,
-      borderRadius: 10
+      borderRadius: 10,
     },
 
     // createUploadPreviewImage: {

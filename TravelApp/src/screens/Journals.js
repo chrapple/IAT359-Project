@@ -52,7 +52,7 @@ export default function Journal() {
     <View style={styles.container}>
       <FlatList
         data={allJournals}
-        contentContainerStyle={styles.scrollContainer}
+        contentContainerStyle={styles.journalScrollContainer}
         ListEmptyComponent={
           <>
             <Text style={styles.homeScreenSubtitle}>
@@ -60,9 +60,7 @@ export default function Journal() {
             </Text>
           </>
         }
-        ListHeaderComponent={
-          <Text style={styles.homeScreenTitle}>Journals</Text>
-        }
+        ListHeaderComponent={<Text style={styles.title}>Journals</Text>}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <View>
