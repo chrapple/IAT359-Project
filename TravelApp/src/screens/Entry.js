@@ -111,9 +111,18 @@ export default function Entry({ navigation, route }) {
   async function deleteJournal(id) {
     // deleting a document from the collection in firebase: https://firebase.google.com/docs/firestore/manage-data/delete-data
     try {
+      // code almost same as adding to history
+      const existingHistory = await AsyncStorage.getItem("journal");
+      let recentHistory = [];
+      if (existingHistory) {
+        const parsed = JSON.parse(existingHistory);
+        recentHistory = parsed;
+      }
+      recentHistory.shift(item); // remove first item, the newest which is this item that got added
+      await AsyncStorage.setItem("journal", JSON.stringify(recentHistory));
+
       await deleteDoc(doc(db, "journals", id));
-      // also need to figure out hwo to delete it from the history/home screen ui
-      navigation.goBack();
+      navigation.goBack("Journals");
     } catch (e) {
       console.error("Error deleting your journal: ", e);
     }
@@ -320,10 +329,10 @@ export default function Entry({ navigation, route }) {
       )}
 
       {/* TO DO styling */}
-      <View style = {styles.journalOverviewContainer}>
+      <View style={styles.journalOverviewContainer}>
         <Image source={{ uri: countryFlag }} style={styles.flagImage} />
         <Text style={styles.journalSubtitle}>{item.location}</Text>
-        <Text style = {styles.journalSubtitle2}>
+        <Text style={styles.journalSubtitle2}>
           {startDate?.toLocaleDateString()} to {endDate?.toLocaleDateString()}
         </Text>
       </View>
@@ -331,44 +340,45 @@ export default function Entry({ navigation, route }) {
       {/* Buttons to add/edit journal */}
       <View style={styles.entryButtons}>
         <Pressable
-          onPress = {() => navigation.navigate("AddLocationScreen", {
-            journalID: item.id,
-            categories: item.allCategories,
-          })}
+          onPress={() =>
+            navigation.navigate("AddLocationScreen", {
+              journalID: item.id,
+              categories: item.allCategories,
+            })
+          }
         >
-          <View style = {styles.entryButton}>
+          <View style={styles.entryButton}>
             <Image
-              source = {AddLocationIcon}
-              style = {styles.entryButtonsIcon}
+              source={AddLocationIcon}
+              style={styles.entryButtonsIcon}
               // resizing the image so it fits into the container even though the width and height might not: https://reactnative.dev/docs/image
-              resizeMode = "contain"
+              resizeMode="contain"
             />
             <Text>Location</Text>
           </View>
         </Pressable>
 
-        <Pressable onPress = {() => setModalVisible(true)}>
-          <View style = {styles.entryButton}>
+        <Pressable onPress={() => setModalVisible(true)}>
+          <View style={styles.entryButton}>
             <Image
-              source = {AddCategoryIcon}
-              style = {styles.entryButtonsIcon}
-              resizeMode = "contain"
+              source={AddCategoryIcon}
+              style={styles.entryButtonsIcon}
+              resizeMode="contain"
             />
             <Text>Category</Text>
           </View>
         </Pressable>
-  
-        <Pressable onPress = {() => setEditGenInfo(true)}>
-          <View style = {styles.entryButton}>
+
+        <Pressable onPress={() => setEditGenInfo(true)}>
+          <View style={styles.entryButton}>
             <Image
-              source = {EditIcon}
-              style = {styles.entryButtonsIcon}
-              resizeMode = "contain"
+              source={EditIcon}
+              style={styles.entryButtonsIcon}
+              resizeMode="contain"
             />
             <Text>Edit</Text>
           </View>
         </Pressable>
-        
       </View>
 
       {/* creating the modal users see for adding categories */}
@@ -439,7 +449,7 @@ export default function Entry({ navigation, route }) {
                 mode="range"
                 startDate={startDate}
                 endDate={endDate}
-                allowRangeReset = {true}
+                allowRangeReset={true}
                 onChange={({ startDate, endDate }) => {
                   setStartDate(startDate);
                   setEndDate(endDate);
