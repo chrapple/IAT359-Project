@@ -456,6 +456,20 @@ const stylesheet = (theme) =>
       borderRadius: 50,
       backgroundColor: "#ff0800",
     },
+    locationAddPhotosGrid: {
+      width: "85%",
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 10,
+      justifyContent: "space-between"
+    },
+    locationAddPhotoButtons: {
+      position: "absolute",
+      flexDirection: "row",
+      top: 75,
+      gap: 15
+    }
+
   });
 
 export default stylesheet;

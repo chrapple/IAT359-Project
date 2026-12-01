@@ -78,8 +78,9 @@ export default function AddLocationScreen({ navigation, route }) {
     setPhotos([]);
   }
 
-  // using imgbb api to upload photos since firestore has a limit (used imgbb api in a previous project for cmpt 272, hence why i am using it here as i know how it works :P - tiffany)
+  // using imgbb api to upload photos since firestore has a limit (used imgbb api in a previous project for cmpt 272 with large image storage, hence why i am using it here :P - tiffany)
   // https://api.imgbb.com/
+  // this function will upload the photo to imgbb which will turn it into a url accessible on the web, this way we can store more images without quality restrictions from firebase
   async function uploadPhoto(photo) {
     const photoData = new FormData();
 
@@ -93,6 +94,7 @@ export default function AddLocationScreen({ navigation, route }) {
     });
 
     const data = await response.json();
+    // this is the online url of the uploaded image
     return data.data.url;
   }
 
@@ -120,25 +122,25 @@ export default function AddLocationScreen({ navigation, route }) {
     }
   
   async function takePhoto() {
-      // first we need permission to use the phones camera
-      const permResult = await ImagePicker.requestCameraPermissionsAsync();
-  
-      if (!permResult.granted) {
-        Alert.alert("Permission to use the camera is required.");
-        return;
-      }
-  
-      // this opens the camera and allows the user to take a photo
-      const result = await ImagePicker.launchCameraAsync({
-        allowsEditing: true,
-        base64: true,
-      });
-  
-      // sets the image taken as the image they will use
-      if (!result.canceled) {
-        setPhotos((imgs) => [...imgs, `data:image/jpeg;base64,${result.assets[0].base64}`]);
-      }
+    // first we need permission to use the phones camera
+    const permResult = await ImagePicker.requestCameraPermissionsAsync();
+
+    if (!permResult.granted) {
+      Alert.alert("Permission to use the camera is required.");
+      return;
     }
+
+    // this opens the camera and allows the user to take a photo
+    const result = await ImagePicker.launchCameraAsync({
+      allowsEditing: true,
+      base64: true,
+    });
+
+    // sets the image taken as the image they will use
+    if (!result.canceled) {
+      setPhotos((imgs) => [...imgs, `data:image/jpeg;base64,${result.assets[0].base64}`]);
+    }
+  }
 
   // creating a subcollection within the journals collection (only creates if it's the first location added)
   // adds new locations into the subcollection with category id to reference back to when displaying locations of a specific category (since we are using a filtering system it's important to keep the category id to match)
@@ -293,7 +295,6 @@ export default function AddLocationScreen({ navigation, route }) {
             />
           ))}
         </View>
-       
       </View>
 
       <Pressable
