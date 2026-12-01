@@ -7,7 +7,6 @@ const stylesheet = (theme) =>
       width: "100%",
       backgroundColor: theme.background,
       alignItems: "center",
-      // justifyContent: "center",
       paddingTop: 100,
       paddingHorizontal: 30,
     },
@@ -15,11 +14,9 @@ const stylesheet = (theme) =>
       flexGrow: 1,
       backgroundColor: theme.background,
       alignItems: "center",
-      // justifyContent: "center",
-      paddingTop: 50,
+      paddingTop: 100,
       paddingBottom: 40,
       position: "relative",
-      // width: "100%"
     },
     pageHeader: {
       flexDirection: "row",
@@ -154,7 +151,7 @@ const stylesheet = (theme) =>
     },
     createInput: {
       flex: 1,
-      backgroundColor: "#EFEFEF",
+      backgroundColor: "white",
       borderRadius: 10,
       paddingLeft: 12,
       paddingVertical: 15,
@@ -207,6 +204,7 @@ const stylesheet = (theme) =>
       paddingRight: 15,
       borderRadius: 20,
       alignItems: "center",
+      justifyContent: "center"
     },
     createUploadButtons: {
       flexDirection: "column",
@@ -214,7 +212,7 @@ const stylesheet = (theme) =>
       gap: 15,
     },
     createUploadPreviewImage: {
-      backgroundColor: "#EFEFEF",
+      backgroundColor: "white",
       justifyContent: "center",
       alignItems: "center",
       height: 150,
@@ -229,7 +227,6 @@ const stylesheet = (theme) =>
       flexDirection: "row",
       justifyContent: "space-between",
       gap: 15,
-      // marginBottom: 10
     },
     createCategoriesDisplay: {
       flexDirection: "row",
@@ -243,7 +240,7 @@ const stylesheet = (theme) =>
       backgroundColor: theme.buttonColour,
       paddingHorizontal: "20%",
       paddingVertical: 20,
-      borderRadius: 20,
+      borderRadius: 35,
       alignSelf: "center",
       marginTop: 20,
       marginBottom: 50,
@@ -309,12 +306,11 @@ const stylesheet = (theme) =>
     },
     entryButtons: {
       flexDirection: "row",
-      gap: 35,
+      gap: 40,
       marginTop: 25,
     },
     entryButton: {
       alignItems: "center",
-      // justifyContent: "center"
     },
     deleteButton: {
       marginTop: 50,
@@ -345,6 +341,7 @@ const stylesheet = (theme) =>
       paddingLeft: 10,
       borderRadius: 10,
       alignItems: "flex-start",
+      position: "relative",
     },
     categoryFolderText: {
       color: theme.textColour,
@@ -475,9 +472,26 @@ const stylesheet = (theme) =>
       position: "absolute",
       flexDirection: "row",
       top: 75,
-      gap: 15,
+      gap: 20,
+    },
+    text: {
+      color: theme.textColour
+    },
+    photoModalButtons: {
+      backgroundColor: theme.buttonColour,
+      padding: 10,
+      paddingHorizontal: 15,
+      borderRadius: 20,
     },
 
+    // testingButton: {
+    //   backgroundColor: "white",
+    //   padding: 10,
+    //   paddingLeft: 15,
+    //   paddingRight: 15,
+    //   borderRadius: 20,
+    //   alignItems: "center",
+    // },
     // ENTRY PAGE
     journalOverviewContainer: {
       backgroundColor: theme.journalCard,
@@ -493,6 +507,7 @@ const stylesheet = (theme) =>
     selectCategory: {
       color: theme.textColour,
       margin: 5,
+      fontWeight: "600"
     },
   });
 

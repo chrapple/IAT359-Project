@@ -171,7 +171,6 @@ export default function AddLocationScreen({ navigation, route }) {
           dateVisited: date,
           rating: rating,
           notes: notes,
-          // TODO: photos
           photos: allPhotos,
         },
       );
@@ -199,7 +198,7 @@ export default function AddLocationScreen({ navigation, route }) {
       <View style={styles.createInputContainer}>
         <Text style={styles.subheader}>Location</Text>
         <TextInput
-          style={styles.createInput}
+          style={[styles.createInput, styles.text]}
           value={location}
           onChangeText={(text) => {
             setLocation(text);
@@ -221,7 +220,7 @@ export default function AddLocationScreen({ navigation, route }) {
             }}
           >
             {/* .formatted is part of the api response and returns the formatted version of the location selected rather than the full object */}
-            <Text>{location.formatted}</Text>
+            <Text style={styles.text}>{location.formatted}</Text>
           </Pressable>
         ))}
       </View>
@@ -295,7 +294,7 @@ export default function AddLocationScreen({ navigation, route }) {
           value={notes}
           onChangeText={setNotes}
           placeholder="e.g., The food was delicious!"
-          style={styles.createInput}
+          style={[styles.createInput, styles.text]}
         />
       </View>
 
@@ -305,10 +304,10 @@ export default function AddLocationScreen({ navigation, route }) {
 
         <View style={styles.locationsPhotoUploadButtons}>
           <Pressable onPress={pickImage} style={styles.testingButton}>
-            <Text>Select Photo</Text>
+            <Text style={styles.text}>Select Photo</Text>
           </Pressable>
           <Pressable onPress={takePhoto} style={styles.testingButton}>
-            <Text>Take Photo</Text>
+            <Text style={styles.text}>Take Photo</Text>
           </Pressable>
         </View>
 
@@ -328,7 +327,7 @@ export default function AddLocationScreen({ navigation, route }) {
         onPress={() => addLocation()}
         style={styles.createJournalButton}
       >
-        <Text style={styles.bodyText}>Add Location</Text>
+        <Text style={styles.subheader2}>Add Location</Text>
       </Pressable>
     </ScrollView>
   );
