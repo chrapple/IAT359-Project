@@ -172,15 +172,6 @@ export default function Entry({ navigation, route }) {
     getLocationFlag();
   }, []);
 
-  // displaying categories -- creates new array with just names because allCategories includes id and some entries dont have categories at all.
-  // const categories =
-  //   item.allCategories.length > 0
-  //     ? item.allCategories.map((entry) => ({
-  //         id: entry.id,
-  //         name: entry.name,
-  //       }))
-  //     : null;
-
   // visibility state of the add category modal
   const [modalVisible, setModalVisible] = useState(false);
   const [newCategory, setNewCategory] = useState("");
@@ -451,19 +442,21 @@ export default function Entry({ navigation, route }) {
               <Text style={styles.subheader}>Add New Category</Text>
             </View>
 
-            <View>
-              <Text style={styles.bodyText}>Category Name</Text>
+            <View style={styles.addCategoryInputContainer}>
+              <Text style={styles.subheader2}>Category Name</Text>
               <TextInput
-                // style={styles.createInput}
+                style={[styles.addCategoryInput, styles.text]}
                 value={newCategory}
                 onChangeText={setNewCategory}
                 placeholder="Category Name"
               />
             </View>
 
-            <Pressable onPress={() => addNewCategory()}>
-              <Feather name="plus" size={24} color={theme.textColour} />
-              <Text style={styles.bodyText}>Add Category</Text>
+            <Pressable 
+              onPress={() => addNewCategory()}
+              style={styles.createJournalButton}
+            >
+              <Text style={styles.subheader2}>Add Category</Text>
             </Pressable>
           </View>
         </View>
@@ -477,7 +470,7 @@ export default function Entry({ navigation, route }) {
         onRequestClose={() => setEditGenInfo(false)}
       >
         <View style={styles.modalContainer}>
-          <View style={[styles.selectedPhotoModalView, styles.modalView]}>
+          <View style={styles.modalViewLarge}>
             <Pressable
               onPress={() => setEditGenInfo(false)}
               style={styles.selectedPhotoBack}
@@ -487,7 +480,7 @@ export default function Entry({ navigation, route }) {
             <ScrollView
               style={{ width: "100%", marginBottom: 30, marginTop: 30 }}
             >
-              <View>
+              <View style={styles.addCategoryInputContainer}>
                 <Text style={styles.subheader}>Journal Name</Text>
                 <TextInput
                   value={journalName}
@@ -496,7 +489,7 @@ export default function Entry({ navigation, route }) {
                   style={styles.locationScreenNotes}
                 />
               </View>
-              <View>
+              <View style={styles.editDate}>
                 <Text style={styles.subheader}>Trip Dates</Text>
                 <DatePicker
                   mode="range"
@@ -527,27 +520,33 @@ export default function Entry({ navigation, route }) {
                   }}
                 />
               </View>
-              <Text style={styles.subheader}>Cover Image</Text>
-              <View style={styles.createUploadButtons}>
-                <Pressable onPress={pickImage} style={styles.testingButton}>
-                  <Text style={styles.bodyText}>Select Photo</Text>
-                </Pressable>
-                <Pressable onPress={takePhoto} style={styles.testingButton}>
-                  <Text style={styles.bodyText}>Take Photo</Text>
-                </Pressable>
+
+              <View style={styles.addCategoryInputContainer}>
+                <Text style={styles.subheader}>Cover Image</Text>
+                <View style={styles.createUploadButtons}>
+                  <Pressable onPress={pickImage} style={styles.testingButton}>
+                    <Text style={styles.bodyText}>Select Photo</Text>
+                  </Pressable>
+                  <Pressable onPress={takePhoto} style={styles.testingButton}>
+                    <Text style={styles.bodyText}>Take Photo</Text>
+                  </Pressable>
+                </View>
+                <View style={styles.previewCoverImage}>
+                  {coverImage ? (
+                    <Image
+                      source={{ uri: coverImage }}
+                      style={styles.previewImage}
+                    />
+                  ) : (
+                    <Text style={styles.bodyText}>Upload an Image!</Text>
+                  )}
+                </View>
               </View>
-              <View style={styles.createUploadPreviewImage}>
-                {coverImage ? (
-                  <Image
-                    source={{ uri: coverImage }}
-                    style={styles.previewImage}
-                  />
-                ) : (
-                  <Text style={styles.bodyText}>Upload an Image!</Text>
-                )}
-              </View>
-              <Pressable onPress={() => updateGenInfo()}>
-                <Text style={styles.bodyText}>Save Changes</Text>
+              <Pressable 
+                onPress={() => updateGenInfo()}
+                style={styles.createJournalButton}
+              >
+                <Text style={styles.subheader2}>Save Changes</Text>
               </Pressable>
             </ScrollView>
           </View>

@@ -19,6 +19,7 @@ const lightTheme = {
   buttonColour: "#DDF0FF",
   date: "#4e7594",
   dateTransparent: "#4e74948f",
+  inputTextColour: "#2C4C62"
 };
 
 // dark theme
@@ -34,6 +35,7 @@ const darkTheme = {
   buttonColour: "#4e7594",
   date: "#4e7594",
   dateTransparent: "#4e74948f",
+  inputTextColour: "#2C4C62"
 };
 
 export const ThemeContext = createContext();

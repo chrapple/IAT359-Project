@@ -220,7 +220,7 @@ export default function AddLocationScreen({ navigation, route }) {
             }}
           >
             {/* .formatted is part of the api response and returns the formatted version of the location selected rather than the full object */}
-            <Text style={styles.text}>{location.formatted}</Text>
+            <Text style={styles.bodyText}>{location.formatted}</Text>
           </Pressable>
         ))}
       </View>
@@ -269,7 +269,6 @@ export default function AddLocationScreen({ navigation, route }) {
             button_next_image: styles.dateIcon,
             selected: styles.datePickerSelected,
             selected_label: styles.datePickerSelectedLabel,
-            today: styles.datePickerToday,
           }}
         />
       </View>
