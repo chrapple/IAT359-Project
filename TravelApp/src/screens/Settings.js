@@ -1,5 +1,5 @@
 import { Text, View, Pressable, Alert, Switch } from "react-native";
-import { useState, useEffect, useMemo, useContext } from "react";
+import { useMemo, useContext } from "react";
 import stylesheet from "../styles";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { signOut } from "firebase/auth";

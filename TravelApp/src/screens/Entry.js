@@ -362,12 +362,12 @@ export default function Entry({ navigation, route }) {
 
       {/* COVER IMAGE */}
       {/* display if coverImage property is available */}
-      {item.coverImage && (
+      {/* {item.coverImage && (
         <Image
           source={{ uri: item.coverImage }}
           style={{ width: 150, height: 150 }}
         />
-      )}
+      )} */}
 
       {/* TO DO styling */}
       <View style={styles.journalOverviewContainer}>

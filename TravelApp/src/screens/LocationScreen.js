@@ -62,6 +62,7 @@ export default function LocationScreen({ navigation, route }) {
   }
   const [date, setDate] = useState(location.dateVisited.toDate() || undefined);
 
+  // function that updates the general information to firebase if a user makes edits
   async function updateGenInfo() {
     try {
       await updateDoc(
@@ -72,6 +73,7 @@ export default function LocationScreen({ navigation, route }) {
         },
       );
 
+      // setting this to false so it closes the modal
       setEditGenInfo(false);
     } catch (e) {
       console.log("Error updating location general information:", e);
@@ -294,6 +296,7 @@ export default function LocationScreen({ navigation, route }) {
               }
             }}
           >
+            {/* changing the buttons text depending on whether or not the user is actively editing */}
             {editGenInfo ? <Text style={styles.text}>Save</Text> : <Text style={styles.text}>Edit</Text>}
           </Pressable>
         </View>

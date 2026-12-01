@@ -3,7 +3,6 @@ import {
   View,
   Image,
   Pressable,
-  FlatList,
   ScrollView,
 } from "react-native";
 import { useState, useEffect, useMemo, useContext } from "react";
@@ -33,9 +32,8 @@ export default function AddLocationScreen({ navigation, route }) {
   const styles = useMemo(() => stylesheet(theme), [theme]);
 
   const [locations, setLocations] = useState([]);
-  // const [allLocations, setAllLocations] = useState([])
 
-  // function to query the firebase database for locations that have the same category id as the given category
+  // function to query the firebase database for locations that have the same category id as the selected category
   async function getLocations() {
     try {
       // searching the firebase database (journals collection -> locations subcollection) for locations whose category id is the same as the selected category
@@ -98,8 +96,10 @@ export default function AddLocationScreen({ navigation, route }) {
     updateLocations();
   }, []);
 
+  // this function deletes a category from the journal
   async function deleteCategory() {
     try {
+      // using updateDoc and arrayRemove from firebase to remove the element from the array without rewritting all the categories
       await updateDoc(doc(db, "journals", journalID), {
         allCategories: arrayRemove(category),
       });

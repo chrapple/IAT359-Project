@@ -6,7 +6,6 @@ import {
   Image,
   Pressable,
   TouchableOpacity,
-  FlatList,
   Alert,
 } from "react-native";
 import { useState, useMemo, useContext } from "react";
@@ -33,6 +32,7 @@ export default function AddLocationScreen({ navigation, route }) {
   const [location, setLocation] = useState("");
   const [locationName, setLocationName] = useState("");
   const [suggestedLocation, setSuggestedLocation] = useState([]);
+
   // would've set to null but that caused an error, resolved by following the last comment saying to set to undefined: https://github.com/farhoudshapouran/react-native-ui-datepicker/issues/60?
   const [date, setDate] = useState(undefined);
   const [rating, setRating] = useState(0);
@@ -45,7 +45,7 @@ export default function AddLocationScreen({ navigation, route }) {
   // callback function to change the visibility of the dropdown
   const toggleDropdown = () => setDropDownVisible(!isDropdownVisible);
 
-  // function that handles the user selecting the category of the location, sets the category and "closes" the dropdown
+  // function that handles the user selecting the category of the location, sets the category and "closes" the dropdown by setting the visibility to false
   function handleSelect(item) {
     setSelectedCategory(item);
     setDropDownVisible(false);
@@ -68,6 +68,7 @@ export default function AddLocationScreen({ navigation, route }) {
     }
   }
 
+  // function to clear the fields after user creates the location
   function clearFields() {
     setLocation("");
     setLocationName("");
@@ -155,12 +156,14 @@ export default function AddLocationScreen({ navigation, route }) {
   async function addLocation() {
     try {
       // followed this to map an async function as i didn't know how: https://stackoverflow.com/questions/40140149/use-async-await-with-array-map
+      // turning all the photos into urls by putting them through the uploadPhoto function
       const allPhotos = await Promise.all(
         photos.map(async (photo) => {
           return await uploadPhoto(photo);
         }),
       );
 
+      // adding a new location doc in the locations subcollection within the specific journal a user is on
       const docRef = await addDoc(
         collection(db, "journals", journalID, "locations"),
         {
@@ -193,8 +196,7 @@ export default function AddLocationScreen({ navigation, route }) {
         </Pressable>
         <Text style={styles.subheader}>Add a Location</Text>
       </View>
-
-      {/* TODO: Styling for Location input*/}
+      
       <View style={styles.createInputContainer}>
         <Text style={styles.subheader}>Location</Text>
         <TextInput
@@ -225,7 +227,6 @@ export default function AddLocationScreen({ navigation, route }) {
         ))}
       </View>
 
-      {/* TODO: Styling for Category Selection */}
       {/* followed this to create the dropdown selection: https://builtin.com/articles/react-native-dropdown */}
       <View style={styles.createInputContainer}>
         <Text style={styles.subheader}>Select a Category</Text>
@@ -248,7 +249,6 @@ export default function AddLocationScreen({ navigation, route }) {
         )}
       </View>
 
-      {/* TODO: Styling for Date Visited */}
       {/* using react-native-ui-datepicker to allow user to pick their date visited on a calendar: https://github.com/farhoudshapouran/react-native-ui-datepicker? */}
       <View style={styles.createInputContainer}>
         <Text style={styles.subheader}>Date Visited</Text>
@@ -273,7 +273,6 @@ export default function AddLocationScreen({ navigation, route }) {
         />
       </View>
 
-      {/* TODO: Styling for Rating Input*/}
       {/* Using react-native-star-rating-widget to allow for user input in rating: https://www.npmjs.com/package/react-native-star-rating-widget */}
       <View style={styles.createInputContainer}>
         <Text style={styles.subheader}>Your Rating</Text>
@@ -286,7 +285,6 @@ export default function AddLocationScreen({ navigation, route }) {
         />
       </View>
 
-      {/* TODO: Styling for Notes */}
       <View style={styles.createInputContainer}>
         <Text style={styles.subheader}>Notes</Text>
         <TextInput
@@ -297,7 +295,6 @@ export default function AddLocationScreen({ navigation, route }) {
         />
       </View>
 
-      {/* TODO: Styling for Photos */}
       <View style={styles.createInputContainer}>
         <Text style={styles.subheader}>Photo Gallery</Text>
 

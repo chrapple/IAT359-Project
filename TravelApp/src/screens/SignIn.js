@@ -1,4 +1,4 @@
-import { Text, TextInput, View, Pressable, useColorScheme } from "react-native";
+import { Text, TextInput, View, Pressable } from "react-native";
 import { useState, useContext, useMemo } from "react";
 import { firebase_auth } from "../firebaseConfig";
 import {

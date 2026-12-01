@@ -5,8 +5,6 @@ import {
   ScrollView,
   Pressable,
   Image,
-  Button,
-  FlatList,
   Alert,
 } from "react-native";
 import { useState, useContext, useMemo } from "react";
@@ -20,7 +18,7 @@ import { ThemeContext } from "../ThemeContext";
 import { Feather } from "@react-native-vector-icons/feather";
 
 export default function Create() {
-  //variables
+  //variables to hold user inputs
   const [journalName, setJournalName] = useState("");
   const [location, setLocation] = useState("");
   const [suggestedLocation, setSuggestedLocation] = useState([]);
@@ -29,8 +27,6 @@ export default function Create() {
   const [image, setImage] = useState(null);
   const [category, setCategory] = useState("");
   const [allCategories, setAllCategories] = useState([]);
-
-  const [addedNewJournal, setaddedNewJournal] = useState("False");
 
   // code for dark mode implementation
   // calls for colour theme in ThemeContext for UI change
@@ -112,6 +108,7 @@ export default function Create() {
     setAllCategories([]);
   }
 
+  // function to upload all user inputs to firebase and create a new journal document in the journals collection
   async function createJournal() {
     try {
       const docRef = await addDoc(collection(db, "journals"), {
@@ -155,12 +152,6 @@ export default function Create() {
     <ScrollView contentContainerStyle={styles.scrollContainer}>
       {/* same tutorial as hiding bottom nav: https://www.youtube.com/watch?v=oqPrCiZyUEs */}
       {/* going back to last page (doesn't work tho...): https://reactnavigation.org/docs/navigating/ */}
-      {/* <Pressable
-        style={styles.createBackButton}
-        onPress={() => navigation.goBack()}
-      >
-        <Text>Back</Text>
-      </Pressable> */}
       <View style={styles.pageHeader}>
         <Pressable
           style={styles.journalBackButton}
@@ -215,11 +206,9 @@ export default function Create() {
       </View>
 
       {/* date input */}
-      {/* rough looking, will fix later just seeing functionality */}
       {/* react native calendar so we can have data range pick for users: https://withfra.me/react-native-tutorials/how-to-use-date-picker-in-react-native, https://github.com/farhoudshapouran/react-native-ui-datepicker? */}
       <View style={styles.createInputContainer}>
         <Text style={styles.subheader}>Dates*</Text>
-        {/* will make nicer */}
         {/* passing multiple styles: https://reactnative.dev/docs/style */}
         <Text style={[styles.selectedDate, styles.subheader2]}>
           Start:{" "}
@@ -302,7 +291,7 @@ export default function Create() {
             <Text style={styles.text}>Add</Text>
           </Pressable>
         </View>
-
+        
         {allCategories.map((category) => (
           <View style={styles.createCategoriesDisplay} key={category.id}>
             <Text style={styles.text}>{category.name}</Text>

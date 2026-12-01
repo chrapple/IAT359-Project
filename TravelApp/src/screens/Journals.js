@@ -1,8 +1,8 @@
 import { Text, View, FlatList, Pressable, Image } from "react-native";
 import stylesheet from "../styles";
 import { useEffect, useState, useMemo, useContext } from "react";
-import { getDocs, collection, onSnapshot } from "firebase/firestore";
-import { NavigationContainer, useNavigation } from "@react-navigation/native";
+import { collection, onSnapshot } from "firebase/firestore";
+import { useNavigation } from "@react-navigation/native";
 import { db } from "../firebaseConfig";
 import { ThemeContext } from "../ThemeContext";
 
@@ -17,6 +17,7 @@ export default function Journal() {
   const [allJournals, setAllJournals] = useState([]);
   const navigation = useNavigation();
 
+    // function to get all the journals from the database and make sure changes (such as adding or deleting) are reflected in real time
   async function getJournals() {
     try {
       // this only listens "once" so it gets the journals from the database when called
