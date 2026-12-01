@@ -16,7 +16,7 @@ const stylesheet = (theme) =>
       backgroundColor: theme.background,
       alignItems: "center",
       // justifyContent: "center",
-      paddingTop: 50,
+      paddingTop: 90,
       paddingBottom: 40,
       position: "relative",
       // width: "100%"
@@ -99,7 +99,7 @@ const stylesheet = (theme) =>
       padding: 15,
       paddingLeft: 30,
       paddingRight: 30,
-      borderRadius: 50,
+      borderRadius: 20,
       backgroundColor: theme.buttonColour,
     },
     // home screen unique styles
@@ -170,7 +170,8 @@ const stylesheet = (theme) =>
       tintColor: theme.textColour,
     },
     datePickerToday: {
-      backgroundColor: "transparent",
+      backgroundColor: theme.dateTransparent,
+      borderRadius: 10,
     },
     datePickerSelected: {
       backgroundColor: theme.date,

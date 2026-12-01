@@ -48,7 +48,11 @@ export default function Settings() {
       {/* dark mode toggle */}
       <View style={styles.darkModeContainer}>
         <Text style={styles.settingsText}>Dark mode</Text>
-        <Switch value={darkMode} onValueChange={handleToggleDarkMode} />
+        <Switch
+          value={darkMode}
+          onValueChange={handleToggleDarkMode}
+          trackColor={{ false: "#767577", true: "#4e7594" }}
+        />
       </View>
 
       {/* Sign Out Button */}

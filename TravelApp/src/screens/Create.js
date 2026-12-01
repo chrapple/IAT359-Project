@@ -225,6 +225,7 @@ export default function Create() {
             year_selector_label: styles.dateText,
             button_prev_image: styles.dateIcon,
             button_next_image: styles.dateIcon,
+            today: styles.datePickerToday,
             selected: styles.datePickerSelected,
             selected_label: styles.datePickerSelectedLabel,
             range_fill: styles.datePickerRangeFill,

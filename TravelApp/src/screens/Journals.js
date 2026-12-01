@@ -49,10 +49,19 @@ export default function Journal() {
 
   return (
     <View style={styles.container}>
-      {/* <Text>Existing Journals</Text> */}
       <FlatList
         data={allJournals}
         contentContainerStyle={styles.scrollContainer}
+        ListEmptyComponent={
+          <>
+            <Text style={styles.homeScreenSubtitle}>
+              No journals? Get started with the Create button below
+            </Text>
+          </>
+        }
+        ListHeaderComponent={
+          <Text style={styles.homeScreenTitle}>Journals</Text>
+        }
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <View>

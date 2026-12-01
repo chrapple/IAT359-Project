@@ -36,7 +36,6 @@ import EditIconWhite from "../../assets/icons/editIconWhite.png";
 import * as ImagePicker from "expo-image-picker";
 import { Alert } from "react-native";
 
-
 export default function Entry({ navigation, route }) {
   const { item } = route.params;
 
@@ -485,7 +484,9 @@ export default function Entry({ navigation, route }) {
             >
               <Feather name="x" size={32} color={theme.textColour} />
             </Pressable>
-            <ScrollView style={{ width: "100%", marginBottom: 30, marginTop: 30 }}>
+            <ScrollView
+              style={{ width: "100%", marginBottom: 30, marginTop: 30 }}
+            >
               <View>
                 <Text style={styles.subheader}>Journal Name</Text>
                 <TextInput
@@ -517,6 +518,7 @@ export default function Entry({ navigation, route }) {
                     year_selector_label: styles.dateText,
                     button_prev_image: styles.dateIcon,
                     button_next_image: styles.dateIcon,
+                    today: styles.datePickerToday,
                     selected: styles.datePickerSelected,
                     selected_label: styles.datePickerSelectedLabel,
                     range_fill: styles.datePickerRangeFill,
@@ -536,7 +538,10 @@ export default function Entry({ navigation, route }) {
               </View>
               <View style={styles.createUploadPreviewImage}>
                 {coverImage ? (
-                  <Image source={{ uri: coverImage }} style={styles.previewImage} />
+                  <Image
+                    source={{ uri: coverImage }}
+                    style={styles.previewImage}
+                  />
                 ) : (
                   <Text style={styles.bodyText}>Upload an Image!</Text>
                 )}

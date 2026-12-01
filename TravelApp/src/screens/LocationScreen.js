@@ -263,6 +263,16 @@ export default function LocationScreen({ navigation, route }) {
                 date={date}
                 onChange={({ date }) => setDate(date)}
                 styles={{
+                  day_label: styles.dateText,
+                  month_label: styles.dateText,
+                  weekday_label: styles.dateText,
+                  today_label: styles.dateText,
+                  time_label: styles.dateText,
+                  year_label: styles.dateText,
+                  month_selector_label: styles.dateText,
+                  year_selector_label: styles.dateText,
+                  button_prev_image: styles.dateIcon,
+                  button_next_image: styles.dateIcon,
                   today: styles.datePickerToday,
                   selected: styles.datePickerSelected,
                   selected_label: styles.datePickerSelectedLabel,
