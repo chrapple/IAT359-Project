@@ -17,6 +17,7 @@ import Entry from "./src/screens/Entry";
 import AddLocationScreen from "./src/screens/AddLocationScreen";
 import CategoryLocationScreen from "./src/screens/CategoryLocationScreen";
 import LocationScreen from "./src/screens/LocationScreen";
+import { Feather } from "@react-native-vector-icons/feather";
 
 import { ThemeProvider, ThemeContext } from "./src/ThemeContext";
 
@@ -50,7 +51,13 @@ export default function App() {
         <BottomTab.Screen
           name="Home"
           component={HomeScreen}
-          options={{ headerShown: false }}
+          options={{ 
+            headerShown: false,
+            tabBarIcon: ({color, size}) => (
+              <Feather name="home" size={size} color={color} />
+            )
+          }}
+          // adding icons to the tab: https://stackoverflow.com/questions/71308319/react-native-how-to-add-icons-on-createbottomnavigator
         />
         {/* tutorial to hide nav bar when on create page: https://www.youtube.com/watch?v=oqPrCiZyUEs */}
         <BottomTab.Screen
@@ -58,7 +65,10 @@ export default function App() {
           component={Create}
           options={{
             tabBarStyle: { display: "none" },
-            headerShown: false
+            headerShown: false,
+            tabBarIcon: ({color, size}) => (
+              <Feather name="folder-plus" size={size} color={color} />
+            )
           }}
         />
 
@@ -66,12 +76,22 @@ export default function App() {
         <BottomTab.Screen
           name="Journals"
           component={JournalStackNav}
-          options={{ headerShown: false }}
+          options={{ 
+            headerShown: false,
+            tabBarIcon: ({color, size}) => (
+              <Feather name="globe" size={size} color={color} />
+            )
+          }}
         />
         <BottomTab.Screen
           name="Settings"
           component={Settings}
-          options={{ headerShown: false }}
+          options={{ 
+            headerShown: false,
+            tabBarIcon: ({color, size}) => (
+              <Feather name="settings" size={size} color={color} />
+            ) 
+          }}
         />
       </BottomTab.Navigator>
     );
