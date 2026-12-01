@@ -39,7 +39,7 @@ export default function LocationScreen({ navigation, route }) {
   // variables for editing general info (rating and date visited)
   const [editGenInfo, setEditGenInfo] = useState(false);
   const [rating, setRating] = useState(location.rating || 0);
-  {/* in order to use in the edit mode we first need to convert from a firebase timestamp into a js date object so DatePicker understands the date object: https://firebase.google.com/docs/reference/js/v8/firebase.firestore.Timestamp (similar to Entry.js where we had to change from firebase timestamp object to js date object*/ }
+  {/* in order to use in the edit mode we first need to convert from a firebase timestamp into a js date object so DatePicker understands the date object: https://firebase.google.com/docs/reference/js/v8/firebase.firestore.Timestamp*/ }
   const [date, setDate] = useState(location.dateVisited.toDate() || undefined);
 
   async function updateGenInfo() {
