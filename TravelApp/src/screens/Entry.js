@@ -13,7 +13,14 @@ import MapView, { Marker } from "react-native-maps";
 import * as Location from "expo-location";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useState, useEffect, useMemo, useContext } from "react";
-import { doc, deleteDoc, updateDoc, arrayUnion, onSnapshot, collection } from "firebase/firestore";
+import {
+  doc,
+  deleteDoc,
+  updateDoc,
+  arrayUnion,
+  onSnapshot,
+  collection,
+} from "firebase/firestore";
 import { db } from "../firebaseConfig";
 import { Feather } from "@react-native-vector-icons/feather";
 import { ThemeContext } from "../ThemeContext";
@@ -164,20 +171,20 @@ export default function Entry({ navigation, route }) {
       // first create the new category object that we are adding to the existing categories in firebase (need id and name)
       const categoryInfo = {
         id: Date.now().toString(),
-        name: newCategory
-      }
+        name: newCategory,
+      };
 
       // using updateDoc and arrayUnion to update the allCategories in the database to reflect the new one too: https://firebase.google.com/docs/firestore/manage-data/add-data
-      // updateDoc will allow you to update specific fields in the doc without overwritting everything else 
+      // updateDoc will allow you to update specific fields in the doc without overwritting everything else
       // arrayUnion will add the new category into the allCategories array
       await updateDoc(doc(db, "journals", item.id), {
-        allCategories: arrayUnion(categoryInfo)
-      })
+        allCategories: arrayUnion(categoryInfo),
+      });
 
       setNewCategory("");
       setModalVisible(!modalVisible);
     } catch (e) {
-      console.log("An error occurred updating your categories:", e)
+      console.log("An error occurred updating your categories:", e);
     }
   }
 
@@ -185,7 +192,6 @@ export default function Entry({ navigation, route }) {
   async function getCategories() {
     try {
       const unsub = onSnapshot(doc(db, "journals", item.id), (docSnapshot) => {
-
         // using docSnapshot as it holds the data for one singular document (journal) within the collection (journals)
         const data = docSnapshot.data();
         // setting the categories as the newest version of allCategoires from the database to render in real time
@@ -198,12 +204,11 @@ export default function Entry({ navigation, route }) {
       console.error("Error retrieveing journals: ", e);
     }
   }
-  
+
   //using useEffect to call the getCategories to display the categories in real time (whenever a user adds a new one they won't need to leave and come back to the journal to see the changes)
   useEffect(() => {
     getCategories();
   }, []);
-
 
   // Map Markers
   const [pins, setPins] = useState([]);
@@ -212,7 +217,6 @@ export default function Entry({ navigation, route }) {
     return onSnapshot(
       collection(db, "journals", item.id, "locations"),
       async (querySnapshot) => {
-
         // Need to geocode pins because theyre addresses in the database
         // Uses Promise.all() because .forEach() apparently doesnt work if there are awaits and the whole thing doesnt work
         // DOCUMENTATION: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all
@@ -230,21 +234,43 @@ export default function Entry({ navigation, route }) {
               };
             }
             return null;
-          })
+          }),
         );
 
         setPins(geocodedPins);
-      }
+      },
     );
   }, []);
 
+  // for formatting the date for display when coming from two different sources
+  // https://stackoverflow.com/questions/57066090/why-are-my-javascript-date-time-objects-stored-as-maps-as-opposed-to-timestamps
+  // https://www.reddit.com/r/Firebase/comments/1dlc255/im_just_curious_how_this_firebase_timestamp_works/
+  // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date#the_epoch_timestamps_and_invalid_date
+  const formatDate = (date) => {
+    let newDate = null; // begin with no value
+
+    // date begins as a js date object
+    // dates get turned into seconds when stored, therefore typeof number returns true
+    // convert the seconds (timestamp value in json as the nanoseconds value is useless in our case) into miliseconds (unix epoch, usable by new Date())
+    if (typeof date?.seconds === "number") {
+      newDate = new Date(date.seconds * 1000);
+    }
+    // date comes from firebase
+    // the toDate function exists for firebase timestamps therefore typeof function returns true
+    // using toDate() is the easiest way to get the time
+    else if (typeof date?.toDate === "function") {
+      newDate = date.toDate();
+    }
+
+    return newDate.toLocaleDateString(); // all dates must be turned to strings to be displayed in the UI
+  };
 
   return (
     <ScrollView contentContainerStyle={styles.scrollContainer}>
       <View style={styles.pageHeader}>
         <Pressable
           style={styles.journalBackButton}
-          onPress={() => navigation.goBack()}
+          onPress={() => navigation.goBack("Journals")}
         >
           {/* using feather icons: https://www.npmjs.com/package/@react-native-vector-icons/common#available-icon-sets, https://feathericons.com/*/}
           <Feather name="arrow-left" size={32} color={theme.textColour} />
@@ -269,8 +295,7 @@ export default function Entry({ navigation, route }) {
         {/* converting from a firebase timestamp into a js date object: https://firebase.google.com/docs/reference/js/v8/firebase.firestore.Timestamp */}
         {/* converting from a js date object into a readable string to display in text: https://www.freecodecamp.org/news/how-to-format-a-date-with-javascript-date-formatting-in-js/ */}
         <Text style={styles.journalSubtitle}>
-          {item.startDate?.toDate().toLocaleDateString()} to{" "}
-          {item.endDate?.toDate().toLocaleDateString()}
+          {formatDate(item.startDate)} to {formatDate(item.endDate)}
         </Text>
       </View>
 
@@ -285,10 +310,7 @@ export default function Entry({ navigation, route }) {
             })
           }
         />
-        <Button
-          title="Category"
-          onPress={() => setModalVisible(true)}
-        />
+        <Button title="Category" onPress={() => setModalVisible(true)} />
         <Button title="Edit" />
       </View>
 
@@ -303,7 +325,10 @@ export default function Entry({ navigation, route }) {
         <View style={styles.modalContainer}>
           <View style={styles.modalView}>
             <View style={styles.pageHeader}>
-              <Pressable onPress={() => setModalVisible(!modalVisible)} style={styles.journalBackButton}>
+              <Pressable
+                onPress={() => setModalVisible(!modalVisible)}
+                style={styles.journalBackButton}
+              >
                 <Feather name="x" size={32} color={theme.textColour} />
               </Pressable>
               <Text style={styles.subheader}>Add New Category</Text>
@@ -323,33 +348,33 @@ export default function Entry({ navigation, route }) {
               <Feather name="plus" size={24} color={theme.textColour} />
               <Text>Add Category</Text>
             </Pressable>
-
           </View>
         </View>
       </Modal>
 
       {/*create the map view, pass the location found in the async function into the initial region*/}
       <MapView style={styles.journalMap} initialRegion={journalLoc}>
-        {pins.map((pin) =>
-          // Check if pin/marker/location exists
-          pin && (
-            <Marker
-              key={pin.id}
-              coordinate={{
-                latitude: pin.latitude,
-                longitude: pin.longitude,
-              }}
-              title={pin.location}
-
-              // Link to location screen
-              onPress={() =>
-                navigation.navigate("LocationScreen", {
-                  journalID: item.id,
-                  location: pin,
-                })
-              }
-            />
-          ))}
+        {pins.map(
+          (pin) =>
+            // Check if pin/marker/location exists
+            pin && (
+              <Marker
+                key={pin.id}
+                coordinate={{
+                  latitude: pin.latitude,
+                  longitude: pin.longitude,
+                }}
+                title={pin.location}
+                // Link to location screen
+                onPress={() =>
+                  navigation.navigate("LocationScreen", {
+                    journalID: item.id,
+                    location: pin,
+                  })
+                }
+              />
+            ),
+        )}
       </MapView>
 
       {/* Adding text between array string items: https://dev.to/ofthewildfire/javascript-string-manipulation-how-to-use-split-reverse-and-join-4ojf */}
