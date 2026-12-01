@@ -7,7 +7,16 @@ import {
   ScrollView,
 } from "react-native";
 import { useState, useEffect, useMemo, useContext } from "react";
-import { collection, getDocs, query, where, onSnapshot, updateDoc, arrayRemove, doc } from "firebase/firestore";
+import {
+  collection,
+  getDocs,
+  query,
+  where,
+  onSnapshot,
+  updateDoc,
+  arrayRemove,
+  doc,
+} from "firebase/firestore";
 import { db } from "../firebaseConfig";
 import stylesheet from "../styles";
 import { Feather } from "@react-native-vector-icons/feather";
@@ -57,23 +66,26 @@ export default function AddLocationScreen({ navigation, route }) {
     getLocations();
   }, []);
 
-  // this function listens for changes in locations subcollection of the journal so when users delete a journal it the CategoryLocationScreen (displaying all locations) will update automatically to reflect the changes 
+  // this function listens for changes in locations subcollection of the journal so when users delete a journal it the CategoryLocationScreen (displaying all locations) will update automatically to reflect the changes
   // similar to the getJournals (from Journals.js) and getCategories (from Entry.js)
   async function updateLocations() {
     try {
-      const unsub = onSnapshot(collection(db, "journals", journalID, "locations"), (querySnapshot) => {
-        let updatedLocations = [];
+      const unsub = onSnapshot(
+        collection(db, "journals", journalID, "locations"),
+        (querySnapshot) => {
+          let updatedLocations = [];
 
-        querySnapshot.forEach((doc) => {
-          updatedLocations.push({
-            id: doc.id,
-            ...doc.data(),
+          querySnapshot.forEach((doc) => {
+            updatedLocations.push({
+              id: doc.id,
+              ...doc.data(),
+            });
           });
-        });
 
-        // calling the getLocations function with the array of updatedLocations
-        getLocations(updatedLocations)
-      });
+          // calling the getLocations function with the array of updatedLocations
+          getLocations(updatedLocations);
+        },
+      );
 
       // return unsub to stop listening for changes when not on the page (saving phone resources)
       return unsub;
@@ -90,11 +102,11 @@ export default function AddLocationScreen({ navigation, route }) {
   async function deleteCategory() {
     try {
       await updateDoc(doc(db, "journals", journalID), {
-        allCategories: arrayRemove(category)
-      })
+        allCategories: arrayRemove(category),
+      });
       navigation.goBack();
     } catch (e) {
-      console.log("Error occured while deleting category: ", e)
+      console.log("Error occured while deleting category: ", e);
     }
   }
 
@@ -106,7 +118,7 @@ export default function AddLocationScreen({ navigation, route }) {
           onPress={() => navigation.goBack()}
         >
           {/* using feather icons: https://www.npmjs.com/package/@react-native-vector-icons/common#available-icon-sets, https://feathericons.com/*/}
-          <Feather name="arrow-left" size={32} color={"#000"} />
+          <Feather name="arrow-left" size={32} color={theme.textColour} />
         </Pressable>
 
         <Text style={styles.subheader}>{category.name}</Text>
@@ -122,7 +134,10 @@ export default function AddLocationScreen({ navigation, route }) {
               key={item.id}
               style={styles.locationCard}
               onPress={() => {
-                navigation.navigate("LocationScreen", { location: item, journalID: journalID });
+                navigation.navigate("LocationScreen", {
+                  location: item,
+                  journalID: journalID,
+                });
               }}
             >
               <Text>{item.locationName}</Text>
@@ -132,10 +147,7 @@ export default function AddLocationScreen({ navigation, route }) {
         </View>
       )}
 
-      <Pressable
-        onPress={() => deleteCategory()}
-        style={styles.deleteButton}
-      >
+      <Pressable onPress={() => deleteCategory()} style={styles.deleteButton}>
         <Text style={styles.deleteButtonFont}>Delete</Text>
       </Pressable>
     </ScrollView>

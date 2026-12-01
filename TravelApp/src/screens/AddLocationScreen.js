@@ -86,41 +86,46 @@ export default function AddLocationScreen({ navigation, route }) {
 
     // need to split after the comma as that is the base64 information that imgbb api needs to properly upload
     photoData.append("image", photo.split(",")[1]);
-    
+
     // uploading the photoData to imgbb to store
-    const response = await fetch ("https://api.imgbb.com/1/upload?key=1c5dd4c7ebbfb81e8f12a42150fef11e", {
-      method: "POST",
-      body: photoData
-    });
+    const response = await fetch(
+      "https://api.imgbb.com/1/upload?key=1c5dd4c7ebbfb81e8f12a42150fef11e",
+      {
+        method: "POST",
+        body: photoData,
+      },
+    );
 
     const data = await response.json();
     // this is the online url of the uploaded image
     return data.data.url;
   }
 
-
-  // pickImage and uploadImage are the same from Create.js page, but instead of setting one image, it sets the image into an array (since users can upload multiple) by using spread operator to add new imgs (base64) into the photos array 
+  // pickImage and uploadImage are the same from Create.js page, but instead of setting one image, it sets the image into an array (since users can upload multiple) by using spread operator to add new imgs (base64) into the photos array
 
   // DOCUMENTATION: (do the same to takePhoto function)
   // https://docs.expo.dev/versions/latest/sdk/imagepicker/
   async function pickImage() {
-      // getting the image the user picked
-      const result = await ImagePicker.launchImageLibraryAsync({
-        allowsEditing: true,
-        mediaTypes: ["images"],
-        // firestore has a limit of 1 MB so reduce quality and allow editing
-        // try lowering quality even more if not working
-        base64: true,
-      });
-  
-      // setting the image picked as the one that will be used
-      if (!result.canceled) {
-        // image data needs to be a base64 string so replaced uri with base64
-        // need the data:image/jpeg;base64 so that it can be read by Image element
-        setPhotos((imgs) => [...imgs, `data:image/jpeg;base64,${result.assets[0].base64}`]);
-      }
+    // getting the image the user picked
+    const result = await ImagePicker.launchImageLibraryAsync({
+      allowsEditing: true,
+      mediaTypes: ["images"],
+      // firestore has a limit of 1 MB so reduce quality and allow editing
+      // try lowering quality even more if not working
+      base64: true,
+    });
+
+    // setting the image picked as the one that will be used
+    if (!result.canceled) {
+      // image data needs to be a base64 string so replaced uri with base64
+      // need the data:image/jpeg;base64 so that it can be read by Image element
+      setPhotos((imgs) => [
+        ...imgs,
+        `data:image/jpeg;base64,${result.assets[0].base64}`,
+      ]);
     }
-  
+  }
+
   async function takePhoto() {
     // first we need permission to use the phones camera
     const permResult = await ImagePicker.requestCameraPermissionsAsync();
@@ -138,7 +143,10 @@ export default function AddLocationScreen({ navigation, route }) {
 
     // sets the image taken as the image they will use
     if (!result.canceled) {
-      setPhotos((imgs) => [...imgs, `data:image/jpeg;base64,${result.assets[0].base64}`]);
+      setPhotos((imgs) => [
+        ...imgs,
+        `data:image/jpeg;base64,${result.assets[0].base64}`,
+      ]);
     }
   }
 
@@ -147,8 +155,12 @@ export default function AddLocationScreen({ navigation, route }) {
   async function addLocation() {
     try {
       // followed this to map an async function as i didn't know how: https://stackoverflow.com/questions/40140149/use-async-await-with-array-map
-      const allPhotos = await Promise.all(photos.map(async (photo) => {return await uploadPhoto(photo)}));
-      
+      const allPhotos = await Promise.all(
+        photos.map(async (photo) => {
+          return await uploadPhoto(photo);
+        }),
+      );
+
       const docRef = await addDoc(
         collection(db, "journals", journalID, "locations"),
         {
@@ -178,7 +190,7 @@ export default function AddLocationScreen({ navigation, route }) {
           onPress={() => navigation.goBack()}
         >
           {/* using feather icons: https://www.npmjs.com/package/@react-native-vector-icons/common#available-icon-sets, https://feathericons.com/*/}
-          <Feather name="arrow-left" size={32} color={"#000"} />
+          <Feather name="arrow-left" size={32} color={theme.textColour} />
         </Pressable>
         <Text style={styles.subheader}>Add a Location</Text>
       </View>
@@ -224,7 +236,10 @@ export default function AddLocationScreen({ navigation, route }) {
         {isDropdownVisible && (
           <View>
             {categories.map((item) => (
-              <TouchableOpacity onPress={() => handleSelect(item)}key = {item.id}>
+              <TouchableOpacity
+                onPress={() => handleSelect(item)}
+                key={item.id}
+              >
                 <Text>{item.name}</Text>
               </TouchableOpacity>
             ))}
@@ -257,7 +272,7 @@ export default function AddLocationScreen({ navigation, route }) {
           onChange={setRating}
           step={"full"}
           animationConfig={{ scale: 1 }}
-          starSize = {32}
+          starSize={32}
         />
       </View>
 
@@ -275,7 +290,7 @@ export default function AddLocationScreen({ navigation, route }) {
       {/* TODO: Styling for Photos */}
       <View style={styles.createInputContainer}>
         <Text style={styles.subheader}>Photo Gallery</Text>
-        
+
         <View style={styles.locationsPhotoUploadButtons}>
           <Pressable onPress={pickImage} style={styles.testingButton}>
             <Text>Select Photo</Text>
@@ -286,12 +301,12 @@ export default function AddLocationScreen({ navigation, route }) {
         </View>
 
         {/* checks if there's an image, if not it will show text, otherwise it will display the image */}
-        <View style = {styles.locationsPhotoUploadGrid}>
+        <View style={styles.locationsPhotoUploadGrid}>
           {photos.map((photo, index) => (
             <Image
-              key = {index}
-              source = {{uri: photo}}
-              style = {styles.locationsPhotoPreview}
+              key={index}
+              source={{ uri: photo }}
+              style={styles.locationsPhotoPreview}
             />
           ))}
         </View>
