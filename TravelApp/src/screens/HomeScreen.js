@@ -124,7 +124,7 @@ export default function HomeScreen() {
           </>
         }
         renderItem={({ item }) => (
-          <View>
+          <View style={styles.journalListContainer}>
             {/* Encased list items onto pressable buttons */}
             <Pressable
               style={styles.journalList}
@@ -142,8 +142,8 @@ export default function HomeScreen() {
                   style={styles.imageBackground}
                 />
               )}
-              <Text style={styles.journalListTitles}>{item.journalName}</Text>
             </Pressable>
+            <Text style={styles.journalListTitles}>{item.journalName}</Text>
           </View>
         )}
       />

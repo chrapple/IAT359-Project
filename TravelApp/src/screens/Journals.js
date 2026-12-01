@@ -63,7 +63,7 @@ export default function Journal() {
         ListHeaderComponent={<Text style={styles.title}>Journals</Text>}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <View>
+          <View style={styles.journalListContainer}>
             {/* Encased list items onto pressable buttons */}
             <Pressable
               style={styles.journalList}
@@ -78,8 +78,8 @@ export default function Journal() {
                   style={styles.imageBackground}
                 />
               )}
-              <Text style={styles.journalListTitles}>{item.journalName}</Text>
             </Pressable>
+            <Text style={styles.journalListTitles}>{item.journalName}</Text>
           </View>
         )}
       />

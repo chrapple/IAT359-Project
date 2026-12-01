@@ -258,21 +258,22 @@ const stylesheet = (theme) =>
     // journals display page
     journalList: {
       backgroundColor: theme.journalCard,
-      paddingVertical: 50,
-      paddingHorizontal: 100,
+      width: 225,
+      height: 300,
       alignItems: "center",
-      borderRadius: 20,
-      marginTop: 30,
+      borderRadius: 25,
       boxShadow: "0px 5px 5px rgba(0, 0, 0, 0.04)",
+    },
+    journalListContainer: {
+      marginBottom: 35,
+      gap: 10
     },
     journalListTitles: {
       color: theme.textColour,
-      fontSize: 15,
+      fontSize: 18,
       textTransform: "uppercase",
       fontWeight: "bold",
-      backgroundColor: theme.journalCard,
-      padding: 10,
-      borderRadius: 10,
+      alignSelf: "center"
     },
     // Journal Entry pages
     journalContainer: {
@@ -565,7 +566,7 @@ const stylesheet = (theme) =>
       left: 0,
       bottom: 0,
       right: 0,
-      borderRadius: 10,
+      borderRadius: 20,
       objectFit: "cover",
     },
     editDate: {
