@@ -6,7 +6,7 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 // uses
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 // screens
 import SignIn from "./src/screens/SignIn";
 import HomeScreen from "./src/screens/HomeScreen";
@@ -18,7 +18,7 @@ import AddLocationScreen from "./src/screens/AddLocationScreen";
 import CategoryLocationScreen from "./src/screens/CategoryLocationScreen";
 import LocationScreen from "./src/screens/LocationScreen";
 
-import { ThemeProvider } from "./src/ThemeContext";
+import { ThemeProvider, ThemeContext } from "./src/ThemeContext";
 
 export default function App() {
   // create navigators
@@ -31,8 +31,22 @@ export default function App() {
   // function for whole bottom tab after sign in
   // protected navs: https://docs.expo.dev/router/advanced/protected/
   function MainRootNav() {
+    // code for dark mode implementation
+    // calls for colour theme in ThemeContext for UI change
+    const { theme } = useContext(ThemeContext);
+
     return (
-      <BottomTab.Navigator initialRouteName="Home">
+      <BottomTab.Navigator
+        initialRouteName="Home"
+        screenOptions={{
+          // https://reactnavigation.org/docs/8.x/customizing-tabbar/
+          tabBarActiveTintColor: theme.navigatorActive,
+          headerTintColor: theme.navigatorActive,
+          tabBarInactiveTintColor: "#8e8e93",
+          tabBarStyle: { backgroundColor: theme.navigatorBackground },
+          headerStyle: { backgroundColor: theme.navigatorBackground },
+        }}
+      >
         <BottomTab.Screen
           name="Home"
           component={HomeScreen}

@@ -82,10 +82,10 @@ export default function SignIn() {
 
       <View style={styles.signinButtonsContainer}>
         <Pressable style={styles.signinButton} onPress={signUpHandler}>
-          <Text>Sign Up</Text>
+          <Text style={styles.bodyText}>Sign Up</Text>
         </Pressable>
         <Pressable style={styles.signinButton} onPress={logInHandler}>
-          <Text>Log In</Text>
+          <Text style={styles.bodyText}>Log In</Text>
         </Pressable>
       </View>
     </View>

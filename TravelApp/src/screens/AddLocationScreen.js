@@ -231,7 +231,9 @@ export default function AddLocationScreen({ navigation, route }) {
       <View style={styles.createInputContainer}>
         <Text style={styles.subheader}>Select a Category</Text>
         <TouchableOpacity onPress={toggleDropdown}>
-          <Text>{selectedCategory ? selectedCategory.name : "Category"}</Text>
+          <Text style={styles.selectCategory}>
+            {selectedCategory ? selectedCategory.name : "Category"}
+          </Text>
         </TouchableOpacity>
         {isDropdownVisible && (
           <View>
@@ -240,7 +242,7 @@ export default function AddLocationScreen({ navigation, route }) {
                 onPress={() => handleSelect(item)}
                 key={item.id}
               >
-                <Text>{item.name}</Text>
+                <Text style={styles.selectCategory}>{item.name}</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -256,9 +258,19 @@ export default function AddLocationScreen({ navigation, route }) {
           date={date}
           onChange={({ date }) => setDate(date)}
           styles={{
-            today: styles.datePickerToday,
+            day_label: styles.dateText,
+            month_label: styles.dateText,
+            weekday_label: styles.dateText,
+            today_label: styles.dateText,
+            time_label: styles.dateText,
+            year_label: styles.dateText,
+            month_selector_label: styles.dateText,
+            year_selector_label: styles.dateText,
+            button_prev_image: styles.dateIcon,
+            button_next_image: styles.dateIcon,
             selected: styles.datePickerSelected,
             selected_label: styles.datePickerSelectedLabel,
+            today: styles.datePickerToday,
           }}
         />
       </View>
@@ -316,7 +328,7 @@ export default function AddLocationScreen({ navigation, route }) {
         onPress={() => addLocation()}
         style={styles.createJournalButton}
       >
-        <Text>Add Location</Text>
+        <Text style={styles.bodyText}>Add Location</Text>
       </Pressable>
     </ScrollView>
   );
