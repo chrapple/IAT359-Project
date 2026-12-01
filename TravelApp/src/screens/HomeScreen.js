@@ -111,13 +111,19 @@ export default function HomeScreen() {
           <>
             <Text style={styles.homeScreenSubtitle}>Welcome to</Text>
             <Text style={styles.homeScreenTitle}>coddiwomple</Text>
+            <>
+            {recentlyViewed.length > 0 ? (
+              <>
+                <Text style={styles.homeScreenSubtitle2}>Jump back in!</Text>
+              </>
+            ) : null}
+          </>
           </>
         }
         ListFooterComponent={
           <>
             {recentlyViewed.length > 0 ? (
               <>
-                <Text style={styles.homeScreenSubtitle}>Jump back in!</Text>
                 <Button title="Clear History" onPress={clearHistory} />
               </>
             ) : null}

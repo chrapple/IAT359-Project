@@ -152,7 +152,7 @@ export default function Entry({ navigation, route }) {
         `https://api.restcountries.com/countries/v5?q=${countryName}`,
         {
           headers: {
-            Authorization: "Bearer rc_live_c2d46a4478814dba9e138e5f47049045",
+            Authorization: "Bearer rc_live_9ab957edd6104b77b4d7c2366e7674f8",
           },
         },
       );

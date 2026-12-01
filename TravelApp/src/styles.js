@@ -583,15 +583,14 @@ const stylesheet = (theme) =>
       width: 150,
       borderRadius: 10,
     },
-
-    // createUploadPreviewImage: {
-    //   backgroundColor: "white",
-    //   justifyContent: "center",
-    //   alignItems: "center",
-    //   height: 150,
-    //   width: 130,
-    //   borderRadius: 10,
-    // },
+    homeScreenSubtitle2: {
+      color: theme.textColour,
+      marginTop: 5,
+      marginBottom: 20,
+      fontSize: 24,
+      fontWeight: "regular",
+      textAlign: "center",
+    }
   });
 
 export default stylesheet;
