@@ -33,6 +33,9 @@ import AddCategoryIcon from "../../assets/icons/addCategoryIcon.png";
 import AddCategoryIconWhite from "../../assets/icons/addCategoryIconWhite.png";
 import EditIcon from "../../assets/icons/editIcon.png";
 import EditIconWhite from "../../assets/icons/editIconWhite.png";
+import * as ImagePicker from "expo-image-picker";
+import { Alert } from "react-native";
+
 
 export default function Entry({ navigation, route }) {
   const { item } = route.params;
@@ -293,12 +296,57 @@ export default function Entry({ navigation, route }) {
     formatDate(item.endDate).toDate() || null,
   );
 
+  const [coverImage, setCoverImage] = useState(item.coverImage || null);
+
+  async function pickImage() {
+    // getting the image the user picked
+    const result = await ImagePicker.launchImageLibraryAsync({
+      allowsEditing: true,
+      mediaTypes: ["images"],
+      // firestore has a limit of 1 MB so reduce quality and allow editing
+      // try lowering quality even more if not working
+      quality: 0.5,
+      base64: true,
+    });
+
+    // setting the image picked as the one that will be used
+    if (!result.canceled) {
+      // image data needs to be a base64 string (probably the right answer on the midterm lol) so replaced uri with base64
+      // need the data:image/jpeg;base64 so that it can be read by Image element
+      setCoverImage(`data:image/jpeg;base64,${result.assets[0].base64}`);
+    }
+  }
+
+  // function for the user to take a photo with the phone
+  async function takePhoto() {
+    // first we need permission to use the phones camera
+    const permResult = await ImagePicker.requestCameraPermissionsAsync();
+
+    if (!permResult.granted) {
+      Alert.alert("Permission to use the camera is required.");
+      return;
+    }
+
+    // this opens the camera and allows the user to take a photo
+    const result = await ImagePicker.launchCameraAsync({
+      allowsEditing: true,
+      quality: 0.5,
+      base64: true,
+    });
+
+    // sets the image taken as the image they will use
+    if (!result.canceled) {
+      setCoverImage(`data:image/jpeg;base64,${result.assets[0].base64}`);
+    }
+  }
+
   async function updateGenInfo() {
     try {
       await updateDoc(doc(db, "journals", item.id), {
         journalName: journalName,
         startDate: startDate,
         endDate: endDate,
+        coverImage: coverImage,
       });
 
       // closes the modal
@@ -437,48 +485,66 @@ export default function Entry({ navigation, route }) {
             >
               <Feather name="x" size={32} color={theme.textColour} />
             </Pressable>
-            <View>
-              <Text style={styles.subheader}>Journal Name</Text>
-              <TextInput
-                value={journalName}
-                onChangeText={setJournalName}
-                defaultValue={item.journalName}
-                style={styles.locationScreenNotes}
-              />
-            </View>
-            <View>
-              <Text style={styles.subheader}>Trip Dates</Text>
-              <DatePicker
-                mode="range"
-                startDate={startDate}
-                endDate={endDate}
-                allowRangeReset={true}
-                onChange={({ startDate, endDate }) => {
-                  setStartDate(startDate);
-                  setEndDate(endDate);
-                }}
-                styles={{
-                  day_label: styles.dateText,
-                  month_label: styles.dateText,
-                  weekday_label: styles.dateText,
-                  today_label: styles.dateText,
-                  time_label: styles.dateText,
-                  year_label: styles.dateText,
-                  month_selector_label: styles.dateText,
-                  year_selector_label: styles.dateText,
-                  button_prev_image: styles.dateIcon,
-                  button_next_image: styles.dateIcon,
-                  selected: styles.datePickerSelected,
-                  selected_label: styles.datePickerSelectedLabel,
-                  range_fill: styles.datePickerRangeFill,
-                  range_fill_weekstart: styles.datePickerRangeFillStart,
-                  range_fill_weekend: styles.datePickerRangeFillEnd,
-                }}
-              />
-            </View>
-            <Pressable onPress={() => updateGenInfo()}>
-              <Text style={styles.bodyText}>Save Changes</Text>
-            </Pressable>
+            <ScrollView style={{ width: "100%", marginBottom: 30, marginTop: 30 }}>
+              <View>
+                <Text style={styles.subheader}>Journal Name</Text>
+                <TextInput
+                  value={journalName}
+                  onChangeText={setJournalName}
+                  defaultValue={item.journalName}
+                  style={styles.locationScreenNotes}
+                />
+              </View>
+              <View>
+                <Text style={styles.subheader}>Trip Dates</Text>
+                <DatePicker
+                  mode="range"
+                  startDate={startDate}
+                  endDate={endDate}
+                  allowRangeReset={true}
+                  onChange={({ startDate, endDate }) => {
+                    setStartDate(startDate);
+                    setEndDate(endDate);
+                  }}
+                  styles={{
+                    day_label: styles.dateText,
+                    month_label: styles.dateText,
+                    weekday_label: styles.dateText,
+                    today_label: styles.dateText,
+                    time_label: styles.dateText,
+                    year_label: styles.dateText,
+                    month_selector_label: styles.dateText,
+                    year_selector_label: styles.dateText,
+                    button_prev_image: styles.dateIcon,
+                    button_next_image: styles.dateIcon,
+                    selected: styles.datePickerSelected,
+                    selected_label: styles.datePickerSelectedLabel,
+                    range_fill: styles.datePickerRangeFill,
+                    range_fill_weekstart: styles.datePickerRangeFillStart,
+                    range_fill_weekend: styles.datePickerRangeFillEnd,
+                  }}
+                />
+              </View>
+              <Text style={styles.subheader}>Cover Image</Text>
+              <View style={styles.createUploadButtons}>
+                <Pressable onPress={pickImage} style={styles.testingButton}>
+                  <Text style={styles.bodyText}>Select Photo</Text>
+                </Pressable>
+                <Pressable onPress={takePhoto} style={styles.testingButton}>
+                  <Text style={styles.bodyText}>Take Photo</Text>
+                </Pressable>
+              </View>
+              <View style={styles.createUploadPreviewImage}>
+                {coverImage ? (
+                  <Image source={{ uri: coverImage }} style={styles.previewImage} />
+                ) : (
+                  <Text style={styles.bodyText}>Upload an Image!</Text>
+                )}
+              </View>
+              <Pressable onPress={() => updateGenInfo()}>
+                <Text style={styles.bodyText}>Save Changes</Text>
+              </Pressable>
+            </ScrollView>
           </View>
         </View>
       </Modal>
