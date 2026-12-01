@@ -201,7 +201,7 @@ export default function Entry({ navigation, route }) {
         // using docSnapshot as it holds the data for one singular document (journal) within the collection (journals)
         const data = docSnapshot.data();
         // setting the categories as the newest version of allCategoires from the database to render in real time
-        setCategories(data.allCategories);
+        setCategories(data?.allCategories);
       });
 
       // return unsub to stop listening for changes when not on the page (saving phone resources)
@@ -530,7 +530,7 @@ export default function Entry({ navigation, route }) {
 
       <View style={styles.categoryView}>
         <Text style={styles.subheader}>Categories</Text>
-        {categories.length > 0 ? (
+        {categories?.length > 0 ? (
           <View style={styles.categoryGrid}>
             {categories.map((category) => (
               <Pressable
