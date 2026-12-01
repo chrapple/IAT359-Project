@@ -10,7 +10,7 @@ import { useColorScheme } from "react-native";
 const lightTheme = {
   background: "#fff",
   createCardColour: "#D9D9D9",
-  textColour: "#000",
+  textColour: "#2C4C62",
   folderColour: "#D9D9D9",
 };
 

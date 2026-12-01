@@ -37,7 +37,7 @@ export default function HomeScreen() {
         const parsedResult = JSON.parse(viewedJournals);
         // set the recentlyViewed array
         setRecentlyViewed(parsedResult);
-        console.log(recentlyViewed);
+        // console.log(recentlyViewed);
       } else {
         // otherwise, use an empty array
         setRecentlyViewed([]);

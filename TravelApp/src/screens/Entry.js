@@ -26,6 +26,10 @@ import { db } from "../firebaseConfig";
 import { Feather } from "@react-native-vector-icons/feather";
 import { ThemeContext } from "../ThemeContext";
 import DatePicker from "react-native-ui-datepicker";
+// import icons to use from icons folder in assets
+import AddLocationIcon from "../../assets/icons/addLocationIcon.png";
+import AddCategoryIcon from "../../assets/icons/addCategoryIcon.png";
+import EditIcon from "../../assets/icons/editIcon.png";
 
 export default function Entry({ navigation, route }) {
   const { item } = route.params;
@@ -316,27 +320,55 @@ export default function Entry({ navigation, route }) {
       )}
 
       {/* TO DO styling */}
-      <View>
+      <View style = {styles.journalOverviewContainer}>
         <Image source={{ uri: countryFlag }} style={styles.flagImage} />
         <Text style={styles.journalSubtitle}>{item.location}</Text>
-        <Text style={styles.journalSubtitle}>
-          {startDate.toLocaleDateString()} to {endDate.toLocaleDateString()}
+        <Text style = {styles.journalSubtitle2}>
+          {startDate?.toLocaleDateString()} to {endDate?.toLocaleDateString()}
         </Text>
       </View>
 
       {/* Buttons to add/edit journal */}
       <View style={styles.entryButtons}>
-        <Button
-          title="Location"
-          onPress={() =>
-            navigation.navigate("AddLocationScreen", {
-              journalID: item.id,
-              categories: item.allCategories || [],
-            })
-          }
-        />
-        <Button title="Category" onPress={() => setModalVisible(true)} />
-        <Button title="Edit" onPress={() => setEditGenInfo(true)} />
+        <Pressable
+          onPress = {() => navigation.navigate("AddLocationScreen", {
+            journalID: item.id,
+            categories: item.allCategories,
+          })}
+        >
+          <View style = {styles.entryButton}>
+            <Image
+              source = {AddLocationIcon}
+              style = {styles.entryButtonsIcon}
+              // resizing the image so it fits into the container even though the width and height might not: https://reactnative.dev/docs/image
+              resizeMode = "contain"
+            />
+            <Text>Location</Text>
+          </View>
+        </Pressable>
+
+        <Pressable onPress = {() => setModalVisible(true)}>
+          <View style = {styles.entryButton}>
+            <Image
+              source = {AddCategoryIcon}
+              style = {styles.entryButtonsIcon}
+              resizeMode = "contain"
+            />
+            <Text>Category</Text>
+          </View>
+        </Pressable>
+  
+        <Pressable onPress = {() => setEditGenInfo(true)}>
+          <View style = {styles.entryButton}>
+            <Image
+              source = {EditIcon}
+              style = {styles.entryButtonsIcon}
+              resizeMode = "contain"
+            />
+            <Text>Edit</Text>
+          </View>
+        </Pressable>
+        
       </View>
 
       {/* creating the modal users see for adding categories */}
@@ -407,6 +439,7 @@ export default function Entry({ navigation, route }) {
                 mode="range"
                 startDate={startDate}
                 endDate={endDate}
+                allowRangeReset = {true}
                 onChange={({ startDate, endDate }) => {
                   setStartDate(startDate);
                   setEndDate(endDate);
@@ -467,7 +500,7 @@ export default function Entry({ navigation, route }) {
                     height: 55,
                     borderWidth: 4,
                     borderRadius: 50,
-                    borderColor: "#f72b20",
+                    borderColor: "#89B3F6",
                   }}
                 />
               </Marker>

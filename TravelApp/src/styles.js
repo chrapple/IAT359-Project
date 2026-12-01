@@ -292,6 +292,11 @@ const stylesheet = (theme) =>
       fontSize: 24,
       marginBottom: 0,
     },
+    journalSubtitle2: {
+      color: theme.textColour,
+      fontSize: 18,
+      marginBottom: 0,
+    },
     journalCategories: {
       marginBottom: 25,
       fontStyle: "italic",
@@ -300,12 +305,19 @@ const stylesheet = (theme) =>
       width: "85%",
       height: 300,
       marginVertical: 40,
-      borderRadius: 40,
+      borderRadius: 25,
+      // making the map have rounded edges need to use overflow: https://stackoverflow.com/questions/42778612/how-to-give-border-radius-to-map-in-react-native
+      overflow: "hidden"
     },
     entryButtons: {
       flexDirection: "row",
-      gap: 25,
+      gap: 35,
+      marginTop: 25
     },
+    entryButton: {
+      alignItems: "center",
+      // justifyContent: "center"
+    },  
     deleteButton: {
       marginTop: 50,
       padding: 15,
@@ -342,9 +354,10 @@ const stylesheet = (theme) =>
       // fontWeight: "bold"
     },
     flagImage: {
-      width: 50,
+      width: 55,
       height: 30,
       marginTop: 30,
+      marginBottom: 15,
     },
     locationCard: {
       width: "80%",
@@ -368,7 +381,6 @@ const stylesheet = (theme) =>
     signOutButton: {
       position: "absolute",
       bottom: 100,
-
       padding: 15,
       paddingHorizontal: 30,
       borderRadius: 50,
@@ -468,7 +480,19 @@ const stylesheet = (theme) =>
       flexDirection: "row",
       top: 75,
       gap: 15
-    }
+    },
+
+    // ENTRY PAGE
+    journalOverviewContainer: {
+      backgroundColor: "#DDF0FF",
+      borderRadius: 25,
+      padding: 25,
+      width: "85%"
+    },
+    entryButtonsIcon: {
+      width: "70",
+      height: "60"
+    },
 
   });
 

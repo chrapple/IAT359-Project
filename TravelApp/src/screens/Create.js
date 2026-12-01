@@ -235,13 +235,13 @@ export default function Create() {
         {/* will make nicer */}
         {/* passing multiple styles: https://reactnative.dev/docs/style */}
         <Text style={[styles.selectedDate, styles.subheader2]}>Start: {
-          startDate === null ? (
+          startDate == null ? (
             "Select Date"
           ) : (
             String(startDate.toLocaleDateString())
           )}</Text>
         <Text style={[styles.selectedDate, styles.subheader2]}>End: {
-          endDate === null ? (
+          endDate == null ? (
             "Select Date"
           ) : (
             String(endDate.toLocaleDateString())
