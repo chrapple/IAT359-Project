@@ -1,12 +1,13 @@
-import { Text, View, TextInput, Image, Pressable, ScrollView, Modal } from "react-native";
+import { Text, View, TextInput, Image, Pressable, ScrollView, Modal, Alert } from "react-native";
 import { useMemo, useContext, useState } from "react";
 import stylesheet from "../styles";
 import { Feather } from "@react-native-vector-icons/feather";
 import { ThemeContext } from "../ThemeContext";
 import StarRating from "react-native-star-rating-widget";
 import { db } from "../firebaseConfig";
-import { doc, deleteDoc, updateDoc, arrayRemove } from "firebase/firestore";
+import { doc, deleteDoc, updateDoc, arrayRemove, arrayUnion } from "firebase/firestore";
 import DatePicker from "react-native-ui-datepicker";
+import * as ImagePicker from "expo-image-picker";
 
 export default function LocationScreen({ navigation, route }) {
   // route params
@@ -54,9 +55,12 @@ export default function LocationScreen({ navigation, route }) {
     }
   }
 
+  // variable holding the photo object that the user clicked into (for enlarging image)
   const [selectedPhoto, setSelectedPhoto] = useState(null);
+  // variable holding the current photos from firebase
   const [photos, setPhotos] = useState(location.photos || []);
 
+  // this function allows users to delete the photo that they clicked into, removing it from render and firebase storage
   async function deletePhoto() {
     try {
       await updateDoc(doc(db, "journals", journalID, "locations", location.id), {
@@ -71,6 +75,92 @@ export default function LocationScreen({ navigation, route }) {
       setPhotos(photosFiltered)
     } catch (e) {
       console.log("Error occured while deleting photo:", e)
+    }
+  }
+
+  // state holding whether the user has pressed the add photo button (will open modal)
+  const [addPhoto, setAddPhoto] = useState(false);
+  // array to hold all the new photos users upload/take
+  const [newPhotos, setNewPhotos] = useState([])
+
+  // this function adds the users new photos to firebase
+  // similar function as uploadPhoto in AddLocationScreen.js
+  async function addPhotos() {
+    try {
+      // followed this to map an async function as i didn't know how: https://stackoverflow.com/questions/40140149/use-async-await-with-array-map
+      // this passed all the new photos the user uploaded through the imgbb api function to get a url
+      const allNewPhotos = await Promise.all(newPhotos.map(async (photo) => {return await uploadPhoto(photo)}));
+
+      // using updateDoc and arrayUnion to add the new photos into the photos array in locations: https://firebase.google.com/docs/firestore/manage-data/add-data
+      const docRef = await updateDoc(doc(db, "journals", journalID, "locations", location.id), {
+        photos: arrayUnion(...allNewPhotos)
+      })
+
+      // adding the new photos into the array of exisitng photos so it can be rendered
+      // need to use spread operator so it's added as an element of the existing array, not as a nested arary
+      setPhotos((existingPhotos) => [...existingPhotos, ...allNewPhotos]);
+    } catch (e) {
+      console.log("error adding photos:", e)
+    }
+  }
+
+  // using imgbb api to upload photos since firestore has a limit (used imgbb api in a previous project for cmpt 272, hence why i am using it here as i know how it works :P - tiffany)
+  // https://api.imgbb.com/
+  // this function will upload the photo to imgbb and return a online url of the image
+  async function uploadPhoto(photo) {
+    const photoData = new FormData();
+
+    // need to split after the comma as that is the base64 information that imgbb api needs to properly upload
+    photoData.append("image", photo.split(",")[1]);
+    
+    // uploading the photoData to imgbb to store
+    const response = await fetch ("https://api.imgbb.com/1/upload?key=1c5dd4c7ebbfb81e8f12a42150fef11e", {
+      method: "POST",
+      body: photoData
+    });
+
+    const data = await response.json();
+    return data.data.url;
+  }
+
+  // pickImage and uploadImage are the same from Create.js page, but instead of setting one image, it sets the image into an array (since users can upload multiple) by using a spread operator to add new imgs (base64) into the photos array 
+
+  // DOCUMENTATION: (do the same to takePhoto function)
+  // https://docs.expo.dev/versions/latest/sdk/imagepicker/
+  async function pickImage() {
+      // getting the image the user picked
+      const result = await ImagePicker.launchImageLibraryAsync({
+        allowsEditing: true,
+        mediaTypes: ["images"],
+        base64: true,
+      });
+  
+      // adding the new images to the array
+      if (!result.canceled) {
+        // image data needs to be a base64 string so replaced uri with base64
+        // need the data:image/jpeg;base64 so that it can be read by Image element
+        setNewPhotos((imgs) => [...imgs, `data:image/jpeg;base64,${result.assets[0].base64}`]);
+      }
+    }
+  
+  async function takePhoto() {
+    // first we need permission to use the phones camera
+    const permResult = await ImagePicker.requestCameraPermissionsAsync();
+
+    if (!permResult.granted) {
+      Alert.alert("Permission to use the camera is required.");
+      return;
+    }
+
+    // this opens the camera and allows the user to take a photo
+    const result = await ImagePicker.launchCameraAsync({
+      allowsEditing: true,
+      base64: true,
+    });
+
+    // adds the new images to the array
+    if (!result.canceled) {
+      setNewPhotos((imgs) => [...imgs, `data:image/jpeg;base64,${result.assets[0].base64}`]);
     }
   }
 
@@ -192,10 +282,65 @@ export default function LocationScreen({ navigation, route }) {
       <View style = {styles.locationScreenInfoContainer}>
         <View style = {styles.locationScreenInfoEdit}>
           <Text style = {styles.subheader2}>My Photos</Text>
-          <Pressable style = {styles.testingButton}>
+          <Pressable 
+            style = {styles.testingButton}
+            onPress = {() => {
+              setAddPhoto(true)
+            }}
+          >
             <Text>Add</Text>
           </Pressable>
         </View>
+
+        <Modal
+          animationType = "fade"
+          transparent = {true}
+          visible = {addPhoto}
+          onRequestClose = {() => setAddPhoto(false)}
+        >
+          <View style = {styles.modalContainer}>
+            <View style = {styles.selectedPhotoModalView}>
+              <Pressable onPress = {() => {
+                setAddPhoto(false)
+                setNewPhotos([])
+                }} 
+                style={styles.selectedPhotoBack}
+              >
+                <Feather name="x" size={32} color={theme.textColour} />
+              </Pressable>
+              <View style={styles.locationAddPhotoButtons}>
+                <Pressable onPress={pickImage} style={styles.testingButton}>
+                  <Text>Select Photo</Text>
+                </Pressable>
+                <Pressable onPress={takePhoto} style={styles.testingButton}>
+                  <Text>Take Photo</Text>
+                </Pressable>
+              </View>
+
+              {/* checks if there's an image, if not it will show text, otherwise it will display the image */}
+              <View style = {styles.locationAddPhotosGrid}>
+                {newPhotos.map((photo, index) => (
+                  <Image
+                    key = {index}
+                    source = {{uri: photo}}
+                    style = {styles.locationsPhotoPreview}
+                  />
+                ))}
+              </View>
+
+              <Pressable
+                onPress = {() => {
+                  addPhotos()
+                  setAddPhoto(false)
+                  setNewPhotos([])
+                }}
+                style = {styles.createJournalButton}
+              >
+                <Text>Add Photos</Text>
+              </Pressable>
+            </View>
+          </View>
+        </Modal>
 
         {/* checking whether there are photos, if so display, if not show text */}
         {photos.length > 0 ? (
