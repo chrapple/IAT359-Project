@@ -103,7 +103,7 @@ export default function HomeScreen() {
                 No journals? Get started with the Create button below
               </Text>
             ) : (
-              <Text style={styles.homeScreenSubtitle}>No recent history</Text>
+              <Text style={styles.homeScreenSubtitle}>No recent history.{'\n'} View or create a new journal!</Text>
             )}
           </>
         }
