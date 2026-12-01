@@ -330,18 +330,25 @@ const stylesheet = (theme) =>
       justifyContent: "space-between",
       flexDirection: "row",
       flexWrap: "wrap",
-      rowGap: 20,
+      rowGap: 15,
     },
     categoryView: {
       width: "85%",
       gap: 10
     },
     categoryFolder: {
-      width: 165,
+      width: "48%",
       backgroundColor: theme.folderColour,
-      padding: 40,
+      paddingTop: 70,
+      paddingBottom: 10,
+      paddingLeft: 10,
       borderRadius: 10,
-      alignItems: "center",
+      alignItems: "flex-start",
+    },
+    categoryFolderText: {
+      // justifyContent: "flex-end",
+      // alignItems: "flex-end"
+      // fontWeight: "bold"
     },
     flagImage: {
       width: 50,

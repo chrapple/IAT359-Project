@@ -24,7 +24,8 @@ export default function HomeScreen() {
 
   const [recentlyViewed, setRecentlyViewed] = useState([]);
   const isFocused = useIsFocused();
-  // will use later, keeps running into an error
+
+  // navigating from home screen to the entry
   const navigation = useNavigation();
 
   const getRecentlyViewed = async () => {
@@ -34,8 +35,9 @@ export default function HomeScreen() {
       if (viewedJournals !== null) {
         // parse the items back into arrays
         const parsedResult = JSON.parse(viewedJournals);
-        // set the recentlyViewed variable
+        // set the recentlyViewed array
         setRecentlyViewed(parsedResult);
+        console.log(recentlyViewed);
       } else {
         // otherwise, use an empty array
         setRecentlyViewed([]);
@@ -126,7 +128,15 @@ export default function HomeScreen() {
         renderItem={({ item }) => (
           <View>
             {/* Encased list items onto pressable buttons */}
-            <Pressable style={styles.recentlyViewedList}>
+            <Pressable
+              style={styles.recentlyViewedList}
+              onPress={() => {
+                navigation.navigate("Journals", {
+                  screen: "Entry",
+                  params: { item: item },
+                });
+              }}
+            >
               <Text style={styles.journalListTitles}>{item.journalName}</Text>
             </Pressable>
           </View>

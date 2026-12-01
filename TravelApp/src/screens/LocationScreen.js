@@ -38,7 +38,7 @@ export default function LocationScreen({ navigation, route }) {
   // variables for editing general info (rating and date visited)
   const [editGenInfo, setEditGenInfo] = useState(false);
   const [rating, setRating] = useState(location.rating || 0);
-  {/* in order to use in the edit mode we first need to convert from a firebase timestamp into a js date object so DatePicker understands the date object: https://firebase.google.com/docs/reference/js/v8/firebase.firestore.Timestamp (similar to Entry.js where we had to change from firebase timestamp object to js date object*/}
+  {/* in order to use in the edit mode we first need to convert from a firebase timestamp into a js date object so DatePicker understands the date object: https://firebase.google.com/docs/reference/js/v8/firebase.firestore.Timestamp (similar to Entry.js where we had to change from firebase timestamp object to js date object*/ }
   const [date, setDate] = useState(location.dateVisited.toDate() || undefined);
 
   async function updateGenInfo() {
@@ -80,7 +80,7 @@ export default function LocationScreen({ navigation, route }) {
       await deleteDoc(doc(db, "journals", journalID, "locations", location.id))
       navigation.goBack();
     } catch (e) {
-      console.log ("Error occured while deleting location: ", e);
+      console.log("Error occured while deleting location: ", e);
     }
   }
 
@@ -97,27 +97,27 @@ export default function LocationScreen({ navigation, route }) {
         <Text style={styles.subheader}>{location.locationName}</Text>
       </View>
 
-      <View style = {styles.locationScreenInfoContainer}>
+      <View style={styles.locationScreenInfoContainer}>
         <View>
-          <Text style = {styles.subheader2}>Address</Text>
+          <Text style={styles.subheader2}>Address</Text>
           <Text>{location.location}</Text>
         </View>
         <View>
-          <Text style = {styles.subheader2}>My Rating</Text>
+          <Text style={styles.subheader2}>My Rating</Text>
           <StarRating
-            rating = {rating}
-            starSize = {26}
+            rating={rating}
+            starSize={26}
             // makes it so users can't change the rating (display purposes only)  unless they're in the edit screen hence the empty onchange function, otherwise there will be an error if the user clicks on it and editGenInfo (edit mode) is not true
-            onChange = {editGenInfo ? setRating : () => {}}
+            onChange={editGenInfo ? setRating : () => { }}
             animationConfig={{ scale: 1 }}
             step={"full"}
           />
         </View>
 
         {/* changing the style depending on whether the user is in edit mode or not */}
-        <View style = {editGenInfo ? styles.locationScreenInfoSave : styles.locationScreenInfoEdit}>
+        <View style={editGenInfo ? styles.locationScreenInfoSave : styles.locationScreenInfoEdit}>
           <View>
-            <Text style = {styles.subheader2}>Date Visited</Text>
+            <Text style={styles.subheader2}>Date Visited</Text>
             {editGenInfo ? (
               // if editGenInfo is true (edit mode) then a calendar will appear allowing users to change the day they visited, otherwise it will display text of the day they visited
               <DatePicker
@@ -135,9 +135,9 @@ export default function LocationScreen({ navigation, route }) {
               <Text>{date?.toLocaleDateString()}</Text>
             )}
           </View>
-          <Pressable 
-            style = {styles.testingButton}
-            onPress = {() => {
+          <Pressable
+            style={styles.testingButton}
+            onPress={() => {
               if (editGenInfo) {
                 updateGenInfo();
               } else {
@@ -154,13 +154,13 @@ export default function LocationScreen({ navigation, route }) {
         </View>
       </View>
 
-      <View style = {styles.locationScreenInfoContainer}>
-        <View style = {styles.locationScreenInfoEdit}>
-          <Text style = {styles.subheader2}>My Notes</Text>
-          <Pressable 
-            style = {styles.testingButton}
+      <View style={styles.locationScreenInfoContainer}>
+        <View style={styles.locationScreenInfoEdit}>
+          <Text style={styles.subheader2}>My Notes</Text>
+          <Pressable
+            style={styles.testingButton}
             // if the value of editNotes is true (the user has pressed edit) then if they press the button it will call updateNotes and update the notes in firebase, if the value is false (they have not pressed the edit button) then it will set the edit notes value to true and allow users to edit their notes
-            onPress = {() => {
+            onPress={() => {
               if (editNotes) {
                 updateNotes();
               } else {
@@ -178,37 +178,38 @@ export default function LocationScreen({ navigation, route }) {
         </View>
         {editNotes ? (
           <TextInput
-            value = {notes}
-            onChangeText = {setNotes}
-            defaultValue = {location.notes}
+            value={notes}
+            onChangeText={setNotes}
+            defaultValue={location.notes}
+            style={styles.locationScreenNotes}
             // multiline: https://reactnative.dev/docs/textinput
             multiline
           />
         ) : (
-          <Text style = {styles.locationScreenNotes}>{notes}</Text>
+          <Text>{notes}</Text>
         )}
       </View>
 
-      <View style = {styles.locationScreenInfoContainer}>
-        <View style = {styles.locationScreenInfoEdit}>
-          <Text style = {styles.subheader2}>My Photos</Text>
-          <Pressable style = {styles.testingButton}>
+      <View style={styles.locationScreenInfoContainer}>
+        <View style={styles.locationScreenInfoEdit}>
+          <Text style={styles.subheader2}>My Photos</Text>
+          <Pressable style={styles.testingButton}>
             <Text>Add</Text>
           </Pressable>
         </View>
 
         {/* checking whether there are photos, if so display, if not show text */}
         {photos.length > 0 ? (
-          <View style = {styles.locationsPhotoUploadGrid}>
+          <View style={styles.locationsPhotoUploadGrid}>
             {photos.map((photo, index) => (
-              <Pressable 
-                key = {index}
-                onPress = {() => setSelectedPhoto(photo)}
+              <Pressable
+                key={index}
+                onPress={() => setSelectedPhoto(photo)}
               >
                 <Image
                   // imgbb function from AddLocationScreen (uploadPhoto) returns a url you can access on the web hence why you don't need to retrieve it from the api, can just retrieve straight from the database
-                  source = {{uri: photo}}
-                  style = {styles.locationsPhotoPreview}
+                  source={{ uri: photo }}
+                  style={styles.locationsPhotoPreview}
                 />
               </Pressable>
             ))}
@@ -219,25 +220,25 @@ export default function LocationScreen({ navigation, route }) {
 
         {/* modal showing an enlarged image of the photo the user selected, only becomes visible once the selected photo has an object in it (changed when user clicks the smaller photo in the grid) and closes when the selected photo is set to null (when the user clicks X) */}
         <Modal
-          animationType = "fade"
-          transparent = {true}
-          visible = {selectedPhoto !== null}
-          onRequestClose = {() => setSelectedPhoto(null)}
+          animationType="fade"
+          transparent={true}
+          visible={selectedPhoto !== null}
+          onRequestClose={() => setSelectedPhoto(null)}
         >
-          <View style = {styles.modalContainer}>
-            <View style = {styles.selectedPhotoModalView}>
-              <Pressable onPress = {() => setSelectedPhoto(null)} style={styles.selectedPhotoBack}>
+          <View style={styles.modalContainer}>
+            <View style={styles.selectedPhotoModalView}>
+              <Pressable onPress={() => setSelectedPhoto(null)} style={styles.selectedPhotoBack}>
                 <Feather name="x" size={32} color={theme.textColour} />
               </Pressable>
 
-              <Image 
-                source = {{uri: selectedPhoto}}
-                style = {styles.selectedPhotoModal}
+              <Image
+                source={{ uri: selectedPhoto }}
+                style={styles.selectedPhotoModal}
               />
 
-              <Pressable 
-                style = {styles.deletePhotoButton}
-                onPress = {() => deletePhoto()}
+              <Pressable
+                style={styles.deletePhotoButton}
+                onPress={() => deletePhoto()}
               >
                 <Text style={styles.deleteButtonFont}>Delete Photo</Text>
               </Pressable>
@@ -246,11 +247,11 @@ export default function LocationScreen({ navigation, route }) {
         </Modal>
       </View>
 
-      <Pressable 
-        style = {styles.deleteButton}
-        onPress = {() => deleteLocation(location.id)}
+      <Pressable
+        style={styles.deleteButton}
+        onPress={() => deleteLocation(location.id)}
       >
-          <Text style = {styles.deleteButtonFont}>Delete Location</Text>
+        <Text style={styles.deleteButtonFont}>Delete Location</Text>
       </Pressable>
     </ScrollView>
   );
