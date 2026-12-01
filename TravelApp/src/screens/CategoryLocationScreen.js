@@ -141,10 +141,10 @@ export default function AddLocationScreen({ navigation, route }) {
             >
               <View style={styles.locationCardContainer}>
                 {item.photos?.length > 0 ? (
-                <Image
-                  source={{uri: item.photos[0]}}
-                  style={styles.locationCardImage}
-                />
+                  <Image
+                    source={{ uri: item.photos[0] }}
+                    style={styles.locationCardImage}
+                  />
                 ) : (
                   <View style={styles.locationCardNoImage}>
                     <Text style={styles.text}>No Preview Image</Text>

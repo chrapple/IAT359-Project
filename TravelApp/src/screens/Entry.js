@@ -452,7 +452,7 @@ export default function Entry({ navigation, route }) {
               />
             </View>
 
-            <Pressable 
+            <Pressable
               onPress={() => addNewCategory()}
               style={styles.createJournalButton}
             >
@@ -525,10 +525,10 @@ export default function Entry({ navigation, route }) {
                 <Text style={styles.subheader}>Cover Image</Text>
                 <View style={styles.createUploadButtons}>
                   <Pressable onPress={pickImage} style={styles.testingButton}>
-                    <Text style={styles.bodyText}>Select Photo</Text>
+                    <Text style={styles.text}>Select Photo</Text>
                   </Pressable>
                   <Pressable onPress={takePhoto} style={styles.testingButton}>
-                    <Text style={styles.bodyText}>Take Photo</Text>
+                    <Text style={styles.text}>Take Photo</Text>
                   </Pressable>
                 </View>
                 <View style={styles.previewCoverImage}>
@@ -542,7 +542,7 @@ export default function Entry({ navigation, route }) {
                   )}
                 </View>
               </View>
-              <Pressable 
+              <Pressable
                 onPress={() => updateGenInfo()}
                 style={styles.createJournalButton}
               >
