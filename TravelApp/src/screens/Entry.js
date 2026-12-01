@@ -360,16 +360,6 @@ export default function Entry({ navigation, route }) {
         <Text style={styles.journalTitle}>{journalName}</Text>
       </View>
 
-      {/* COVER IMAGE */}
-      {/* display if coverImage property is available */}
-      {/* {item.coverImage && (
-        <Image
-          source={{ uri: item.coverImage }}
-          style={{ width: 150, height: 150 }}
-        />
-      )} */}
-
-      {/* TO DO styling */}
       <View style={styles.journalOverviewContainer}>
         <Image source={{ uri: countryFlag }} style={styles.flagImage} />
         <Text style={styles.journalSubtitle}>{item.location}</Text>

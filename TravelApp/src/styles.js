@@ -36,7 +36,7 @@ const stylesheet = (theme) =>
       color: theme.textColour,
       fontSize: 24,
       marginBottom: 50,
-      fontWeight: "bold",
+      fontWeight: "800",
     },
     bodyText: {
       color: theme.textColour,
@@ -45,66 +45,73 @@ const stylesheet = (theme) =>
     authContainer: {
       flex: 1,
       width: "100%",
+      height: "100%",
       backgroundColor: theme.background,
-      alignItems: "center",
-      // justifyContent: "center",
-      paddingTop: 200,
-      paddingHorizontal: 30,
+      padding: 0,
+      margin: 0,
+      zIndex: -2,
     },
     input: {
       height: 40,
       width: "70%",
       borderColor: "#ccc",
       borderWidth: 1,
-      marginBottom: 12,
+      marginBottom: 20,
       paddingHorizontal: 8,
+      paddingVertical: 10,
       borderRadius: 4,
       backgroundColor: "white",
     },
     signinContainer: {
       display: "flex",
       flexDirection: "column",
-      width: "100%",
-      padding: 10,
-      marginTop: 50,
       justifyContent: "center",
       alignItems: "center",
+      width: "100%",
+      marginTop: 300,
+      marginBottom: 20,
+    },
+    signinBackground: {
+      objectFit: "contain",
+      position: "absolute",
+      top: 0,
+      left: 0,
+      bottom: 0,
+      right: 0,
+      zIndex: -1,
+      maxHeight: "100%",
+      maxWidth: "100%",
+      width: "auto",
+      height: "auto",
+    },
+    signinButtonsContainer: {
+      marginTop: 5,
+      gap: 40,
+      flexDirection: "row",
+      justifyContent: "center",
+    },
+    signinButton: {
+      paddingVertical: 15,
+      paddingHorizontal: 90,
+      borderRadius: 50,
+      backgroundColor: theme.buttonColour,
     },
     signinTitle: {
       color: theme.textColour,
       fontSize: 40,
-    },
-    signinSubtitle: {
-      color: theme.textColour,
-      fontSize: 15,
-      maxWidth: 200,
-      textAlign: "center",
-      fontStyle: "italic",
-      marginTop: 15,
-      marginBottom: 50,
+      marginBottom: 40,
+      fontWeight: "bold",
+      padding: 1,
     },
     signinText: {
       color: theme.textColour,
-      fontSize: 20,
-      maxWidth: 200,
+    },
+    signinReturning: {
+      color: theme.textColour,
+      fontSize: 18,
       textAlign: "center",
-      marginTop: 15,
-      marginBottom: -40,
-    },
-    signinButtonsContainer: {
-      display: "flex",
-      marginTop: 25,
-      gap: 20,
-      flexDirection: "row",
-      flex: 1,
-      alignItems: "flex-start",
-    },
-    signinButton: {
-      padding: 15,
-      paddingLeft: 30,
-      paddingRight: 30,
-      borderRadius: 20,
-      backgroundColor: theme.buttonColour,
+      alignSelf: "center",
+      marginTop: 180,
     },
     // home screen unique styles
     homeScrollContainer: {
@@ -115,11 +122,11 @@ const stylesheet = (theme) =>
       paddingBottom: 150,
     },
     homeScreenTitle: {
+      fontWeight: "800",
       color: theme.textColour,
       marginTop: 10,
       marginBottom: 50,
       fontSize: 28,
-      fontWeight: "bold",
       textAlign: "center",
     },
     homeScreenSubtitle: {
@@ -266,14 +273,14 @@ const stylesheet = (theme) =>
     },
     journalListContainer: {
       marginBottom: 35,
-      gap: 10
+      gap: 10,
     },
     journalListTitles: {
       color: theme.textColour,
       fontSize: 18,
       textTransform: "uppercase",
       fontWeight: "bold",
-      alignSelf: "center"
+      alignSelf: "center",
     },
     // Journal Entry pages
     journalContainer: {
@@ -590,7 +597,7 @@ const stylesheet = (theme) =>
       fontSize: 24,
       fontWeight: "regular",
       textAlign: "center",
-    }
+    },
   });
 
 export default stylesheet;
