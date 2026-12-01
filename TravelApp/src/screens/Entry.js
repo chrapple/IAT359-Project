@@ -24,6 +24,7 @@ import {
 import { db } from "../firebaseConfig";
 import { Feather } from "@react-native-vector-icons/feather";
 import { ThemeContext } from "../ThemeContext";
+import DatePicker from "react-native-ui-datepicker";
 
 export default function Entry({ navigation, route }) {
   const { item } = route.params;
@@ -265,6 +266,28 @@ export default function Entry({ navigation, route }) {
     return newDate.toLocaleDateString(); // all dates must be turned to strings to be displayed in the UI
   };
 
+  // holding condition whether the user pressed edit button to change general information about the journal
+  const [editGenInfo, setEditGenInfo] = useState(false);
+  const [journalName, setJournalName] = useState(item.journalName || "");
+  // to edit the dates it needs to be a js date object hence why .toDate to change from firebase timestamp to js date object (same thing in LocationScreen): https://firebase.google.com/docs/reference/js/v8/firebase.firestore.Timestamp
+  const [startDate, setStartDate] = useState(item.startDate.toDate() || null);
+  const [endDate, setEndDate] = useState(item.endDate.toDate() || null);
+
+  async function updateGenInfo() {
+    try {
+      await updateDoc(doc(db, "journals", item.id), {
+        journalName: journalName,
+        startDate: startDate,
+        endDate: endDate
+      })
+
+      // closes the modal
+      setEditGenInfo(false);
+    } catch (e) {
+      console.log("Error updating the journals information:", e)
+    }
+  }
+
   return (
     <ScrollView contentContainerStyle={styles.scrollContainer}>
       <View style={styles.pageHeader}>
@@ -276,7 +299,7 @@ export default function Entry({ navigation, route }) {
           <Feather name="arrow-left" size={32} color={theme.textColour} />
         </Pressable>
 
-        <Text style={styles.journalTitle}>{item.journalName}</Text>
+        <Text style={styles.journalTitle}>{journalName}</Text>
       </View>
 
       {/* COVER IMAGE */}
@@ -292,10 +315,8 @@ export default function Entry({ navigation, route }) {
       <View>
         <Image source={{ uri: countryFlag }} style={styles.flagImage} />
         <Text style={styles.journalSubtitle}>{item.location}</Text>
-        {/* converting from a firebase timestamp into a js date object: https://firebase.google.com/docs/reference/js/v8/firebase.firestore.Timestamp */}
-        {/* converting from a js date object into a readable string to display in text: https://www.freecodecamp.org/news/how-to-format-a-date-with-javascript-date-formatting-in-js/ */}
         <Text style={styles.journalSubtitle}>
-          {formatDate(item.startDate)} to {formatDate(item.endDate)}
+          {startDate.toLocaleDateString()} to {endDate.toLocaleDateString()}
         </Text>
       </View>
 
@@ -310,8 +331,8 @@ export default function Entry({ navigation, route }) {
             })
           }
         />
-        <Button title="Category" onPress={() => setModalVisible(true)} />
-        <Button title="Edit" />
+        <Button title="Category" onPress = {() => setModalVisible(true)} />
+        <Button title="Edit" onPress = {() => setEditGenInfo(true)} />
       </View>
 
       {/* creating the modal users see for adding categories */}
@@ -351,6 +372,65 @@ export default function Entry({ navigation, route }) {
           </View>
         </View>
       </Modal>
+      
+      {/* modal for editing general information */}
+      <Modal
+        animationType = "fade"
+        transparent = {true}
+        visible = {editGenInfo}
+        onRequestClose = {() => setEditGenInfo(false)}
+      >
+        <View style = {styles.modalContainer}>
+          <View style = {styles.selectedPhotoModalView}>
+            <Pressable onPress = {() => setEditGenInfo(false)} 
+              style={styles.selectedPhotoBack}
+            >
+              <Feather name="x" size={32} color={theme.textColour} />
+            </Pressable>
+            <View>
+              <Text>Journal Name</Text>
+              <TextInput
+                value = {journalName}
+                onChangeText = {setJournalName}
+                defaultValue = {item.journalName}
+                style={styles.locationScreenNotes}
+              />
+            </View>
+            <View>
+              <Text>Trip Dates</Text>
+              <DatePicker
+                mode="range"
+                startDate={startDate}
+                endDate={endDate}
+                onChange={({ startDate, endDate }) => {
+                  setStartDate(startDate);
+                  setEndDate(endDate);
+                }}
+                styles={{
+                  day_label: styles.dateText,
+                  month_label: styles.dateText,
+                  weekday_label: styles.dateText,
+                  today_label: styles.dateText,
+                  time_label: styles.dateText,
+                  year_label: styles.dateText,
+                  month_selector_label: styles.dateText,
+                  year_selector_label: styles.dateText,
+                  button_prev_image: styles.dateIcon,
+                  button_next_image: styles.dateIcon,
+                  selected: styles.datePickerSelected,
+                  selected_label: styles.datePickerSelectedLabel,
+                  range_fill: styles.datePickerRangeFill,
+                  range_fill_weekstart: styles.datePickerRangeFillStart,
+                  range_fill_weekend: styles.datePickerRangeFillEnd,
+                }}
+              />
+            </View>
+            <Pressable onPress = {() => updateGenInfo()}>
+              <Text>Save Changes</Text>
+            </Pressable>
+          </View>
+        </View>
+      </Modal>
 
       {/*create the map view, pass the location found in the async function into the initial region*/}
       <MapView style={styles.journalMap} initialRegion={journalLoc}>
@@ -375,9 +455,10 @@ export default function Entry({ navigation, route }) {
                 <Image
                   source={{ uri: pin.photos[0] }}
                   style={{
-                    width: 45,
-                    height: 45,
-                    borderWidth: 2,
+                    width: 55,
+                    height: 55,
+                    borderWidth: 4,
+                    borderRadius: 50,
                     borderColor: "#f72b20",
                   }}
                 />
