@@ -196,7 +196,7 @@ export default function AddLocationScreen({ navigation, route }) {
 
       {/* TODO: Styling for Location input*/}
       <View style={styles.createInputContainer}>
-        <Text style={styles.subheader}>Location</Text>
+        <Text style={styles.subheader}>Location*</Text>
         <TextInput
           style={[styles.createInput, styles.text]}
           value={location}
@@ -228,7 +228,7 @@ export default function AddLocationScreen({ navigation, route }) {
       {/* TODO: Styling for Category Selection */}
       {/* followed this to create the dropdown selection: https://builtin.com/articles/react-native-dropdown */}
       <View style={styles.createInputContainer}>
-        <Text style={styles.subheader}>Select a Category</Text>
+        <Text style={styles.subheader}>Select a Category*</Text>
         <TouchableOpacity onPress={toggleDropdown}>
           <Text style={styles.selectCategory}>
             {selectedCategory ? selectedCategory.name : "Category"}
@@ -251,7 +251,7 @@ export default function AddLocationScreen({ navigation, route }) {
       {/* TODO: Styling for Date Visited */}
       {/* using react-native-ui-datepicker to allow user to pick their date visited on a calendar: https://github.com/farhoudshapouran/react-native-ui-datepicker? */}
       <View style={styles.createInputContainer}>
-        <Text style={styles.subheader}>Date Visited</Text>
+        <Text style={styles.subheader}>Date Visited*</Text>
         <DatePicker
           mode="single"
           date={date}
@@ -299,7 +299,7 @@ export default function AddLocationScreen({ navigation, route }) {
 
       {/* TODO: Styling for Photos */}
       <View style={styles.createInputContainer}>
-        <Text style={styles.subheader}>Photo Gallery</Text>
+        <Text style={styles.subheader}>Photo Gallery*</Text>
 
         <View style={styles.locationsPhotoUploadButtons}>
           <Pressable onPress={pickImage} style={styles.testingButton}>
@@ -323,7 +323,19 @@ export default function AddLocationScreen({ navigation, route }) {
       </View>
 
       <Pressable
-        onPress={() => addLocation()}
+        onPress={() => {
+          // checking to ensure all required fields have a value before creating the journal
+          if (
+            location !== "" &&
+            date !== "" &&
+            photos !== "" &&
+            categories !== ""
+          ) {
+            addLocation();
+          } else {
+            alert("One or more required fields is empty");
+          }
+        }}
         style={styles.createJournalButton}
       >
         <Text style={styles.subheader2}>Add Location</Text>
