@@ -20,6 +20,7 @@ import {
   arrayUnion,
   onSnapshot,
   collection,
+  Timestamp,
 } from "firebase/firestore";
 import { db } from "../firebaseConfig";
 import { Feather } from "@react-native-vector-icons/feather";
@@ -250,41 +251,44 @@ export default function Entry({ navigation, route }) {
   const formatDate = (date) => {
     let newDate = null; // begin with no value
 
-    // date begins as a js date object
-    // dates get turned into seconds when stored, therefore typeof number returns true
-    // convert the seconds (timestamp value in json as the nanoseconds value is useless in our case) into miliseconds (unix epoch, usable by new Date())
+    // date begins as a js date object if grabbed from AsyncStorage
+    // dates get turned into seconds when stored in AsyncStorage, therefore typeof number returns true
+    // convert the seconds and nanoseconds into firebase timestamp
+    // https://firebase.google.com/docs/test-lab/reference/toolresults/rest/v1beta3/Timestamp
     if (typeof date?.seconds === "number") {
-      newDate = new Date(date.seconds * 1000);
+      newDate = new Timestamp(date?.seconds, date?.nanoseconds);
     }
-    // date comes from firebase
-    // the toDate function exists for firebase timestamps therefore typeof function returns true
-    // using toDate() is the easiest way to get the time
-    else if (typeof date?.toDate === "function") {
-      newDate = date.toDate();
+    // if the date comes from firebase, doesn't need changing
+    else {
+      newDate = date;
     }
 
-    return newDate.toLocaleDateString(); // all dates must be turned to strings to be displayed in the UI
+    return newDate;
   };
 
   // holding condition whether the user pressed edit button to change general information about the journal
   const [editGenInfo, setEditGenInfo] = useState(false);
   const [journalName, setJournalName] = useState(item.journalName || "");
   // to edit the dates it needs to be a js date object hence why .toDate to change from firebase timestamp to js date object (same thing in LocationScreen): https://firebase.google.com/docs/reference/js/v8/firebase.firestore.Timestamp
-  const [startDate, setStartDate] = useState(item.startDate.toDate() || null);
-  const [endDate, setEndDate] = useState(item.endDate.toDate() || null);
+  const [startDate, setStartDate] = useState(
+    formatDate(item.startDate).toDate() || null,
+  );
+  const [endDate, setEndDate] = useState(
+    formatDate(item.endDate).toDate() || null,
+  );
 
   async function updateGenInfo() {
     try {
       await updateDoc(doc(db, "journals", item.id), {
         journalName: journalName,
         startDate: startDate,
-        endDate: endDate
-      })
+        endDate: endDate,
+      });
 
       // closes the modal
       setEditGenInfo(false);
     } catch (e) {
-      console.log("Error updating the journals information:", e)
+      console.log("Error updating the journals information:", e);
     }
   }
 
@@ -331,8 +335,8 @@ export default function Entry({ navigation, route }) {
             })
           }
         />
-        <Button title="Category" onPress = {() => setModalVisible(true)} />
-        <Button title="Edit" onPress = {() => setEditGenInfo(true)} />
+        <Button title="Category" onPress={() => setModalVisible(true)} />
+        <Button title="Edit" onPress={() => setEditGenInfo(true)} />
       </View>
 
       {/* creating the modal users see for adding categories */}
@@ -372,17 +376,18 @@ export default function Entry({ navigation, route }) {
           </View>
         </View>
       </Modal>
-      
+
       {/* modal for editing general information */}
       <Modal
-        animationType = "fade"
-        transparent = {true}
-        visible = {editGenInfo}
-        onRequestClose = {() => setEditGenInfo(false)}
+        animationType="fade"
+        transparent={true}
+        visible={editGenInfo}
+        onRequestClose={() => setEditGenInfo(false)}
       >
-        <View style = {styles.modalContainer}>
-          <View style = {styles.selectedPhotoModalView}>
-            <Pressable onPress = {() => setEditGenInfo(false)} 
+        <View style={styles.modalContainer}>
+          <View style={styles.selectedPhotoModalView}>
+            <Pressable
+              onPress={() => setEditGenInfo(false)}
               style={styles.selectedPhotoBack}
             >
               <Feather name="x" size={32} color={theme.textColour} />
@@ -390,9 +395,9 @@ export default function Entry({ navigation, route }) {
             <View>
               <Text>Journal Name</Text>
               <TextInput
-                value = {journalName}
-                onChangeText = {setJournalName}
-                defaultValue = {item.journalName}
+                value={journalName}
+                onChangeText={setJournalName}
+                defaultValue={item.journalName}
                 style={styles.locationScreenNotes}
               />
             </View>
@@ -425,7 +430,7 @@ export default function Entry({ navigation, route }) {
                 }}
               />
             </View>
-            <Pressable onPress = {() => updateGenInfo()}>
+            <Pressable onPress={() => updateGenInfo()}>
               <Text>Save Changes</Text>
             </Pressable>
           </View>
@@ -442,7 +447,10 @@ export default function Entry({ navigation, route }) {
             (pin.photos.length > 0 ? (
               <Marker
                 key={pin.id}
-                coordinate={{ latitude: pin.latitude, longitude: pin.longitude }}
+                coordinate={{
+                  latitude: pin.latitude,
+                  longitude: pin.longitude,
+                }}
                 title={pin.locationName}
                 // Link to location screen
                 onPress={() =>
@@ -467,7 +475,10 @@ export default function Entry({ navigation, route }) {
               // default pin if no photos
               <Marker
                 key={pin.id}
-                coordinate={{ latitude: pin.latitude, longitude: pin.longitude }}
+                coordinate={{
+                  latitude: pin.latitude,
+                  longitude: pin.longitude,
+                }}
                 title={pin.locationName}
                 // Link to location screen
                 onPress={() =>
@@ -477,7 +488,7 @@ export default function Entry({ navigation, route }) {
                   })
                 }
               />
-            ))
+            )),
         )}
       </MapView>
 
