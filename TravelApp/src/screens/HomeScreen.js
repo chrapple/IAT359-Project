@@ -129,7 +129,7 @@ export default function HomeScreen() {
           <View>
             {/* Encased list items onto pressable buttons */}
             <Pressable
-              style={styles.recentlyViewedList}
+              style={styles.journalList}
               onPress={() => {
                 navigation.navigate("Journals", {
                   screen: "Entry",
