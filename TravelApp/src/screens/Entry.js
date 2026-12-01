@@ -375,9 +375,10 @@ export default function Entry({ navigation, route }) {
                 <Image
                   source={{ uri: pin.photos[0] }}
                   style={{
-                    width: 45,
-                    height: 45,
-                    borderWidth: 2,
+                    width: 55,
+                    height: 55,
+                    borderWidth: 4,
+                    borderRadius: 50,
                     borderColor: "#f72b20",
                   }}
                 />
