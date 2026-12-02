@@ -127,7 +127,7 @@ export default function Entry({ navigation, route }) {
       await AsyncStorage.setItem("journal", JSON.stringify(recentHistory));
 
       await deleteDoc(doc(db, "journals", id));
-      navigation.goBack("Journals");
+      navigation.popTo("Journals");
     } catch (e) {
       console.error("Error deleting your journal: ", e);
     }
@@ -351,7 +351,7 @@ export default function Entry({ navigation, route }) {
       <View style={styles.pageHeader}>
         <Pressable
           style={styles.journalBackButton}
-          onPress={() => navigation.goBack("Journals")}
+          onPress={() => navigation.popTo("Journals")}
         >
           {/* using feather icons: https://www.npmjs.com/package/@react-native-vector-icons/common#available-icon-sets, https://feathericons.com/*/}
           <Feather name="arrow-left" size={32} color={theme.textColour} />
@@ -614,6 +614,7 @@ export default function Entry({ navigation, route }) {
                 }
               >
                 <Text style={styles.categoryFolderText}>{category.name}</Text>
+                <View style={styles.categoryFolderLayer}></View>
               </Pressable>
             ))}
           </View>

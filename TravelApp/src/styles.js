@@ -35,7 +35,6 @@ const stylesheet = (theme) =>
     title: {
       color: theme.textColour,
       fontSize: 24,
-      marginBottom: 50,
       fontWeight: "800",
     },
     bodyText: {
@@ -52,10 +51,11 @@ const stylesheet = (theme) =>
       zIndex: -2,
     },
     input: {
+      color: theme.inputTextColour,
       height: 40,
       width: "70%",
-      borderColor: "#ccc",
-      borderWidth: 1,
+      borderColor: "#265f8b",
+      borderWidth: 2,
       marginBottom: 20,
       paddingHorizontal: 8,
       paddingVertical: 10,
@@ -89,12 +89,14 @@ const stylesheet = (theme) =>
       gap: 40,
       flexDirection: "row",
       justifyContent: "center",
+      marginBottom: 90,
     },
     signinButton: {
       paddingVertical: 15,
       paddingHorizontal: 90,
       borderRadius: 50,
       backgroundColor: theme.buttonColour,
+      boxShadow: "0px 5px 5px rgba(0, 0, 0, 0.17)",
     },
     signinTitle: {
       color: theme.textColour,
@@ -111,14 +113,14 @@ const stylesheet = (theme) =>
       fontSize: 18,
       textAlign: "center",
       alignSelf: "center",
-      marginTop: 180,
+      marginTop: 90,
     },
     // home screen unique styles
     homeScrollContainer: {
       flexGrow: 1,
       backgroundColor: theme.background,
       alignItems: "center",
-      paddingTop: 30,
+      paddingTop: 0,
       paddingBottom: 150,
     },
     homeScreenTitle: {
@@ -131,10 +133,14 @@ const stylesheet = (theme) =>
     },
     homeScreenSubtitle: {
       color: theme.textColour,
-      marginTop: 50,
       fontSize: 24,
       fontWeight: "regular",
       textAlign: "center",
+    },
+    homescreenJournalListContainer: {
+      marginBottom: 35,
+      marginTop: 10,
+      gap: 10,
     },
     // create journal styles
     createInputContainer: {
@@ -273,6 +279,7 @@ const stylesheet = (theme) =>
     },
     journalListContainer: {
       marginBottom: 35,
+      marginTop: 50,
       gap: 10,
     },
     journalListTitles: {
@@ -281,6 +288,13 @@ const stylesheet = (theme) =>
       textTransform: "uppercase",
       fontWeight: "bold",
       alignSelf: "center",
+    },
+    journalBookmark: {
+      backgroundColor: theme.journalCard,
+      position: "absolute",
+      height: "91%",
+      width: "25%",
+      left: 0,
     },
     // Journal Entry pages
     journalContainer: {
@@ -298,7 +312,7 @@ const stylesheet = (theme) =>
     journalTitle: {
       color: theme.textColour,
       fontSize: 33,
-      fontWeight: "bold",
+      fontWeight: 800,
       textTransform: "uppercase",
     },
     journalSubtitle: {
@@ -317,7 +331,7 @@ const stylesheet = (theme) =>
     },
     journalMap: {
       width: "85%",
-      height: 300,
+      height: 400,
       marginVertical: 40,
       borderRadius: 25,
       // making the map have rounded edges need to use overflow: https://stackoverflow.com/questions/42778612/how-to-give-border-radius-to-map-in-react-native
@@ -370,15 +384,24 @@ const stylesheet = (theme) =>
     categoryFolder: {
       width: "48%",
       backgroundColor: theme.folderColour,
-      paddingTop: 70,
-      paddingBottom: 10,
-      paddingLeft: 10,
+      paddingTop: 30,
       borderRadius: 10,
       alignItems: "flex-start",
       position: "relative",
     },
     categoryFolderText: {
       color: theme.textColour,
+      zIndex: 1,
+      position: "absolute",
+      bottom: 15,
+      left: 15,
+    },
+    categoryFolderLayer: {
+      backgroundColor: theme.folderLayerColour,
+      paddingTop: 70,
+      paddingRight: "100%",
+      borderTopRightRadius: 15,
+      borderTopLeftRadius: 15,
     },
     flagImage: {
       width: 55,
@@ -424,12 +447,22 @@ const stylesheet = (theme) =>
       display: "flex",
       flexDirection: "row",
       alignItems: "center",
+      marginTop: 50,
       gap: 80,
     },
     settingsText: {
       color: theme.textColour,
       fontSize: 18,
       textAlign: "left",
+    },
+    clearButton: {
+      backgroundColor: theme.buttonColour,
+      paddingVertical: 15,
+      paddingHorizontal: 30,
+      borderRadius: 30,
+      margin: 20,
+      marginTop: 30,
+      alignSelf: "left",
     },
     signOutButton: {
       position: "absolute",
@@ -593,7 +626,6 @@ const stylesheet = (theme) =>
     homeScreenSubtitle2: {
       color: theme.textColour,
       marginTop: 5,
-      marginBottom: 20,
       fontSize: 24,
       fontWeight: "regular",
       textAlign: "center",

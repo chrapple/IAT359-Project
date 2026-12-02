@@ -1,5 +1,5 @@
-import { Text, View, Pressable, Alert, Switch } from "react-native";
-import { useMemo, useContext } from "react";
+import { Text, View, Pressable, Alert, Switch, Button } from "react-native";
+import { useMemo, useContext, useEffect } from "react";
 import stylesheet from "../styles";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { signOut } from "firebase/auth";
@@ -41,6 +41,17 @@ export default function Settings() {
     }
   }
 
+  // clearing the history
+  const clearHistory = async () => {
+    try {
+      // clear the data
+      await AsyncStorage.removeItem("journal");
+      Alert.alert("History has been cleared.");
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Settings</Text>
@@ -54,6 +65,11 @@ export default function Settings() {
           trackColor={{ false: "#767577", true: "#4e7594" }}
         />
       </View>
+
+      {/* clear history button */}
+      <Pressable style={styles.clearButton} onPress={clearHistory}>
+        <Text style={styles.settingsText}>Clear History</Text>
+      </Pressable>
 
       {/* Sign Out Button */}
       <Pressable style={styles.signOutButton} onPress={signOutHandler}>

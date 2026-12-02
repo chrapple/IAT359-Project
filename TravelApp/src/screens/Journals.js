@@ -17,7 +17,7 @@ export default function Journal() {
   const [allJournals, setAllJournals] = useState([]);
   const navigation = useNavigation();
 
-    // function to get all the journals from the database and make sure changes (such as adding or deleting) are reflected in real time
+  // function to get all the journals from the database and make sure changes (such as adding or deleting) are reflected in real time
   async function getJournals() {
     try {
       // this only listens "once" so it gets the journals from the database when called
@@ -60,7 +60,9 @@ export default function Journal() {
             </Text>
           </>
         }
-        ListHeaderComponent={<Text style={styles.title}>Journals</Text>}
+        ListHeaderComponent={
+          <Text style={styles.title}>My Travel Journals</Text>
+        }
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <View style={styles.journalListContainer}>
@@ -80,6 +82,7 @@ export default function Journal() {
               )}
             </Pressable>
             <Text style={styles.journalListTitles}>{item.journalName}</Text>
+            <View style={styles.journalBookmark}></View>
           </View>
         )}
       />

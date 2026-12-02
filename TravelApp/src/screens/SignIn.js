@@ -73,7 +73,7 @@ export default function SignIn() {
     <View style={styles.authContainer}>
       <View style={styles.signinContainer}>
         <Text style={styles.signinTitle}>
-          {returningUser == "Log In" ? "Log In" : "Sign Up"}
+          {returningUser == "Log In" ? "Log In" : "Sign"}
         </Text>
         <TextInput
           style={styles.input}

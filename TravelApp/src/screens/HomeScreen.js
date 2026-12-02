@@ -40,14 +40,6 @@ export default function HomeScreen() {
     }
   };
 
-  // clearing the history
-  const clearHistory = async () => {
-    // clear the UI first
-    setRecentlyViewed([]);
-    // then clear the actual storage data
-    await AsyncStorage.removeItem("journal");
-  };
-
   useEffect(() => {
     if (isFocused) {
       // if this screen is in focused view, run the function
@@ -94,6 +86,7 @@ export default function HomeScreen() {
       <FlatList
         data={recentlyViewed}
         contentContainerStyle={styles.homeScrollContainer}
+        showsVerticalScrollIndicator={false}
         keyExtractor={(item) => item.id}
         ListEmptyComponent={
           <>
@@ -103,7 +96,9 @@ export default function HomeScreen() {
                 No journals? Get started with the Create button below
               </Text>
             ) : (
-              <Text style={styles.homeScreenSubtitle}>No recent history.{'\n'} View or create a new journal!</Text>
+              <Text style={styles.homeScreenSubtitle}>
+                No recent history.{"\n"} View or create a new journal!
+              </Text>
             )}
           </>
         }
@@ -112,25 +107,16 @@ export default function HomeScreen() {
             <Text style={styles.homeScreenSubtitle}>Welcome to</Text>
             <Text style={styles.homeScreenTitle}>coddiwomple</Text>
             <>
-            {recentlyViewed.length > 0 ? (
-              <>
-                <Text style={styles.homeScreenSubtitle2}>Jump back in!</Text>
-              </>
-            ) : null}
-          </>
-          </>
-        }
-        ListFooterComponent={
-          <>
-            {recentlyViewed.length > 0 ? (
-              <>
-                <Button title="Clear History" onPress={clearHistory} />
-              </>
-            ) : null}
+              {recentlyViewed.length > 0 ? (
+                <>
+                  <Text style={styles.homeScreenSubtitle2}>Jump back in!</Text>
+                </>
+              ) : null}
+            </>
           </>
         }
         renderItem={({ item }) => (
-          <View style={styles.journalListContainer}>
+          <View style={styles.homescreenJournalListContainer}>
             {/* Encased list items onto pressable buttons */}
             <Pressable
               style={styles.journalList}
@@ -150,6 +136,7 @@ export default function HomeScreen() {
               )}
             </Pressable>
             <Text style={styles.journalListTitles}>{item.journalName}</Text>
+            <View style={styles.journalBookmark}></View>
           </View>
         )}
       />

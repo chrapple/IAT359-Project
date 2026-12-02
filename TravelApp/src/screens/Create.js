@@ -161,7 +161,7 @@ export default function Create() {
           <Feather name="arrow-left" size={32} color={theme.textColour} />
         </Pressable>
 
-        <Text style={styles.subheader}>Create a New Journal</Text>
+        <Text style={styles.title}>Create a New Journal</Text>
       </View>
 
       {/* travel journal name input */}
@@ -249,7 +249,6 @@ export default function Create() {
             range_fill_weekend: styles.datePickerRangeFillEnd,
           }}
         />
-        
       </View>
 
       {/* uploading or taking pictures: https://docs.expo.dev/versions/latest/sdk/imagepicker/ */}
@@ -291,7 +290,7 @@ export default function Create() {
             <Text style={styles.text}>Add</Text>
           </Pressable>
         </View>
-        
+
         {allCategories.map((category) => (
           <View style={styles.createCategoriesDisplay} key={category.id}>
             <Text style={styles.text}>{category.name}</Text>
