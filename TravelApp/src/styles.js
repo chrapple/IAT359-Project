@@ -150,6 +150,13 @@ const stylesheet = (theme) =>
       marginTop: 10,
       gap: 10,
     },
+    fillerImage: {
+      alignSelf: "center",
+      height: "50%",
+      width: "60%",
+      marginTop: 90,
+      opacity: 0.25,
+    },
     // create journal styles
     createInputContainer: {
       width: "80%",

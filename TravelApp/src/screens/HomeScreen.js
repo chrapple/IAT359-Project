@@ -1,4 +1,4 @@
-import { Text, View, FlatList, Pressable, Button, Image } from "react-native";
+import { Text, View, FlatList, Pressable, Image } from "react-native";
 import stylesheet from "../styles";
 import { useState, useEffect, useMemo, useContext } from "react";
 import { useNavigation } from "@react-navigation/native";
@@ -7,6 +7,7 @@ import { useIsFocused } from "@react-navigation/native";
 import { collection, onSnapshot } from "firebase/firestore";
 import { db } from "../firebaseConfig";
 import { ThemeContext } from "../ThemeContext";
+import PlainJournal from "../../assets/journalPlain.png";
 
 export default function HomeScreen() {
   // code for dark mode implementation
@@ -100,6 +101,11 @@ export default function HomeScreen() {
                 No recent history.{"\n"} View or create a new journal!
               </Text>
             )}
+            <Image
+              source={PlainJournal}
+              resizeMode="stretch"
+              style={styles.fillerImage}
+            />
           </>
         }
         ListHeaderComponent={
