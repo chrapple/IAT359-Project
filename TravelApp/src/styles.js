@@ -137,6 +137,14 @@ const stylesheet = (theme) =>
       fontWeight: "regular",
       textAlign: "center",
     },
+    homeScreenSubtitle2: {
+      color: theme.textColour,
+      marginTop: 5,
+      marginBottom: 20,
+      fontSize: 24,
+      fontWeight: "regular",
+      textAlign: "center",
+    },
     homescreenJournalListContainer: {
       marginBottom: 35,
       marginTop: 10,
@@ -293,7 +301,7 @@ const stylesheet = (theme) =>
       backgroundColor: theme.journalCard,
       position: "absolute",
       height: "91%",
-      width: "25%",
+      width: "18%",
       left: 0,
     },
     // Journal Entry pages
@@ -311,7 +319,7 @@ const stylesheet = (theme) =>
     },
     journalTitle: {
       color: theme.textColour,
-      fontSize: 33,
+      fontSize: 24,
       fontWeight: 800,
       textTransform: "uppercase",
     },
@@ -622,13 +630,6 @@ const stylesheet = (theme) =>
       height: 170,
       width: 150,
       borderRadius: 10,
-    },
-    homeScreenSubtitle2: {
-      color: theme.textColour,
-      marginTop: 5,
-      fontSize: 24,
-      fontWeight: "regular",
-      textAlign: "center",
     },
   });
 
